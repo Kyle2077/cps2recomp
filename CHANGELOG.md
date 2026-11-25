@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Stage lists: only the other games whose ROM sets are there.** The in-game menu's Stage page, its favourites and the
+  stage viewer pass over another game's stages when its set is missing. (Since 1.6.0 such a stage played as the game's own
+  choice, but the lists still offered it.)
 - **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the
   launcher. **Show IP addresses** (Online page, and the in-game menu's Online tab) brings them back; it is off at first.
 - **Hosting while you play takes one small line**: the match's code was always in the largest letters, whatever Overlay text said, with
