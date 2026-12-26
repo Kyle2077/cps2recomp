@@ -1091,6 +1091,10 @@ void RegisterPortFeatures() {
                                   "The size of what the port writes over the game: online names, network stats, notices, the FPS "
                                   "counter and the timer. A line that doesn't fit is drawn smaller. A match's code is never smaller than Large.",
                                   0, {"Normal", "Large", "Extra large"}});
+    TheGame().features.push_back({"overlay_font", "Display", "Overlay font",
+                                  "The letters of what the port writes over the game: Smooth, the launcher's, or Retro, square dots. "
+                                  "An arcade monitor or a small window keeps the game's own dots.",
+                                  0, {"Smooth", "Retro"}});
     TheGame().features.push_back({"input_lag", "Display", "Input lag readout",
                                   "At the bottom of the picture: how many frames the game itself takes to show a press (found in a "
                                   "fight, by running the next frames with and without one), online the match's input delay, what "
@@ -2902,6 +2906,7 @@ void Port::WindowShot(const std::string &path) const {
     const int wide = port::Turned() ? kTall * 4 / 3 : kTall * 4 / 3 * ShownWidth() / Video::kWidth;
     // (the text over the game in the screen's letters, as in the window: frontend_sdl.cpp)
     static SmoothText lines;
+    lines.Retro(FeatureValue("overlay_font") == 1);
     const bool smooth = !port::Turned() && lines.Fit(static_cast<float>(wide), kTall, Video::kHeight);
     overlay::g_layer = smooth ? &lines : nullptr;
     MenuPicture(pixels, width, height, wide, kTall);
@@ -6055,7 +6060,7 @@ void Port::OpenOnlineMenu() {
         // Network stats has the match's)
         online.tab = "Overlay";
         online.description = "What is drawn over the match on your screen. The match goes on; the players see none of this.";
-        for (const char *key : {"online_stats", "overlay_text", "online_chat_letters", "overlay_opacity", "online_hide_names", "online_hide_streak"}) {
+        for (const char *key : {"online_stats", "overlay_text", "overlay_font", "online_chat_letters", "overlay_opacity", "online_hide_names", "online_hide_streak"}) {
             if (const Feature *feature = FindFeature(key)) row(*feature, Menu::kOnlinePage, OnlineRow::Own, 0);
         }
     } else {
@@ -6142,7 +6147,7 @@ void Port::OpenOnlineMenu() {
             if (watching) {
                 const auto under = std::find_if(TheGame().pages.begin(), TheGame().pages.end(), [&](const Page &p) { return page == p.name; });
                 const std::string top = under != TheGame().pages.end() && *under->parent ? under->parent : page;
-                if ((top != "Display" && top != "Sound") || name == "input_lag" || name == "zoom_shortcuts" || name == "overlay_opacity" || name == "overlay_text") {
+                if ((top != "Display" && top != "Sound") || name == "input_lag" || name == "zoom_shortcuts" || name == "overlay_opacity" || name == "overlay_text" || name == "overlay_font") {
                     continue;
                 }
             }
@@ -7126,7 +7131,7 @@ std::string LauncherFeatureList() {
     // recomp-common settings.h's kFeatureLauncher. The board's own settings are its own card on the game's page, and
     // Keyboard only is on the Controllers page: launcher/src/description.cpp)
     static const char *const kInLauncher[] = {
-        "window_size", "display_drawn", "display_vsync", "display_borderless", "overlay_opacity", "overlay_text",                //  the window and how it is drawn
+        "window_size", "display_drawn", "display_vsync", "display_borderless", "overlay_opacity", "overlay_text", "overlay_font", // the window and how it is drawn
         "crt_output", "crt_display",                                                 // the arcade monitor's mode
         "online_first_to", "online_unlisted", "online_host_delay", "online_people", "online_side", // set before hosting or joining
         "online_chat_private", "online_mute_spectators",              // the spectators' chat (and the match's menu)

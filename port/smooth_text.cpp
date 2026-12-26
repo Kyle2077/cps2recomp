@@ -17,6 +17,10 @@ namespace {
     constexpr unsigned char kFont[] = {
 #include "overlay_font.inc"
     };
+    constexpr unsigned char kRetroFont[] = {
+#include "overlay_font_retro.inc"
+    };
+    constexpr float kRetroDots = 1400.0f / 75; // (its em, in its dots)
     constexpr float kCapital = 3.7f; // (a capital's height in the usual size, in the game's lines)
 } // namespace
 
@@ -24,16 +28,28 @@ struct SmoothText::Font {
     stbtt_fontinfo info{};
     bool good = false;
     float capital = 0.7f; // (a capital's height, of the em)
+    float dots = 0;       // (the em, in dots each a whole number of pixels; 0 for smooth letters)
+
+    Font(const unsigned char *data, float dots) : dots(dots) {
+        good = stbtt_InitFont(&info, data, 0) != 0;
+        int x0 = 0, y0 = 0, x1 = 0, y1 = 0;
+        if (good && stbtt_GetCodepointBox(&info, 'H', &x0, &y0, &x1, &y1) && y1 > 0) {
+            capital = static_cast<float>(y1) * stbtt_ScaleForMappingEmToPixels(&info, 1);
+        }
+    }
 };
 
-SmoothText::SmoothText() : m_font(std::make_unique<Font>()) {
-    m_font->good = stbtt_InitFont(&m_font->info, kFont, 0) != 0;
-    int x0 = 0, y0 = 0, x1 = 0, y1 = 0;
-    if (m_font->good && stbtt_GetCodepointBox(&m_font->info, 'H', &x0, &y0, &x1, &y1) && y1 > 0) {
-        m_font->capital = static_cast<float>(y1) * stbtt_ScaleForMappingEmToPixels(&m_font->info, 1);
+SmoothText::SmoothText()
+    : m_smooth(std::make_unique<Font>(kFont, 0.0f)), m_retro(std::make_unique<Font>(kRetroFont, kRetroDots)), m_font(m_smooth.get()) {}
+SmoothText::~SmoothText() = default;
+
+void SmoothText::Retro(bool on) {
+    Font *font = on ? m_retro.get() : m_smooth.get();
+    if (font != m_font) {
+        m_font = font;
+        m_letters.clear();
     }
 }
-SmoothText::~SmoothText() = default;
 
 bool SmoothText::Fit(float width, float height, int lines) {
     if (!m_font->good || lines <= 0 || height < 2.0f * static_cast<float>(lines)) {
@@ -55,7 +71,11 @@ void SmoothText::Begin(int columns, int lines) {
 
 float SmoothText::Em(overlay::Size size) const {
     const float times = size == overlay::Size::ExtraLarge ? 2.0f : size == overlay::Size::Large ? 1.5f : 1.0f;
-    return std::round(kCapital * times / m_font->capital * m_down * 4) / 4;
+    const float em = kCapital * times / m_font->capital * m_down;
+    if (m_font->dots > 0) {
+        return m_font->dots * std::max(1.0f, std::round(em / m_font->dots));
+    }
+    return std::round(em * 4) / 4;
 }
 
 float SmoothText::Advance(uint32_t code, float em) const {
@@ -87,7 +107,7 @@ void SmoothText::Line(float x, float y, overlay::Size size, recomp::text::Color 
 }
 
 std::string SmoothText::Key() const {
-    std::string key = std::to_string(m_width) + "x" + std::to_string(m_height);
+    std::string key = (m_font->dots > 0 ? "retro " : "") + std::to_string(m_width) + "x" + std::to_string(m_height);
     for (const Written &line : m_lines) {
         const uint32_t colour = line.colour.r | line.colour.g << 8 | line.colour.b << 16 | static_cast<uint32_t>(line.colour.a) << 24;
         key += "\n" + std::to_string(line.x) + "," + std::to_string(line.y) + "," + std::to_string(static_cast<int>(line.size)) + "," +
@@ -140,8 +160,9 @@ const SmoothText::Letter &SmoothText::LetterOf(uint32_t code, float em) {
         ink.resize(static_cast<size_t>(width) * height);
         stbtt_MakeGlyphBitmap(&m_font->info, ink.data(), width, height, width, scale, scale, glyph);
     }
-    // (the outline: the letter spread by a disc)
-    const float spread = std::max(1.5f, em * 0.125f);
+    // (the outline: the letter spread by a disc, or the retro ones' by a square, a dot wide)
+    const bool square = m_font->dots > 0;
+    const float spread = square ? std::max(2.0f, std::round(em / m_font->dots)) : std::max(1.5f, em * 0.125f);
     const int edge = static_cast<int>(std::ceil(spread + 0.5f));
     letter.left = left - edge;
     letter.top = top - edge;
@@ -158,7 +179,8 @@ const SmoothText::Letter &SmoothText::LetterOf(uint32_t code, float em) {
             letter.ink[static_cast<size_t>(y + edge) * letter.width + x + edge] = dot;
             for (int dy = -edge; dy <= edge; dy++) {
                 for (int dx = -edge; dx <= edge; dx++) {
-                    const float near = std::clamp(spread + 0.5f - std::sqrt(static_cast<float>(dx * dx + dy * dy)), 0.0f, 1.0f);
+                    const float away = square ? static_cast<float>(std::max(std::abs(dx), std::abs(dy))) : std::sqrt(static_cast<float>(dx * dx + dy * dy));
+                    const float near = std::clamp(spread + (square ? 1.0f : 0.5f) - away, 0.0f, 1.0f);
                     uint8_t &to = letter.edge[static_cast<size_t>(y + edge + dy) * letter.width + x + edge + dx];
                     to = std::max(to, static_cast<uint8_t>(static_cast<float>(dot) * near));
                 }

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Tommy McLeroy. Part of cps2recomp.
 //
 // The text over the game (overlay_text.h) in smooth letters at the screen's own size, on a layer over the picture, as
-// Fightcade's is, in the launcher's font (Inter). While one of these is overlay::g_layer, what the port writes over the
+// Fightcade's is, in the launcher's font (Inter), or in square dots (Jersey 10: Display's Overlay font). While one of these is overlay::g_layer, what the port writes over the
 // game is laid out in its widths and kept here, not drawn on the game's picture; Paint then puts it on the layer. Not on
 // an arcade monitor or in a small window, nor in screenshots and videos, which have the picture's own pixels.
 #pragma once
@@ -22,6 +22,9 @@ class SmoothText : public overlay::Layer {
 public:
     SmoothText();
     ~SmoothText() override;
+
+    // The letters from now on: the smooth ones, or the retro ones, each of whose dots is a whole number of pixels
+    void Retro(bool on);
 
     // The picture is to be `width` x `height` pixels of the layer: false where that is too small for these letters
     // (`lines`: how many of the game's own it shows)
@@ -53,7 +56,8 @@ private:
     float Advance(uint32_t code, float em) const;
     const Letter &LetterOf(uint32_t code, float em);
 
-    std::unique_ptr<Font> m_font;
+    std::unique_ptr<Font> m_smooth, m_retro;
+    Font *m_font; // (the one of them in use)
     std::map<std::pair<uint32_t, int>, Letter> m_letters; // (by letter and size, in quarters of a pixel)
     std::vector<Written> m_lines;
     float m_width = 0, m_height = 0, m_across = 1, m_down = 1; // (the picture on the layer; a pixel of the game's)

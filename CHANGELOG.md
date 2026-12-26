@@ -20,6 +20,7 @@
 - **The ping is at the top right**, on the same line as the names and the score, above the health bars, as on Fightcade.
   Network stats → Detailed adds jitter, rollbacks and each player's delay there.
 - **Fewer settings for it**: Ping and Input delay are part of Network stats, and Overlay text is Normal, Large or Extra large.
+- **Overlay font** (Display, and the Online menu): Smooth, or Retro, in square dots.
 - **Window size 1x** (Display): the board's own 224 lines, for a program that enlarges the window itself.
 - **Android TV** (issue #629): the app is listed among a TV's apps, with a picture of its own.
 
