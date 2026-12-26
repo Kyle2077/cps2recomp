@@ -79,6 +79,13 @@ float SmoothText::Em(overlay::Size size) const {
 }
 
 float SmoothText::Advance(uint32_t code, float em) const {
+    if (code >= overlay::kEvenDigit && code <= overlay::kEvenDigit + 10) {
+        float widest = 0;
+        for (uint32_t digit = '0'; digit <= '9'; digit++) {
+            widest = std::max(widest, Advance(digit, em));
+        }
+        return std::ceil(widest);
+    }
     if (recomp::text::Hangul(code)) {
         return em;
     }
@@ -206,10 +213,14 @@ void SmoothText::Paint(std::vector<uint32_t> &pixels, int width, int height, flo
         for (const bool ink : {false, true}) {
             float pen = left + line.x * m_across;
             for (size_t at = 0, bytes = 0; at < line.text.size(); at += bytes) {
-                const uint32_t code = recomp::text::Decode(line.text.data() + at, line.text.size() - at, bytes);
+                const uint32_t said = recomp::text::Decode(line.text.data() + at, line.text.size() - at, bytes);
+                const float advance = Advance(said, em);
+                const bool even = said >= overlay::kEvenDigit && said <= overlay::kEvenDigit + 10;
+                const uint32_t code = !even ? said : said == overlay::kEvenDigit + 10 ? ' ' : said - overlay::kEvenDigit + '0';
+                const float aside = even ? std::floor((advance - Advance(code, em)) / 2) : 0; // (in the middle of its place)
                 const Letter &letter = LetterOf(code, em);
                 const std::vector<uint8_t> &from = ink ? letter.ink : letter.edge;
-                const int x0 = static_cast<int>(std::lround(pen)) + letter.left, y0 = static_cast<int>(base) + letter.top;
+                const int x0 = static_cast<int>(std::lround(pen + aside)) + letter.left, y0 = static_cast<int>(base) + letter.top;
                 for (int y = 0; y < letter.height; y++) {
                     for (int x = 0; x < letter.width; x++) {
                         const uint32_t a = static_cast<uint32_t>(from[static_cast<size_t>(y) * letter.width + x]) * line.colour.a / 255;
@@ -220,7 +231,7 @@ void SmoothText::Paint(std::vector<uint32_t> &pixels, int width, int height, flo
                         }
                     }
                 }
-                pen += Advance(code, em);
+                pen += advance;
             }
         }
     }

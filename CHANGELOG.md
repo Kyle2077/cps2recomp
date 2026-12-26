@@ -19,6 +19,7 @@
   them; an arcade monitor keeps the pixel letters).
 - **The ping is at the top right**, on the same line as the names and the score, above the health bars, as on Fightcade.
   Network stats → Detailed adds jitter, rollbacks and each player's delay there, and Corner stacks it all at the top right.
+  Only the numbers move as they change, and a win streak is under the name, out of their way.
 - **Fewer settings for it**: Ping and Input delay are part of Network stats, and Overlay text is Normal, Large or Extra large.
 - **Overlay font** (Display, and the Online menu): Retro, in square dots, or Smooth, the launcher's font.
 - **Window size 1x** (Display): the board's own 224 lines, for a program that enlarges the window itself.

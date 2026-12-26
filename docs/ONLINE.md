@@ -255,7 +255,8 @@ right. **Detailed** adds the jitter (how far each packet's time there and back i
 the most frames a rollback went back in the last whole second and, at the left, each machine's players with their input delay,
 run-ahead and Early frame (said in the hello; ? until known), and One frame less in the games that have it (each player's own).
 **Corner** stacks all of it in three lines at the top right, with the frame rate (the FPS counter is then not drawn as well).
-Beside long or large names the readings are shortened; what still finds no room goes under the names.
+Beside long or large names the readings are shortened; what still finds no room goes under the names. Each number has a place of its own (`overlay::Number`), so that the words
+around it stay where they are, and a win streak is under the player's name while any of it shows.
 **N SPECTATORS** shows at the bottom for the players for five seconds as someone starts or stops watching, Network stats or not.
 
 **Overlay text** (Display) is the size of all the port writes over the game: Normal, Large or Extra large. In the window it is at

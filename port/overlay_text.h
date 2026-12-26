@@ -59,6 +59,27 @@ inline int Width(const std::string &text, Size size) {
     return std::max(0, width - 1); // (the last letter's gap left out)
 }
 
+// A reading's number, for words around it that are to stay where they are as it changes: at least `places` characters, filled up
+// from the left, each as wide as the next (on the layer the digits have widths of their own: there kEvenDigit's stand for
+// them, all as wide as the widest, and kEvenDigit + 10 for a blank one)
+constexpr uint32_t kEvenDigit = 0xE000;
+inline std::string Number(const std::string &number, size_t places) {
+    const std::string filled = std::string(number.size() < places ? places - number.size() : 0, ' ') + number;
+    if (!g_layer) {
+        return filled;
+    }
+    std::string text;
+    for (const char c : filled) {
+        if (c == ' ' || (c >= '0' && c <= '9')) {
+            text += "\xEE\x80"; // (U+E000 to U+E00A)
+            text += static_cast<char>(0x80 + (c == ' ' ? 10 : c - '0'));
+        } else {
+            text += c;
+        }
+    }
+    return text;
+}
+
 // The size, or the largest under it that `text` fits `room` pixels in (Small where none does)
 inline Size Fitting(const std::string &text, Size size, int room) {
     while (size != Size::Small && Width(text, size) > room) {
