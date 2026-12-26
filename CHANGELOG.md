@@ -33,12 +33,13 @@
   Both characters go on now, each with the health it had left and a little back, whoever is on first staying on.
 - **No Test menu row where the board has none** (issue #672): Final Fight, Ultra Final Fighter, Ghouls'n Ghosts and
   Daimakaimura. It did nothing there; their settings are on the Board page.
-- **All the text over the game in smooth letters**: names, score, ping, chat, notices, training readouts, the modes' counters, the
+- **All the text over the game in new letters**: names, score, ping, chat, notices, training readouts, the modes' counters, the
   replay bar, the FPS counter and the timer are at the screen's own size, outlined, with no boxes behind them (High contrast has
   them; an arcade monitor keeps the pixel letters).
 - **The ping is at the top right**, on the same line as the names and the score, above the health bars, as on Fightcade.
   Network stats → Detailed adds jitter, rollbacks and each player's delay there.
 - **Fewer settings for it**: Ping and Input delay are part of Network stats, and Overlay text is Normal, Large or Extra large.
+- **Overlay font** (Display, and the Online menu): Retro, in square dots, or Smooth, the launcher's font.
 - **Window size 1x** (Display): the board's own 224 lines, for a program that enlarges the window itself.
 - **Android TV** (issue #629): the app is listed among a TV's apps, with a picture of its own.
 

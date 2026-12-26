@@ -1091,6 +1091,10 @@ void RegisterPortFeatures() {
                                   "The size of what the port writes over the game: online names, network stats, notices, the FPS "
                                   "counter and the timer. A line that doesn't fit is drawn smaller. A match's code is never smaller than Large.",
                                   0, {"Normal", "Large", "Extra large"}});
+    TheGame().features.push_back({"overlay_font", "Display", "Overlay font",
+                                  "The letters of what the port writes over the game: Retro, square dots, or Smooth, the launcher's. "
+                                  "An arcade monitor or a small window keeps the game's own dots.",
+                                  0, {"Retro", "Smooth"}});
     TheGame().features.push_back({"input_lag", "Display", "Input lag readout",
                                   "At the bottom of the picture: how many frames the game itself takes to show a press (found in a "
                                   "fight, by running the next frames with and without one), online the match's input delay, what "
@@ -2902,6 +2906,7 @@ void Port::WindowShot(const std::string &path) const {
     const int wide = port::Turned() ? kTall * 4 / 3 : kTall * 4 / 3 * ShownWidth() / Video::kWidth;
     // (the text over the game in the screen's letters, as in the window: frontend_sdl.cpp)
     static SmoothText lines;
+    lines.Retro(FeatureValue("overlay_font") == 0);
     const bool smooth = !port::Turned() && lines.Fit(static_cast<float>(wide), kTall, Video::kHeight);
     overlay::g_layer = smooth ? &lines : nullptr;
     MenuPicture(pixels, width, height, wide, kTall);
@@ -3036,7 +3041,7 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
     const bool watching = matches.playing && !matches.anyTaken(); // (the replay's bar says it)
     const bool unseen = OnlineUnseen();
     const bool told = !watching && (unseen || paused || hurried || (!menu.FullSpeed() && speedTicks > 0));
-    std::string network, delays; // (Network stats: at the right of the top line, and at its left)
+    std::string networkSaid[2], delaysSaid[2]; // (Network stats, short and in words: at the right of the top line, and at its left)
     int said = 0; // (how high the lines said so far reach)
     if (told) {
         char text[64];
@@ -3087,27 +3092,28 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         // less when on. A spectator sees the match's, as the host sends it (Netplay::MatchSaid). Drawn after the names below)
         const int stats = !waiting && net->MatchSaid() ? FeatureValue("online_stats") : 0;
         if (stats) {
-            // (in words where the letters are the screen's; short where they are the picture's own, which are wider)
-            const bool words = overlay::g_layer;
-            network = (words ? "Ping " : "") + std::to_string(net->MatchPing()) + "ms";
-            if (stats > 1) {
-                char jitter[16];
-                snprintf(jitter, sizeof(jitter), "%.1f", net->MatchJitter());
-                int count = 0, most = 0;
-                net->MatchRollbacks(count, most);
-                network += words ? std::string("  |  Jitter ") + jitter + "  |  Rollback " + std::to_string(most) + "f"
-                                 : std::string("  J") + jitter + "  RB" + std::to_string(most);
-            }
-            network += net->MatchRelayed() ? (words ? "  |  Relay" : "  RELAY") : "";
-            for (int m = 0; stats > 1 && m < net->Machines(); ++m) {
-                delays += !m ? "" : words ? "  |  " : "  ";
-                for (int person = 0; person < net->People(m); ++person) {
-                    delays += (person ? "+P" : "P") + std::to_string(net->Player(m, person) + 1);
+            // (in words where the letters are the screen's and there is room; short else, and where they are the picture's own, wider)
+            for (const bool words : {false, true}) {
+                networkSaid[words] = (words ? "Ping " : "") + std::to_string(net->MatchPing()) + "ms";
+                if (stats > 1) {
+                    char jitter[16];
+                    snprintf(jitter, sizeof(jitter), "%.1f", net->MatchJitter());
+                    int count = 0, most = 0;
+                    net->MatchRollbacks(count, most);
+                    networkSaid[words] += words ? std::string("  |  Jitter ") + jitter + "  |  Rollback " + std::to_string(most) + "f"
+                                     : std::string("  J") + jitter + "  RB" + std::to_string(most);
                 }
-                const int ahead = net->AheadOf(m);
-                const std::string by = ahead < 0 ? "?" : std::to_string(ahead);
-                delays += (words ? " delay " : " D") + std::to_string(net->DelayOf(m)) + (ahead ? (words ? " run-ahead " : "-RA") + by : "") +
-                          (net->EarlyOf(m) > 0 ? (words ? " early" : " EF") : "") + (net->OneLessOf(m) > 0 ? (words ? " -1 frame" : " 1F") : "");
+                networkSaid[words] += net->MatchRelayed() ? (words ? "  |  Relay" : "  RELAY") : "";
+                for (int m = 0; stats > 1 && m < net->Machines(); ++m) {
+                    delaysSaid[words] += !m ? "" : words ? "  |  " : "  ";
+                    for (int person = 0; person < net->People(m); ++person) {
+                        delaysSaid[words] += (person ? "+P" : "P") + std::to_string(net->Player(m, person) + 1);
+                    }
+                    const int ahead = net->AheadOf(m);
+                    const std::string by = ahead < 0 ? "?" : std::to_string(ahead);
+                    delaysSaid[words] += (words ? " delay " : " D") + std::to_string(net->DelayOf(m)) + (ahead ? (words ? " run-ahead " : "-RA") + by : "") +
+                              (net->EarlyOf(m) > 0 ? (words ? " early" : " EF") : "") + (net->OneLessOf(m) > 0 ? (words ? " -1 frame" : " 1F") : "");
+                }
             }
         }
         if (*text) {
@@ -3224,7 +3230,7 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         overlay::Size namesSize = OverlaySize();
         // (behind the top line, the picture's top edge darkened from side to side, fading out under the letters: the game's
         // own scores are there)
-        if (!hidden || net->Set().Counting() || (notices && !network.empty())) {
+        if (!hidden || net->Set().Counting() || (notices && !networkSaid[0].empty())) {
             const int solid = overlay::LineHeight(hidden && !net->Set().Counting() ? overlay::Size::Small : namesSize) - 1;
             constexpr int kFade = 4;
             for (int y = 0; y < solid + kFade; y++) {
@@ -3326,12 +3332,18 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
             constexpr int kEdge = 3, kApart = 6;
             const int tall = overlay::LineHeight(kSize), under = static_cast<int>(fpsY) - 1;
             // (both under it, side by side where the picture is wide enough)
+            const auto fitting = [&](int across, bool right) { return right ? taken[1] + kApart + across + kEdge <= W : kEdge + across + kApart <= taken[0]; };
+            // (each reading in words if they fit on the line, or if not even the short ones do)
+            const auto chosen = [&](const std::string (&said)[2], bool right) -> const std::string & {
+                return said[overlay::g_layer && (fitting(overlay::Width(said[1], kSize), right) || !fitting(overlay::Width(said[0], kSize), right))];
+            };
+            const std::string &network = chosen(networkSaid, true), &delays = chosen(delaysSaid, false);
             const bool abreast = overlay::Width(network, kSize) + overlay::Width(delays, kSize) + 2 * kEdge + kApart <= W;
             int below = under, lowest = under;
             const auto reading = [&](const std::string &text, bool right) {
                 if (text.empty()) return;
                 const int across = overlay::Width(text, kSize);
-                const bool fits = right ? taken[1] + kApart + across + kEdge <= W : kEdge + across + kApart <= taken[0];
+                const bool fits = fitting(across, right);
                 int y = fits ? 0 : below;
                 for (const std::string &line : overlay::Lines(text, kSize, W - 2 * kEdge)) {
                     const int width = overlay::Width(line, kSize), x = right ? W - kEdge - width : kEdge;
@@ -6055,7 +6067,7 @@ void Port::OpenOnlineMenu() {
         // Network stats has the match's)
         online.tab = "Overlay";
         online.description = "What is drawn over the match on your screen. The match goes on; the players see none of this.";
-        for (const char *key : {"online_stats", "overlay_text", "online_chat_letters", "overlay_opacity", "online_hide_names", "online_hide_streak"}) {
+        for (const char *key : {"online_stats", "overlay_text", "overlay_font", "online_chat_letters", "overlay_opacity", "online_hide_names", "online_hide_streak"}) {
             if (const Feature *feature = FindFeature(key)) row(*feature, Menu::kOnlinePage, OnlineRow::Own, 0);
         }
     } else {
@@ -6142,7 +6154,7 @@ void Port::OpenOnlineMenu() {
             if (watching) {
                 const auto under = std::find_if(TheGame().pages.begin(), TheGame().pages.end(), [&](const Page &p) { return page == p.name; });
                 const std::string top = under != TheGame().pages.end() && *under->parent ? under->parent : page;
-                if ((top != "Display" && top != "Sound") || name == "input_lag" || name == "zoom_shortcuts" || name == "overlay_opacity" || name == "overlay_text") {
+                if ((top != "Display" && top != "Sound") || name == "input_lag" || name == "zoom_shortcuts" || name == "overlay_opacity" || name == "overlay_text" || name == "overlay_font") {
                     continue;
                 }
             }
@@ -7126,7 +7138,7 @@ std::string LauncherFeatureList() {
     // recomp-common settings.h's kFeatureLauncher. The board's own settings are its own card on the game's page, and
     // Keyboard only is on the Controllers page: launcher/src/description.cpp)
     static const char *const kInLauncher[] = {
-        "window_size", "display_drawn", "display_vsync", "display_borderless", "overlay_opacity", "overlay_text",                //  the window and how it is drawn
+        "window_size", "display_drawn", "display_vsync", "display_borderless", "overlay_opacity", "overlay_text", "overlay_font", // the window and how it is drawn
         "crt_output", "crt_display",                                                 // the arcade monitor's mode
         "online_first_to", "online_unlisted", "online_host_delay", "online_people", "online_side", // set before hosting or joining
         "online_chat_private", "online_mute_spectators",              // the spectators' chat (and the match's menu)

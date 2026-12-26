@@ -258,6 +258,10 @@ Both fonts use the SIL Open Font License 1.1. See `recomp-common/launcher/GowunD
 Its letters (`port/overlay_font.inc`) are the Latin ones of [Inter](https://github.com/rsms/inter) SemiBold, copyright 2020 The Inter
 Project Authors. SIL Open Font License 1.1: see `port/Inter-OFL.txt`.
 
+The retro ones (`port/overlay_font_retro.inc`) are the Latin letters of
+[Jersey 10](https://github.com/scfried/soft-type-jersey), copyright 2023 The Soft Type Project Authors. SIL Open Font License 1.1: see
+`port/Jersey10-OFL.txt`.
+
 ### CPS+ 2.0 soundtrack packs (BSD-3-Clause)
 
 `third_party/cpsplus2.h` and `third_party/cpsplus2_audio.h` provide CPS+ soundtrack playback.
