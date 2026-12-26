@@ -165,7 +165,7 @@ void Menu::Configure(bool withStates) {
     }
     config.pages.push_back({"Arcade monitor", "Display", "A CRT at the board's own resolution: set on the launcher."});
     // (the preset drawing now's own settings: with no shader it has no rows, and is not there)
-    config.pages.push_back({recomp::shaders::kParametersPage, recomp::layout::kDisplay, recomp::shaders::kParametersPageDescription, false});
+    config.pages.push_back({recomp::shaders::kParametersPage, recomp::layout::kDisplay, recomp::shaders::kParametersPageSharedDescription, false});
     std::vector<std::string> modes;
     for (const cps2recomp::Page &page : game.pages) {
         if (std::any_of(std::begin(standard), std::end(standard), [&page](const char *name) { return !strcmp(page.name, name); })) {
@@ -425,10 +425,7 @@ void Menu::Configure(bool withStates) {
             if (shaderSet) {
                 shaderSet(shaderParameters[k].name, shaderValues[k]);
             }
-            recomp::Ini settings(cps2recomp::SettingsPath());
-            settings.load();
-            recomp::shaders::Keep(settings, shaderKey, shaderParameters[k], shaderValues[k]);
-            settings.save();
+            recomp::shaders::KeepValue(cps2recomp::SettingsPath(), shaderKey, shaderParameters[k], shaderValues[k]);
             return;
         }
         const size_t feature = featureOf(row);
