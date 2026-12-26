@@ -12,6 +12,7 @@ no name for yet by number.
 - [Alien vs. Predator](#alien-vs-predator) (23)
 - [Battle Circuit](#battle-circuit) (14)
 - [Cadillacs and Dinosaurs](#cadillacs-and-dinosaurs) (28)
+- [Capcom World 2](#capcom-world-2) (40)
 - [Captain Commando](#captain-commando) (31)
 - [Carrier Air Wing](#carrier-air-wing) (24)
 - [Cyberbots: Fullmetal Madness](#cyberbots-fullmetal-madness) (32)
@@ -34,6 +35,7 @@ no name for yet by number.
 - [Nemo](#nemo) (23)
 - [Mega Twins](#mega-twins) (25)
 - [Mega Man: The Power Battle](#mega-man-the-power-battle) (31)
+- [Mega Man: The Power Battle (CPS-2)](#mega-man-the-power-battle-cps-2) (31)
 - [Mega Man 2: The Power Fighters](#mega-man-2-the-power-fighters) (45)
 - [Mighty! Pang](#mighty-pang) (26)
 - [Mercs](#mercs) (19)
@@ -42,6 +44,7 @@ no name for yet by number.
 - [Progear](#progear) (10)
 - [Progear Japan](#progear-japan) (10)
 - [Quiz & Dragons](#quiz--dragons) (43)
+- [Quiz Nanairo Dreams](#quiz-nanairo-dreams) (40)
 - [Puzz Loop 2](#puzz-loop-2) (16)
 - [Street Fighter Alpha](#street-fighter-alpha) (37)
 - [Street Fighter Alpha 2](#street-fighter-alpha-2) (59)
@@ -174,6 +177,51 @@ no name for yet by number.
 | `fanfare_1e` | `1E` | A short fanfare (where it plays is not known yet) (played once) |
 | `fanfare_22` | `22` | A piece the board plays once (where is not known yet) (played once) |
 | `fanfare_26` | `26` | A short fanfare (where it plays is not known yet) (played once) |
+
+## Capcom World 2
+
+| File name | Number | What it is |
+|---|---|---|
+| `story` | `02` | The story |
+| `name` | `17` | A name for the ranking |
+| `hero` | `12` | The choice of a hero |
+| `course` | `11` | The choice of a course |
+| `beginner_1` | `00` | Beginner course: stage 1 |
+| `beginner_2` | `01` | Beginner course: stage 2 |
+| `normal_1` | `03` | Normal course: stages 1 and 2 |
+| `normal_3` | `04` | Normal course: stage 3 |
+| `normal_4` | `05` | Normal course: stages 4 and 5 |
+| `expert_1` | `07` | Expert course: stage 1 |
+| `expert_2` | `08` | Expert course: stage 2 |
+| `expert_3` | `09` | Expert course: stage 3 |
+| `expert_4` | `0A` | Expert course: stages 4 to 7 |
+| `expert_8` | `0B` | Expert course: stage 8 |
+| `expert_9` | `0C` | Expert course: stage 9 |
+| `questions_beginner_1` | `46` | Beginner course: the first questions |
+| `questions_beginner_2` | `47` | Beginner course: from the fifth question |
+| `questions_beginner_3` | `48` | Beginner course: from the eighth question |
+| `questions_normal_1` | `49` | Normal course: the first questions |
+| `questions_normal_2` | `4A` | Normal course: from the fifth question |
+| `questions_normal_3` | `4B` | Normal course: from the eighth question |
+| `questions_expert_1` | `4C` | Expert course: the first questions |
+| `questions_expert_2` | `4D` | Expert course: from the fifth question |
+| `questions_expert_3` | `4E` | Expert course: from the eighth question |
+| `questions_boss_1` | `4F` | A boss: the first questions |
+| `questions_boss_2` | `50` | A boss: from the fifth question |
+| `questions_boss_3` | `51` | A boss: from the eighth question |
+| `questions_strong_1` | `52` | A strong opponent: the first questions |
+| `questions_strong_2` | `53` | A strong opponent: from the fifth question |
+| `questions_strong_3` | `54` | A strong opponent: from the eighth question |
+| `last_vitality` | `56` | The last vitality |
+| `final` | `1B` | The last battle |
+| `opponent` | `0D` | An opponent |
+| `meeting` | `10` | Somebody on the way |
+| `won` | `0F` | A fight won |
+| `points` | `18` | The points |
+| `last_gate` | `1A` | Before the last battle |
+| `stage_over` | `0E` | A stage crossed |
+| `ending` | `19` | The ending |
+| `game_over` | `16` | The end of a game |
 
 ## Captain Commando
 
@@ -839,6 +887,10 @@ no name for yet by number.
 | `continue` | `0A` | Continue |
 | `game_over` | `0B` | Game Over |
 
+## Mega Man: The Power Battle (CPS-2)
+
+The same songs as [Mega Man: The Power Battle](#mega-man-the-power-battle).
+
 ## Mega Man 2: The Power Fighters
 
 | File name | Number | What it is |
@@ -1058,6 +1110,51 @@ The same songs as [Progear](#progear).
 | `ending` | `41` | Ending |
 | `name_entry` | `42` | Name Entry |
 | `ranking` | `43` | Ranking |
+
+## Quiz Nanairo Dreams
+
+| File name | Number | What it is |
+|---|---|---|
+| `capcom` | `2E` | The first notices |
+| `story_1` | `24` | The show: the story, its beginning |
+| `story_2` | `25` | The show: the story, its end |
+| `ranking` | `2A` | The ranking |
+| `fairy` | `0A` | The fairy |
+| `name` | `0C` | A new player's name |
+| `board_spring` | `0D` | The board, April to June |
+| `board_summer` | `20` | The board, July to September |
+| `megumi` | `01` | Megumi Morinaga |
+| `kumiko` | `02` | Kumiko Ezaki |
+| `emi` | `03` | Emi Sakuma |
+| `saki` | `04` | Saki Kanebo |
+| `mayumi` | `05` | Mayumi Tohato |
+| `momoko` | `06` | Momoko Fujiya |
+| `charlotte` | `07` | Charlotte |
+| `comic` | `08` | Somebody else in town |
+| `demon` | `0B` | The demon |
+| `hearts` | `12` | Whose heart do you want to know? |
+| `month` | `11` | A new month |
+| `scene_13` | `13` | Scenes with Kumiko |
+| `scene_19` | `19` | A scene with Kumiko |
+| `scene_16` | `16` | A scene with Momoko |
+| `scene_1c` | `1C` | Scenes with Momoko and Megumi |
+| `scene_14` | `14` | Scenes with Charlotte: 14 |
+| `scene_1e` | `1E` | Scenes with Charlotte: 1E |
+| `scene_1f` | `1F` | Scenes with Charlotte: 1F |
+| `scene_18` | `18` | Scenes with Saki |
+| `scene_15` | `15` | Scenes with Mayumi and Megumi |
+| `scene_1d` | `1D` | A scene with Mayumi |
+| `scene_17` | `17` | Scenes with Kumiko and Momoko |
+| `scene_1a` | `1A` | Scenes with several of them |
+| `danger` | `1B` | Danger |
+| `heroine` | `23` | The masked heroine |
+| `demon_king_1` | `21` | The demon king |
+| `demon_king_2` | `22` | The demon king's true shape |
+| `staff` | `2D` | The staff, after a happy ending |
+| `ending_megumi` | `2B` | Megumi's ending |
+| `ending` | `2C` | The others' endings, and the staff |
+| `continue` | `0F` | Continue? |
+| `game_over` | `10` | The end of a game |
 
 ## Puzz Loop 2
 
