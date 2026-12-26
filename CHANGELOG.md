@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Gulun.Pa!** (early; `games/gulunpa`, set `gulunpa`, CPS-1, Japan 931220 L): Capcom's unsold prototype of 1993, critters to line up by
+  fours with a ring that turns them, for one player or two against each other or side by side, at one machine or online. Free play (which its
+  program has and never turns on), a start at any level, any of the board's twenty-one unused songs, cheats, score attack, attract mode by its
+  parts, the pictures in a viewer, the board's settings, the two rankings kept, the custom soundtrack.
 - **Capcom World 2** (early; `games/cworld2j`, set `cworld2j`, CPS-1, Japan 920611): Capcom's 1992 quiz across a kingdom, by the throw of a
   die and against its own characters, in Japanese, for one or two players, at one machine or online. A start at any of its sixteen stages,
   the right answer marked and four other cheats, score attack, attract mode by its parts, the stages in a viewer, the board's settings, the
