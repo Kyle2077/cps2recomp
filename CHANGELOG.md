@@ -6,6 +6,12 @@
   April to September, in Japanese, for one or two players, at one machine or online. A start in any month, the right answer marked and five
   other cheats, score attack, attract mode by its parts, the six months' boards in a viewer, the board's settings, the ranking kept, the
   custom soundtrack. The toolkit knows a CPS-2 board with four answer buttons and no stick (`board = cps2 answer_buttons`).
+- **Mega Man: The Power Battle (CPS-2)** (early; `games/mmancp2u`, set `mmancp2u`, USA 951006): the game's CPS-2 version, with QSound, beside the
+  CPS-1 one under its row in the launcher. It builds the CPS-1 game's sources and has all it has: a start at any of the 24 fights, hit boxes,
+  the stage and model viewers, score attack, attract mode by its parts, cheats, the high scores kept, and the board's settings (the test menu's).
+- **Shader settings are the same in every game**: what you change under Display > Shader settings is kept for that shader in
+  the whole collection, and no longer has to be set again in each game. Settings you had already made are taken from the
+  first game you play with that shader.
 - **Other games' stages, wide and with invisible walls**: at a stage's end another game's stage now moves with the
   fighters (it stood 64 columns off, with a black strip behind them), and the parts of the wide view no board ever showed
   are filled right across, in every game with widescreen. Its far planes stop where their art does.
