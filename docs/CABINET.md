@@ -104,6 +104,7 @@ the in-game menu.
 | Marvel Super Heroes vs. Street Fighter Japan | `mshvsfj` |
 | Marvel vs. Capcom | `mvsc` |
 | Mega Man: The Power Battle | `megaman` |
+| Mega Man: The Power Battle (CPS-2) | `mmancp2u` |
 | Mighty Pang | `mpang` |
 | Mercs | `mercs` |
 | Muscle Bomber Duo | `mbombrd` |
@@ -114,6 +115,7 @@ the in-game menu.
 | Mega Man 2: The Power Fighters | `megaman2` |
 | Quiz & Dragons | `qad` |
 | Puzz Loop 2 | `pzloop2` |
+| Quiz Nanairo Dreams | `qndream` |
 | Ring of Destruction | `ringdest` |
 | Saturday Night Slam Masters | `slammast` |
 | Street Fighter Alpha | `sfa` |

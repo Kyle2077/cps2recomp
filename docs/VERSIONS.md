@@ -1,6 +1,6 @@
 # Regions and patches
 
-Every ROM set CPS-2 Recomp plays: 171 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
+Every ROM set CPS-2 Recomp plays: 173 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
 included.
 
 <!-- Made by tools/versions.py from games/*/game.cfg and games/*/patched/*.cfg: change those, not this. -->
@@ -142,6 +142,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Mars Matrix](../games/mmatrix/README.md) | `mmatrix` (USA 000412) | `mmatrixa` (Asia 000412), `mmatrixj` (Japan 000412) |
 | [Mega Man 2: The Power Fighters](../games/megaman2/README.md) | `megaman2` (USA 960708) | `megaman2a` (Asia 960708), `rockman2j` (Japan 960708) |
 | [Mega Man: The Power Battle](../games/megaman/README.md) | `megaman` (CPS1, USA 951006) | `megamana` (CPS1, Asia 951006) |
+| [Mega Man: The Power Battle (CPS-2)](../games/mmancp2u/README.md) | `mmancp2u` (CPS2, USA 951006, SAMPLE Version) | – |
 | [Mega Twins](../games/mtwins/README.md) | `mtwins` (World 900619) | – |
 | [Mighty! Pang](../games/mpang/README.md) | `mpang` (Europe 001010) | – |
 | [Nemo](../games/nemo/README.md) | `nemo` (World 901130) | – |
@@ -150,6 +151,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Progear Japan](../games/progearj/README.md) | `progearj` (Japan 010117) | – |
 | [Puzz Loop 2](../games/pzloop2/README.md) | `pzloop2` (Europe 010302) | – |
 | [Quiz & Dragons](../games/qad/README.md) | `qad` (USA 920701) | – |
+| [Quiz Nanairo Dreams](../games/qndream/README.md) | `qndream` (Japan 960826) | – |
 | [Strider](../games/strider/README.md) | `strider` (USA, B-Board 89624B-2) | – |
 | [Super Gem Fighter Mini Mix](../games/pocket_fighter/README.md) | `sgemf` (USA 970904) | `pfghtj` (Japan 970904), `sgemfa` (Asia 970904), `sgemfh` (Hispanic 970904) |
 | [Super Puzzle Fighter II Turbo](../games/puzzle_fighter/README.md) | `spf2t` (Europe 960529) | `spf2ta` (Asia 960529) |
