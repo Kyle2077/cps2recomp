@@ -54,6 +54,7 @@ the build tells you which one is missing or different.
 | [Progear](../games/progear/README.md) | `progear` | `progearu` (USA 010117) |
 | [Progear (Japan)](../games/progearj/README.md) | `progearj` | `progearj` (Japan 010117) |
 | [Puzz Loop 2](../games/pzloop2/README.md) | `pzloop2` | `pzloop2` (Europe 010302) |
+| [Quiz Nanairo Dreams](../games/qndream/README.md) | `qndream` | `qndream` (Japan 960826) |
 | [Dimahoo](../games/dimahoo/README.md) | `dimahoo` | `dimahoou` (USA 000121) |
 | [1941: Counter Attack](../games/1941/README.md) | `1941` | `1941u` (USA 900227) |
 | [Eco Fighters](../games/ecofghtr/README.md) | `ecofghtr` | `ecofghtru` (USA 940215) |
@@ -73,8 +74,10 @@ the build tells you which one is missing or different.
 | [The Punisher (Japan)](../games/punisherj/README.md) | `punisherj` | `punisherj` (Japan 930422) |
 | [Warriors of Fate](../games/wof/README.md) | `wof` | `wof` (World 921031) |
 | [Mega Man: The Power Battle](../games/megaman/README.md) | `megaman` | `megaman` (USA 951006) or `megamana` (Asia 951006) |
+| [Mega Man: The Power Battle (CPS-2)](../games/mmancp2u/README.md) | `mmancp2u` | `mmancp2u` (USA 951006) |
 | [Forgotten Worlds](../games/forgottn/README.md) | `forgottn` | `forgottn` (World, newer), `forgottna` (World) or `forgottnuaa` (USA) |
 | [Ghouls'n Ghosts (Japan)](../games/daimakair/README.md) | `daimakair` | `daimakair` (Japan, the resale version) |
+| [Gulun.Pa!](../games/gulunpa/README.md) | `gulunpa` | `gulunpa` (Japan 931220 L, prototype) |
 | [Magic Sword](../games/msword/README.md) | `msword` | `msword` (World 900725) |
 | [Mega Man 2: The Power Fighters](../games/megaman2/README.md) | `megaman2` | `megaman2` (USA 960708), `megaman2a` (Asia 960708) or `rockman2j` (Japan 960708) |
 | [Strider](../games/strider/README.md) | `strider` | `strider` (USA, B-Board 89624B-2) |
@@ -86,6 +89,7 @@ the build tells you which one is missing or different.
 | [Pang! 3](../games/pang3/README.md) | `pang3` | `pang3` (Europe 950601) |
 | [Pnickies](../games/pnickies/README.md) | `pnickies` | `pnickj` (Japan 940608) |
 | [Quiz & Dragons](../games/qad/README.md) | `qad` | `qad` (USA 920701) |
+| [Capcom World 2](../games/cworld2j/README.md) | `cworld2j` | `cworld2j` (Japan 920611) |
 | [Dynasty Wars](../games/dynwar/README.md) | `dynwar` | `dynwar` (USA, B-Board 89624B-?) |
 | [Mercs](../games/mercs/README.md) | `mercs` | `mercs` (World 900302) |
 

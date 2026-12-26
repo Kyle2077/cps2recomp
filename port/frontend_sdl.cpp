@@ -524,7 +524,7 @@ int RunWindowed(Port &port) {
     };
     sayPresenter();
     // The preset drawing now's own settings (the menu's Shader settings page, recomp-common/shader_params.h): the player's
-    // kept for it in settings.ini set in the shader, and the menu given them (none, with no shader)
+    // kept for it (the same in every game) set in the shader, and the menu given them (none, with no shader)
     auto applyShaderSettings = [&]() {
         port.menu.shaderParameters.clear();
         port.menu.shaderValues.clear();
@@ -533,11 +533,7 @@ int RunWindowed(Port &port) {
         if (presenter.Shaded()) {
             port.menu.shaderParameters = presenter.Shader()->Parameters();
             port.menu.shaderKey = port.ShaderKey(preset);
-            recomp::Ini settings(port.opt.settingsPath);
-            if (!port.opt.settingsPath.empty()) {
-                settings.load();
-            }
-            port.menu.shaderValues = recomp::shaders::Values(settings, port.menu.shaderKey, port.menu.shaderParameters);
+            port.menu.shaderValues = recomp::shaders::LoadValues(port.opt.settingsPath, port.menu.shaderKey, port.menu.shaderParameters);
             for (size_t i = 0; i < port.menu.shaderParameters.size(); i++) {
                 if (port.menu.shaderValues[i] != port.menu.shaderParameters[i].initial) {
                     presenter.Shader()->SetParameter(port.menu.shaderParameters[i].name, port.menu.shaderValues[i]);

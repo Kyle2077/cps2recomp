@@ -71,6 +71,7 @@ the in-game menu.
 | Battle Circuit | `batcir` |
 | Cadillacs and Dinosaurs | `dino` |
 | Cadillacs and Dinosaurs Japan | `dinoj` |
+| Capcom World 2 | `cworld2j` |
 | Captain Commando | `captcomm` |
 | Carrier Air Wing | `cawing` |
 | Cyberbots: Fullmetal Madness | `cybots` |
@@ -94,6 +95,7 @@ the in-game menu.
 | Ghouls n Ghosts | `ghouls` |
 | Ghouls n Ghosts Japan | `daimakair` |
 | Giga Wing | `gigawing` |
+| Gulun.Pa! | `gulunpa` |
 | Hyper Street Fighter II | `hsf2` |
 | Knights of the Round | `knights` |
 | Magic Sword | `msword` |
@@ -104,6 +106,7 @@ the in-game menu.
 | Marvel Super Heroes vs. Street Fighter Japan | `mshvsfj` |
 | Marvel vs. Capcom | `mvsc` |
 | Mega Man: The Power Battle | `megaman` |
+| Mega Man: The Power Battle (CPS-2) | `mmancp2u` |
 | Mighty Pang | `mpang` |
 | Mercs | `mercs` |
 | Muscle Bomber Duo | `mbombrd` |
@@ -114,6 +117,7 @@ the in-game menu.
 | Mega Man 2: The Power Fighters | `megaman2` |
 | Quiz & Dragons | `qad` |
 | Puzz Loop 2 | `pzloop2` |
+| Quiz Nanairo Dreams | `qndream` |
 | Ring of Destruction | `ringdest` |
 | Saturday Night Slam Masters | `slammast` |
 | Street Fighter Alpha | `sfa` |
