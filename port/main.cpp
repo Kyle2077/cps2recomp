@@ -104,6 +104,7 @@ namespace {
     // Overlay text (and, after "Same as overlay text", Chat text): the sizes in the order of the choices, the first the
     // usual (and for the fourth there was in 2.8.0, "Small", which was this one)
     constexpr overlay::Size kOverlaySizes[] = {overlay::Size::Small, overlay::Size::Large, overlay::Size::ExtraLarge};
+    constexpr int kStatsCorner = 3; // (Network stats' last choice)
     overlay::Size OverlaySizeOf(int choice) {
         return kOverlaySizes[choice >= 0 && choice < 3 ? choice : 0];
     }
@@ -1132,8 +1133,8 @@ void RegisterPortFeatures() {
     TheGame().features.push_back({"online_stats", "Online", "Network stats",
                                   "Online, along the top of the picture. Simple: the ping, at the right. Detailed adds J, how much it varies in ms, RB, "
                                   "the most frames a rollback went back in the last second, and, at the left, each player's input delay (D) and "
-                                  "run-ahead (RA). Spectators see the match's.",
-                                  kFeatureEnhanced, {"Off", "Simple", "Detailed"}});
+                                  "run-ahead (RA). Corner stacks all of it at the top right, with the FPS. Spectators see the match's.",
+                                  kFeatureEnhanced, {"Off", "Simple", "Detailed", "Corner"}});
     TheGame().features.push_back({"online_link_rtt", "Online", "Show direct link RTT",
                                   "Show the measured round-trip time to each directly connected machine, labelled by player number. Guests see their link to the host.",
                                   0});
@@ -3041,6 +3042,7 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
     const bool watching = matches.playing && !matches.anyTaken(); // (the replay's bar says it)
     const bool unseen = OnlineUnseen();
     const bool told = !watching && (unseen || paused || hurried || (!menu.FullSpeed() && speedTicks > 0));
+    std::string cornerSaid[3]; // (Network stats at Corner: its lines)
     std::string networkSaid[2], delaysSaid[2]; // (Network stats, short and in words: at the right of the top line, and at its left)
     int said = 0; // (how high the lines said so far reach)
     if (told) {
@@ -3091,21 +3093,44 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         // back in the last second and, at the left, each machine's players with their input delay, run-ahead, and Early frame and One frame
         // less when on. A spectator sees the match's, as the host sends it (Netplay::MatchSaid). Drawn after the names below)
         const int stats = !waiting && net->MatchSaid() ? FeatureValue("online_stats") : 0;
+        if (stats == kStatsCorner) {
+            int count = 0, most = 0;
+            net->MatchRollbacks(count, most);
+            char rate[24], jitter[24];
+            snprintf(rate, sizeof(rate), "%.2f", fps.rate);
+            snprintf(jitter, sizeof(jitter), "%.1f", net->MatchJitter());
+            // (the numbers in places of their own: only they change, the words stay where they are)
+            cornerSaid[0] = overlay::Number(rate, 5) + " fps | Rollback " + overlay::Number(std::to_string(most), 1) + "f";
+            cornerSaid[1] = "Ping " + overlay::Number(std::to_string(net->MatchPing()), 3) + "ms | Jitter " + overlay::Number(jitter, 4) + "ms" +
+                            (net->MatchRelayed() ? " | Relay" : "");
+            for (int m = 0; m < net->Machines(); ++m) {
+                cornerSaid[2] += m ? " | " : "";
+                for (int person = 0; person < net->People(m); ++person) {
+                    cornerSaid[2] += (person ? "+P" : "P") + std::to_string(net->Player(m, person) + 1);
+                }
+                const int ahead = net->AheadOf(m);
+                cornerSaid[2] += ": d" + overlay::Number(std::to_string(net->DelayOf(m)), 1) + "-ra" + (ahead < 0 ? std::string("?") : overlay::Number(std::to_string(ahead), 1)) +
+                                 (net->EarlyOf(m) > 0 ? "-ef" : "") + (net->OneLessOf(m) > 0 ? "-1f" : "");
+            }
+        }
         if (stats) {
             // (in words where the letters are the screen's and there is room; short else, and where they are the picture's own, wider)
             for (const bool words : {false, true}) {
-                networkSaid[words] = (words ? "Ping " : "") + std::to_string(net->MatchPing()) + "ms";
+                if (stats == kStatsCorner) {
+                    break;
+                }
+                networkSaid[words] = (words ? "Ping " : "") + overlay::Number(std::to_string(net->MatchPing()), 3) + "ms";
                 if (stats > 1) {
                     char jitter[16];
                     snprintf(jitter, sizeof(jitter), "%.1f", net->MatchJitter());
                     int count = 0, most = 0;
                     net->MatchRollbacks(count, most);
-                    networkSaid[words] += words ? std::string("  |  Jitter ") + jitter + "  |  Rollback " + std::to_string(most) + "f"
-                                     : std::string("  J") + jitter + "  RB" + std::to_string(most);
+                    networkSaid[words] += words ? " | Jitter " + overlay::Number(jitter, 4) + " | Rollback " + overlay::Number(std::to_string(most), 1) + "f"
+                                     : "  J" + overlay::Number(jitter, 4) + "  RB" + overlay::Number(std::to_string(most), 1);
                 }
-                networkSaid[words] += net->MatchRelayed() ? (words ? "  |  Relay" : "  RELAY") : "";
+                networkSaid[words] += net->MatchRelayed() ? (words ? " | Relay" : "  RELAY") : "";
                 for (int m = 0; stats > 1 && m < net->Machines(); ++m) {
-                    delaysSaid[words] += !m ? "" : words ? "  |  " : "  ";
+                    delaysSaid[words] += !m ? "" : words ? " | " : "  ";
                     for (int person = 0; person < net->People(m); ++person) {
                         delaysSaid[words] += (person ? "+P" : "P") + std::to_string(net->Player(m, person) + 1);
                     }
@@ -3230,7 +3255,7 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         overlay::Size namesSize = OverlaySize();
         // (behind the top line, the picture's top edge darkened from side to side, fading out under the letters: the game's
         // own scores are there)
-        if (!hidden || net->Set().Counting() || (notices && !networkSaid[0].empty())) {
+        if (!hidden || net->Set().Counting() || (notices && (!networkSaid[0].empty() || !cornerSaid[0].empty()))) {
             const int solid = overlay::LineHeight(hidden && !net->Set().Counting() ? overlay::Size::Small : namesSize) - 1;
             constexpr int kFade = 4;
             for (int y = 0; y < solid + kFade; y++) {
@@ -3243,8 +3268,8 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         }
         // (the score: a set's, or in Casual the games each side has won, in a fighting game: FirstTo::Counting)
         const bool strip = net->Set().Counting();
+        std::string names[2]; // (in the strip)
         if (strip) {
-            std::string names[2];
             if (!teams && !hidden) {
                 for (int side = 0; side < 2; ++side) {
                     names[side] = SmallHudName(net->Name(side));
@@ -3261,7 +3286,24 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         int taken[2] = {strip ? room[0] : W, strip ? W - room[1] : 0}; // (from where to where the names' line is taken)
         // (each side's names, where the score's strip hasn't them, and its win streak: one line a side along the top)
         for (int side = 0; side < 2 && !hidden; side++) {
-            const bool showStreak = streak[side] >= 2 && !FeatureOn("online_hide_streak");
+            bool showStreak = streak[side] >= 2 && !FeatureOn("online_hide_streak");
+            // (with Network stats at the ends of the line, a win streak goes under the name instead, from the score outwards, so
+            // that they stay where they are)
+            const bool reading = notices && (!networkSaid[0].empty() || !cornerSaid[0].empty());
+            if (showStreak && strip && !teams && reading) {
+                showStreak = false;
+                constexpr overlay::Size kSize = overlay::Size::Small;
+                const std::string wins = "STREAK " + std::to_string(streak[side]);
+                const int width = overlay::Width(wins, kSize), name = overlay::Width(names[side], namesSize), middle = W / 2 + 12;
+                const int x = side ? std::max(middle, taken[1] - 3 - name) : std::min(W - middle, taken[0] + 3 + name) - width;
+                const float y = static_cast<float>(namesTall) - (overlay::g_layer ? 1.75f : 0.0f); // (close under it, above the health bars)
+                canvas.Fill(static_cast<float>(x - 3), std::floor(y), static_cast<float>(width + 6), static_cast<float>(overlay::LineHeight(kSize)),
+                            {20, 22, 30, lineOpacity.panel});
+                overlay::Draw(canvas, static_cast<float>(x), y, kSize, {255, 210, 80, lineOpacity.ink}, wins);
+                if (panels) {
+                    panels->push_back({x - 3, static_cast<int>(y), width + 6, overlay::LineHeight(kSize)});
+                }
+            }
             std::vector<std::pair<std::string, bool>> lines; // (each line, and whether it is drawn bright)
             bool named = false;
             const int point = tag::OnPoint(side);
@@ -3363,6 +3405,24 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
             reading(network, true);
             reading(delays, false);
             if (lowest > under) fpsY = static_cast<float>(lowest + 1);
+            // (Corner: its lines one under the other from the picture's top, close together so that they end above the health
+            // bars; the first beside the names, or all of them under the names where those leave no room)
+            if (!cornerSaid[0].empty()) {
+                const float apart = overlay::g_layer ? 6.25f : static_cast<float>(tall);
+                float at = fitting(overlay::Width(cornerSaid[0], kSize) - 4, true) ? 0.0f : static_cast<float>(under);
+                for (const std::string &said : cornerSaid) {
+                    for (const std::string &line : overlay::Lines(said, kSize, W - 2 * kEdge)) {
+                        const int width = overlay::Width(line, kSize), x = W - kEdge - width;
+                        canvas.Fill(static_cast<float>(x - 3), std::floor(at), static_cast<float>(width + 6), static_cast<float>(tall), {20, 22, 30, lineOpacity.panel});
+                        overlay::Draw(canvas, static_cast<float>(x), at, kSize, {255, 255, 255, lineOpacity.ink}, line);
+                        if (panels) {
+                            panels->push_back({x - 3, static_cast<int>(at), width + 6, tall});
+                        }
+                        at += apart;
+                    }
+                }
+                fpsY = std::max(fpsY, std::ceil(at) + 2);
+            }
         }
         // The chat: its lines at the left, above the gauges and the lines in the middle, the newest lowest, and the line being
         // typed under them, in Chat text's size. A line too long for the picture, 4:3 above all, goes on to the next at a word,
@@ -3426,7 +3486,7 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         }
     }
     // The FPS counter (Display): the frames handed to the screen a second (Port::FrameShown)
-    if (notices && FeatureOn("fps_counter")) {
+    if (notices && FeatureOn("fps_counter") && cornerSaid[0].empty()) { // (Network stats' Corner has it)
         const recomp::text::Canvas canvas{px, W, H};
         char text[16];
         snprintf(text, sizeof(text), "%.0f FPS", fps.rate);
