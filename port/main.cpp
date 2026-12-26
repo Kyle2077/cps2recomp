@@ -91,7 +91,7 @@ namespace port {
 namespace {
     // The Overlay opacity: everything the port draws over the picture (labels keep brighter ink than their backplates on
     // busy stages)
-    constexpr HudOpacity kOverlayOpacity[] = {{170, 232}, {64, 190}, {220, 255}};
+    constexpr HudOpacity kOverlayOpacity[] = {{170, 255}, {64, 190}, {220, 255, true}};
     const HudOpacity &OverlayOpacity() {
         return kOverlayOpacity[std::clamp(FeatureValue("overlay_opacity"), 0, 2)];
     }
@@ -99,7 +99,7 @@ namespace {
     // Fightcade's; on a panel in High contrast
     HudOpacity LineOpacity() {
         const HudOpacity &chosen = OverlayOpacity();
-        return {static_cast<uint8_t>(FeatureValue("overlay_opacity") == 2 ? chosen.panel : 0), chosen.ink};
+        return {static_cast<uint8_t>(chosen.boxed ? chosen.panel : 0), chosen.ink};
     }
     // Overlay text (and, after "Same as overlay text", Chat text): the sizes in the order of the choices, the first the
     // usual (and for the fourth there was in 2.8.0, "Small", which was this one)
@@ -2980,9 +2980,9 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         if (!caption.empty()) {
             // (--keys T: a caption, for videos of features)
             const recomp::text::Canvas canvas{px, W, H};
-            const float width = recomp::text::TextWidth(caption.c_str(), 1);
+            const float width = overlay::WordsWidth(caption.c_str(), 1);
             canvas.Fill((W - width) / 2 - 6, 4, width + 12, 15, {200, 30, 40, 230});
-            canvas.Text((W - width) / 2, 8, 1, 0, {255, 255, 255, 255}, caption.c_str());
+            overlay::Words(canvas, (W - width) / 2, 8, 1, {255, 255, 255, 255}, caption.c_str());
         }
     }
     // (above the game's own gauges in a match: as tall as a fighting game's usually are in the middle, or, for the tag team
@@ -3187,10 +3187,10 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         const std::string text = std::string(recomp::Tr("RESUMING IN")) + " " + std::to_string(left);
         const recomp::text::Canvas canvas{px, W, H};
         const float dot = std::max(1.0f, std::floor(static_cast<float>(W) / 160.0f));
-        const float width = recomp::text::TextWidth(text.c_str(), dot);
+        const float width = overlay::WordsWidth(text.c_str(), dot);
         const float x = (W - width) / 2, y = H / 2.0f - 5 * dot;
         canvas.Fill(x - 4 * dot, y - 3 * dot, width + 8 * dot, 14 * dot, {20, 22, 30, onlineOpacity.panel});
-        canvas.Text(x, y, dot, 0, {255, 255, 255, 255}, text.c_str());
+        overlay::Words(canvas, x, y, dot, {255, 255, 255, 255}, text.c_str());
         if (panels) {
             panels->push_back({static_cast<int>(x - 4 * dot), static_cast<int>(y - 3 * dot), static_cast<int>(width + 8 * dot), static_cast<int>(14 * dot)});
         }
@@ -3403,10 +3403,10 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
                 const std::string name = net->MachineName(other);
                 const std::string who = name.empty() ? (other == 0 ? recomp::Tr("The host") : recomp::Tr("The other player")) : name;
                 const std::string text = recomp::i18n::TrFormat("{} is changing their settings", {who});
-                const float width = recomp::text::TextWidth(text.c_str(), 1);
+                const float width = overlay::WordsWidth(text.c_str(), 1);
                 const float x = (W - width) / 2, top = H / 2.0f - 40;
                 canvas.Fill(x - 6, top - 4, width + 12, 16, {20, 22, 30, 235});
-                canvas.Text(x, top, 1, 0, {255, 210, 80, 255}, text.c_str());
+                overlay::Words(canvas, x, top, 1, {255, 210, 80, 255}, text.c_str());
                 if (panels) {
                     panels->push_back({static_cast<int>(x) - 6, static_cast<int>(top) - 4, static_cast<int>(width) + 13, 16});
                 }
@@ -3488,10 +3488,10 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         float y = H / 2.0f - 30;
         for (const auto &line : lines) {
             const char *translated = recomp::Tr(line.text);
-            const float width = recomp::text::TextWidth(translated, 1);
+            const float width = overlay::WordsWidth(translated, 1);
             const float x = (W - width) / 2;
             canvas.Fill(x - 6, y - 4, width + 12, 16, {20, 22, 30, 235});
-            canvas.Text(x, y, 1, 0, line.colour, translated);
+            overlay::Words(canvas, x, y, 1, line.colour, translated);
             if (panels) {
                 panels->push_back({static_cast<int>(x) - 6, static_cast<int>(y) - 4, static_cast<int>(width) + 13, 16});
             }

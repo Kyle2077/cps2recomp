@@ -255,8 +255,8 @@ Both fonts use the SIL Open Font License 1.1. See `recomp-common/launcher/GowunD
 
 ### The text over the game
 
-Its letters (`port/overlay_font.inc`) are the Latin ones of [Source Sans Pro](https://github.com/adobe-fonts/source-sans) Semibold 2.045,
-copyright 2010-2018 Adobe, renamed as its licence asks. SIL Open Font License 1.1: see `port/SourceSans-OFL.txt`.
+Its letters (`port/overlay_font.inc`) are the Latin ones of [Inter](https://github.com/rsms/inter) SemiBold, copyright 2020 The Inter
+Project Authors. SIL Open Font License 1.1: see `port/Inter-OFL.txt`.
 
 ### CPS+ 2.0 soundtrack packs (BSD-3-Clause)
 

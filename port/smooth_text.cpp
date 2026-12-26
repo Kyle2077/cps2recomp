@@ -17,16 +17,21 @@ namespace {
     constexpr unsigned char kFont[] = {
 #include "overlay_font.inc"
     };
-    constexpr float kCapital = 0.66f; // (a capital's height, of the em)
+    constexpr float kCapital = 3.7f; // (a capital's height in the usual size, in the game's lines)
 } // namespace
 
 struct SmoothText::Font {
     stbtt_fontinfo info{};
     bool good = false;
+    float capital = 0.7f; // (a capital's height, of the em)
 };
 
 SmoothText::SmoothText() : m_font(std::make_unique<Font>()) {
     m_font->good = stbtt_InitFont(&m_font->info, kFont, 0) != 0;
+    int x0 = 0, y0 = 0, x1 = 0, y1 = 0;
+    if (m_font->good && stbtt_GetCodepointBox(&m_font->info, 'H', &x0, &y0, &x1, &y1) && y1 > 0) {
+        m_font->capital = static_cast<float>(y1) * stbtt_ScaleForMappingEmToPixels(&m_font->info, 1);
+    }
 }
 SmoothText::~SmoothText() = default;
 
@@ -49,13 +54,16 @@ void SmoothText::Begin(int columns, int lines) {
 }
 
 float SmoothText::Em(overlay::Size size) const {
-    const float lines = size == overlay::Size::ExtraLarge ? 11.0f : size == overlay::Size::Large ? 8.5f : 5.6f;
-    return std::round(lines * m_down * 4) / 4;
+    const float times = size == overlay::Size::ExtraLarge ? 2.0f : size == overlay::Size::Large ? 1.5f : 1.0f;
+    return std::round(kCapital * times / m_font->capital * m_down * 4) / 4;
 }
 
 float SmoothText::Advance(uint32_t code, float em) const {
     if (recomp::text::Hangul(code)) {
         return em;
+    }
+    if (!stbtt_FindGlyphIndex(&m_font->info, static_cast<int>(code))) {
+        return em * 0.7f;
     }
     int advance = 0, bearing = 0;
     const int glyph = stbtt_FindGlyphIndex(&m_font->info, static_cast<int>(code));
@@ -96,10 +104,18 @@ const SmoothText::Letter &SmoothText::LetterOf(uint32_t code, float em) {
     }
     int width = 0, height = 0, left = 0, top = 0;
     std::vector<uint8_t> ink;
-    if (recomp::text::Hangul(code)) {
-        // (the font has no Hangul: the menu's, its dots as large as they come)
+    if (!stbtt_FindGlyphIndex(&m_font->info, static_cast<int>(code))) {
+        // (what the font has not, Hangul and an arrow: the menu's, its dots as large as they come)
         uint32_t dots[8 * 8] = {};
-        recomp::text::Canvas{dots, 8, 8}.Syllable(0, 0, 1, code, {255, 255, 255, 255});
+        const recomp::text::Canvas canvas{dots, 8, 8};
+        if (recomp::text::Hangul(code)) {
+            canvas.Syllable(0, 0, 1, code, {255, 255, 255, 255});
+        } else {
+            const recomp::text::Glyph glyph = recomp::text::GlyphOf(code);
+            for (int n = 0; n < 40; n++) {
+                dots[n / 5 * 8 + n % 5] = glyph.columns[n % 5] >> (n / 5) & 1;
+            }
+        }
         width = height = std::max(8, static_cast<int>(em));
         top = -static_cast<int>(std::lround(em * 0.83f));
         ink.resize(static_cast<size_t>(width) * height);
@@ -125,7 +141,7 @@ const SmoothText::Letter &SmoothText::LetterOf(uint32_t code, float em) {
         stbtt_MakeGlyphBitmap(&m_font->info, ink.data(), width, height, width, scale, scale, glyph);
     }
     // (the outline: the letter spread by a disc)
-    const float spread = std::max(1.25f, em * 0.085f);
+    const float spread = std::max(1.5f, em * 0.125f);
     const int edge = static_cast<int>(std::ceil(spread + 0.5f));
     letter.left = left - edge;
     letter.top = top - edge;
@@ -163,7 +179,7 @@ void SmoothText::Paint(std::vector<uint32_t> &pixels, int width, int height, flo
     };
     for (const Written &line : m_lines) {
         const float em = Em(line.size);
-        const float base = std::round(top + line.y * m_down + (static_cast<float>(LineHeight(line.size)) * m_down + kCapital * em) / 2);
+        const float base = std::round(top + line.y * m_down + (static_cast<float>(LineHeight(line.size)) * m_down + m_font->capital * em) / 2);
         // (all the outlines, then the letters over them)
         for (const bool ink : {false, true}) {
             float pen = left + line.x * m_across;

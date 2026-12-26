@@ -184,4 +184,23 @@ inline void Draw(const recomp::text::Canvas &canvas, float x, float y, Size size
     }
 }
 
+// The menu's letters (`dot` 1, or 2: twice as large) and the smaller ones, for the lines laid out for those: on the layer when
+// there is one, in the middle of where they would be
+inline float WordsWidth(const char *text, float dot = 1, bool small = false) {
+    if (g_layer) {
+        return static_cast<float>(g_layer->Width(text, dot > 1 ? Size::ExtraLarge : Size::Small));
+    }
+    return small ? recomp::text::SmallTextWidth(text, dot) : recomp::text::TextWidth(text, dot);
+}
+inline void Words(const recomp::text::Canvas &canvas, float x, float y, float dot, recomp::text::Color colour, const char *text, bool small = false) {
+    if (g_layer) {
+        const Size size = dot > 1 ? Size::ExtraLarge : Size::Small;
+        g_layer->Line(x, y + ((small ? 5.0f : 7.0f) * dot - static_cast<float>(LineHeight(size))) / 2, size, colour, text);
+    } else if (small) {
+        canvas.SmallText(x, y, dot, colour, text);
+    } else {
+        canvas.Text(x, y, dot, 0, colour, text);
+    }
+}
+
 } // namespace port::overlay
