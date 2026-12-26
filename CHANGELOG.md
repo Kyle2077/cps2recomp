@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Pnickies** (early; `games/pnickies`, set `pnickj`, CPS-1, Japan 940608): Compile's and Capcom's falling jelly of 1994, for one player or
+  two against each other or side by side, at one machine or online. The game's words in Japanese or in the English the program has too,
+  a start at any level, any of the board's thirty-two unused songs, cheats, score attack, attract mode by its parts, the pictures in a viewer,
+  the King in the model viewer, the board's settings, the two rankings kept, the custom soundtrack.
 - **Gulun.Pa!** (early; `games/gulunpa`, set `gulunpa`, CPS-1, Japan 931220 L): Capcom's unsold prototype of 1993, critters to line up by
   fours with a ring that turns them, for one player or two against each other or side by side, at one machine or online. Free play (which its
   program has and never turns on), a start at any level, any of the board's twenty-one unused songs, cheats, score attack, attract mode by its
