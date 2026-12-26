@@ -1952,7 +1952,7 @@ int RunWindowed(Port &port) {
         // small window, where the letters are the picture's
         const auto windowed = [&](std::vector<uint32_t> &pixels, bool readouts = false) {
             const float scale = std::min(1.0f, 1440.0f / static_cast<float>(std::max(1, height)));
-            smoothLines.Retro(FeatureValue("overlay_font") == 1);
+            smoothLines.Retro(FeatureValue("overlay_font") == 0);
             const bool smooth = !arcadeScreen && smoothLines.Fit(where.w * scale, where.h * scale, turned ? port.ShownWidth() : +Video::kHeight);
             overlay::g_layer = smooth ? &smoothLines : nullptr;
             const bool isZoomed = port.Windowed(pixels, zoomed, readouts);

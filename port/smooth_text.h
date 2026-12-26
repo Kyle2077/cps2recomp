@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Tommy McLeroy. Part of cps2recomp.
 //
 // The text over the game (overlay_text.h) in smooth letters at the screen's own size, on a layer over the picture, as
-// Fightcade's is, in the launcher's font (Inter), or in square dots (Jersey 10: Display's Overlay font). While one of these is overlay::g_layer, what the port writes over the
+// Fightcade's is, in square dots (Jersey 10), or the launcher's font (Inter): Display's Overlay font. While one of these is overlay::g_layer, what the port writes over the
 // game is laid out in its widths and kept here, not drawn on the game's picture; Paint then puts it on the layer. Not on
 // an arcade monitor or in a small window, nor in screenshots and videos, which have the picture's own pixels.
 #pragma once

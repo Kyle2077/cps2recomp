@@ -876,7 +876,7 @@ inline constexpr recomp::i18n::Entry kPortuguese[] = {
     {"Overlay text", "Texto das sobreposições"},
     {"Overlay font", "Fonte das sobreposições"},
     {"Retro", "Retrô"},
-    {"The letters of what the port writes over the game: Smooth, the launcher's, or Retro, square dots. An arcade monitor or a small window keeps the game's own dots.", "As letras do que o port escreve sobre o jogo: Suave, as do inicializador, ou Retrô, de pontos quadrados. Um monitor arcade ou uma janela pequena mantém os pontos do próprio jogo."},
+    {"The letters of what the port writes over the game: Retro, square dots, or Smooth, the launcher's. An arcade monitor or a small window keeps the game's own dots.", "As letras do que o port escreve sobre o jogo: Retrô, de pontos quadrados, ou Suave, as do inicializador. Um monitor arcade ou uma janela pequena mantém os pontos do próprio jogo."},
     {"Same as overlay text", "Igual ao texto das sobreposições"},
     {"Large", "Grande"},
     {"Extra large", "Muito grande"},

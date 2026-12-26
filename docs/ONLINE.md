@@ -257,9 +257,9 @@ run-ahead and Early frame (said in the hello; ? until known), and One frame less
 What the names leave no room for goes under them.
 **N SPECTATORS** shows at the bottom for the players for five seconds as someone starts or stops watching, Network stats or not.
 
-**Overlay text** (Display) is the size of all the port writes over the game: Normal, Large or Extra large. In the window it is in
-smooth letters at the screen's own size (`port/smooth_text.h`), the launcher's font, or with **Overlay font**
-at Retro in square dots, each a whole number of the screen's pixels. On an arcade monitor, in a small window,
+**Overlay text** (Display) is the size of all the port writes over the game: Normal, Large or Extra large. In the window it is at
+the screen's own size (`port/smooth_text.h`), in square dots, each a whole number of the screen's pixels, or with
+**Overlay font** at Smooth in the launcher's font. On an arcade monitor, in a small window,
 and in screenshots and videos it is in the game's own pixels (`port/overlay_text.h`), every dot a whole one, so that it reads at 15 kHz.
 The letters are outlined, with a panel behind them only in **High contrast**. A line too wide for the picture is drawn in a smaller
 size, then on more lines. A match's code is Extra large, or Large where that does not fit.
