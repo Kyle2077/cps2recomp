@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Online: a hitch on one computer no longer slows both games**: a game waiting for the other player's controls goes on the
+  moment they come (it gave up a whole frame each time, which on an uneven connection played slow all through, music too), one
+  that was held up catches up at once, and the two are kept level by a frame here and there, not a burst at half speed.
+- **Online: what went wrong is said**: a controller that disconnects in a match, on the screen; in the log, controllers coming and
+  going and whatever held this computer's game up, by its part. A match that goes through a relay or is held up tells the online
+  service how it went, in numbers: no names, no addresses.
 - **Pnickies** (early; `games/pnickies`, set `pnickj`, CPS-1, Japan 940608): Compile's and Capcom's falling jelly of 1994, for one player or
   two against each other or side by side, at one machine or online. The game's words in Japanese or in the English the program has too,
   a start at any level, any of the board's thirty-two unused songs, cheats, score attack, attract mode by its parts, the pictures in a viewer,

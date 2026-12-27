@@ -136,6 +136,9 @@ struct Options {
     uint64_t netSayAt = 120;
     // --net-command FRAME:TEXT, again for more: (tests) an event this side makes at FRAME of the match (Netplay::Command:
     // "mode=1:7" the ball battle with seed 7, "court_one=3" a fighter)
+    uint64_t stallAt = 0, stallEvery = 0; // --net-stall: the window's loop held up stallMs at that frame of a match (tests)
+    int stallMs = 0, stallTimes = 0;
+    std::string tickLog; // --tick-log: a line a tick of the window's loop (tests)
     std::vector<std::pair<uint64_t, std::string>> netCommands;
     std::string netTyping;      // --net-typing TEXT: (pictures) a line shown as being typed, all through the match
     std::string sideArtOut;     // --make-side-art FOLDER: the run through game.cfg's side art moments, headless (side_art.h)

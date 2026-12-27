@@ -950,6 +950,7 @@ inline constexpr recomp::i18n::Entry kKorean[] = {
     {"Pause on controller disconnect", "컨트롤러 연결 해제 시 일시 정지"},
     {"In an offline Cross Fever fight, open the pause menu if a player's controller disconnects. Reconnect the controller and close the menu to resume.", "오프라인 크로스 페버 싸움 중 플레이어의 컨트롤러가 연결이 끊기면 일시 정지 메뉴를 열고, 컨트롤러를 다시 연결한 후 메뉴를 닫아 계속 플레이합니다."},
     {"P{} controller disconnected. Close the menu to resume.", "P{} 컨트롤러가 연결되지 않았습니다. 메뉴를 닫아 다시 시작하세요."},
+    {"Controller disconnected", "컨트롤러 연결이 끊어졌습니다"},
     {"Cross Fever tag", "크로스 페버 태그"},
     {"Point", "점수"},
     {"Either", "어느"},

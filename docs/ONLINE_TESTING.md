@@ -583,3 +583,23 @@ On an arm64 Mac, with the interpreter build of MVC, Apple Clang 21, SDL 3.4.20 a
 Other games, physical controllers, real internet matches and Windows/Linux runtime execution remain separate
 validation. CI is configured to run the service/reset tests and Linux protocol tests; the local results above do
 not stand in for a completed CI run or a performance benchmark.
+
+## A computer held up, or a connection that comes and goes
+
+`GAME=sf2hf tools/check_stalls.sh` plays two copies in the window's own loop (SDL's `dummy` video and sound: no window, no GPU) in three
+matches at once, about half a minute, and measures the time each side lost to the board's 59.637 frames a second. `--net-stall
+FRAME:MS[:EVERY[:TIMES]]` holds the loop up where it reads its events, and `--tick-log FILE` writes a line a tick. Hyper Fighting on a Mac,
+2.8.0 and after (25 seconds of play; what the host lost, the joining side the one held up):
+
+| Match | 2.8.0 | Now |
+|---|---|---|
+| 20 ms each way, nothing held up | 0 ms | 0 ms |
+| 110 ms each way, give or take 45 | 1895 ms | 0 ms |
+| 150 ms each way, give or take 20, 2 % lost | 7747 ms | 2636 ms |
+| 20 ms, the joining side held up 150 ms nine times | 1257 ms | 486 ms |
+| 20 ms, the joining side held up 1000 ms once | 1006 ms | 894 ms |
+
+The last is what players took for their own controls being lost: the *other* computer stopped, so this one's game ran its eight
+frames on guesses and stood still for 0.9 s, whatever was pressed. No netcode hides a second. On Windows, SDL 3.4.16 looks through every HID
+device of the system, on the thread that polls events, whenever one comes or goes (`HIDAPI_JoystickDetect`, `WINDOWS_JoystickDetect`), so
+a loose cable can do it. How long that takes on a real Windows computer has not been measured here; the log's "held up" lines say it.
