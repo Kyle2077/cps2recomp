@@ -8,6 +8,8 @@
   Tokoton, the hidden mode, the choice of the route. The toolkit knows the Changer's two pads (`board = cps1-classic changer`) and its
   two-byte sound requests.
 
+- **Developer in the launcher's Filter & Sort**: only the games by Capcom, Eighting, Mitchell, Takumi and so on, or Other for
+  the makers of one game. The search finds games by their developer too.
 - **Pnickies** (early; `games/pnickies`, set `pnickj`, CPS-1, Japan 940608): Compile's and Capcom's falling jelly of 1994, for one player or
   two against each other or side by side, at one machine or online. The game's words in Japanese or in the English the program has too,
   a start at any level, any of the board's thirty-two unused songs, cheats, score attack, attract mode by its parts, the pictures in a viewer,
