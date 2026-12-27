@@ -11,6 +11,11 @@
   computer as Ryu's or Ken's partner; Tokoton (no clock, no damage, full gauges); and which opponents a one-player game meets, one of the
   eight lists the board draws from or the same one up to the last fight.
 
+- **Your own side art can be a JPG, GIF or BMP**, not only a PNG: `left`, `right` or `split` in the game's side-art folder (Side art >
+  Show side art folder), of any size. A picture that is there and not shown now says why: another kind of file, another name,
+  or one for Split while it is On. With your own picture shown, nothing is said of a missing cover any more.
+- **Side art on Windows with an accent in your user name**: covers, your own pictures and the ones the launcher makes were not
+  read or not written.
 - **Developer in the launcher's Filter & Sort**: only the games by Capcom, Eighting, Mitchell, Takumi and so on, or Other for
   the makers of one game. The search finds games by their developer too.
 - **Pnickies** (early; `games/pnickies`, set `pnickj`, CPS-1, Japan 940608): Compile's and Capcom's falling jelly of 1994, for one player or
