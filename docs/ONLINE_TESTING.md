@@ -600,6 +600,13 @@ FRAME:MS[:EVERY[:TIMES]]` holds the loop up where it reads its events, and `--ti
 | 20 ms, the joining side held up 1000 ms once | 1006 ms | 894 ms |
 
 The last is what players took for their own controls being lost: the *other* computer stopped, so this one's game ran its eight
-frames on guesses and stood still for 0.9 s, whatever was pressed. No netcode hides a second. On Windows, SDL 3.4.16 looks through every HID
-device of the system, on the thread that polls events, whenever one comes or goes (`HIDAPI_JoystickDetect`, `WINDOWS_JoystickDetect`), so
-a loose cable can do it. How long that takes on a real Windows computer has not been measured here; the log's "held up" lines say it.
+frames on guesses and stood still for 0.9 s, whatever was pressed. No netcode hides a second.
+
+SDL 3.4.16 looks for controllers on the thread that polls events. On a Windows 10 PC with 9 HID interfaces, a stick restarted by `pnputil`
+held a 60 Hz event loop up three times, 21 to 23 ms each; the same look with nothing changed took under 2 ms. That is a frame or two a change,
+not the half seconds players have had, unless a device that keeps failing is much slower to answer (not measured: no such device here). The
+log's "held up" lines say how long it was, and by what.
+
+Fightcade's FBNeo (`src/burner/win32/run.cpp`, `fbn_ggpo.cpp`) does the same as this in the first two: one that fell behind runs up to ten frames at
+once without drawing them, and the waits between frames read the network. It takes no notice of GGPO's "you are ahead, wait" at all, where
+this waits a frame now and then.
