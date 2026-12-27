@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Janpai Puzzle Choukou** (early; `games/choko`, set `choko`, CPS-2, Japan 010820): Mitchell's 2001 puzzle of mahjong tiles, in Japanese, for one
+  player: pairs joined by a line of two corners at most, before the two halves of the tiles meet. The tiles that can go outlined, a pointer
+  that finds them, any pair taken and four other cheats, a first chapter to choose, score attack, attract mode by its parts, the board's
+  settings (Gal mode among them: the game has nudity unless it is off), the ranking kept, the custom soundtrack.
 - **Pnickies** (early; `games/pnickies`, set `pnickj`, CPS-1, Japan 940608): Compile's and Capcom's falling jelly of 1994, for one player or
   two against each other or side by side, at one machine or online. The game's words in Japanese or in the English the program has too,
   a start at any level, any of the board's thirty-two unused songs, cheats, score attack, attract mode by its parts, the pictures in a viewer,
