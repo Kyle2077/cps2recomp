@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Quiz Tonosama no Yabou 2** (early; `games/qtono2j`, set `qtono2j`, CPS-1, Japan 950123): Capcom's 1995 quiz to conquer Japan, in Japanese,
+  for one or two players, at one machine or online. Questions about one of eighteen things alone, a start with 10, 20, 30 or all but one of
+  the provinces, the right answer marked and four other cheats, score attack, attract mode by its parts, the board's settings, the two
+  rankings kept, the custom soundtrack.
 - **Your own side art can be a JPG, GIF or BMP**, not only a PNG: `left`, `right` or `split` in the game's side-art folder (Side art >
   Show side art folder), of any size. A picture that is there and not shown now says why: another kind of file, another name,
   or one for Split while it is On. With your own picture shown, nothing is said of a missing cover any more.

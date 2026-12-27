@@ -47,6 +47,7 @@ no name for yet by number.
 - [Quiz & Dragons](#quiz--dragons) (43)
 - [Quiz Nanairo Dreams](#quiz-nanairo-dreams) (40)
 - [Puzz Loop 2](#puzz-loop-2) (16)
+- [Quiz Tonosama no Yabou 2](#quiz-tonosama-no-yabou-2) (27)
 - [Street Fighter Alpha](#street-fighter-alpha) (37)
 - [Street Fighter Alpha 2](#street-fighter-alpha-2) (59)
 - [Street Fighter Alpha 3](#street-fighter-alpha-3) (44)
@@ -1226,6 +1227,38 @@ The same songs as [Progear](#progear).
 | `name_entry` | `14` | Name Entry |
 | `game_over` | `11` | Game Over (played once) |
 | `ranking` | `02` | The Ranking |
+
+## Quiz Tonosama no Yabou 2
+
+| File name | Number | What it is |
+|---|---|---|
+| `choice` | `19` | The choice of a warlord |
+| `map_nobunaga` | `01` | The map: Oda Nobunaga |
+| `map_ieyasu` | `02` | The map: Tokugawa Ieyasu |
+| `map_shingen` | `03` | The map: Takeda Shingen |
+| `map_kenshin` | `04` | The map: Uesugi Kenshin |
+| `map_motonari` | `05` | The map: Mori Motonari |
+| `map_motochika` | `06` | The map: Chosokabe Motochika |
+| `map_masamune` | `08` | The map: Date Masamune |
+| `map_yoshihisa` | `07` | The map: Shimazu Yoshihisa |
+| `siege` | `15` | A castle to attack |
+| `siege_strong` | `16` | A great warlord's castle to attack |
+| `questions_1` | `09` | A siege: the first questions |
+| `questions_2` | `0A` | A siege: from the fourth question |
+| `questions_3` | `0B` | A siege: from the seventh question |
+| `questions_strong_1` | `0C` | A great warlord's siege: the first questions |
+| `questions_strong_2` | `0D` | A great warlord's siege: from the fourth question |
+| `questions_strong_3` | `0E` | A great warlord's siege: from the seventh question |
+| `won` | `1A` | A fight won |
+| `continue` | `12` | Continue? |
+| `battle` | `17` | A battle is told |
+| `battle_1` | `0F` | A battle: the first questions |
+| `battle_2` | `10` | A battle: from the fifth question |
+| `battle_3` | `11` | A battle: from the eighth question |
+| `battle_next` | `14` | A battle: the next of the enemy |
+| `event` | `18` | An event |
+| `ending` | `13` | The ending |
+| `staff` | `20` | The staff |
 
 ## Street Fighter Alpha
 

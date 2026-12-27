@@ -118,6 +118,7 @@ the in-game menu.
 | Quiz & Dragons | `qad` |
 | Puzz Loop 2 | `pzloop2` |
 | Quiz Nanairo Dreams | `qndream` |
+| Quiz Tonosama no Yabou 2 | `qtono2j` |
 | Ring of Destruction | `ringdest` |
 | Saturday Night Slam Masters | `slammast` |
 | Street Fighter Alpha | `sfa` |
