@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the
+  launcher. **Show IP addresses** (Online page, and the in-game menu's Online tab) brings them back; it is off at first.
+- **Hosting while you play takes one small line**: the match's code was always in the largest letters, whatever Overlay text said, with
+  more lines around it. It now follows Overlay text, on one line with "In the lobby".
 - **Developer in the launcher's Filter & Sort**: only the games by Capcom, Eighting, Mitchell, Takumi and so on, or Other for
   the makers of one game. The search finds games by their developer too.
 - **Pnickies** (early; `games/pnickies`, set `pnickj`, CPS-1, Japan 940608): Compile's and Capcom's falling jelly of 1994, for one player or
