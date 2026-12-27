@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Jyangokushi** (early; `games/jyangoku`, set `jyangoku`, CPS-2, Japan 990527): Capcom's 1999 mahjong for the China of the Three Kingdoms, in
+  Japanese, for one player: a ruler of four, a map to take a province at a time, and a general to beat for each. The opponent's tiles shown, a
+  ready hand dealt and seven other cheats, score attack, attract mode by its parts, the board's settings, the ranking kept, the custom
+  soundtrack. The toolkit knows a CPS-2 board whose samples are on chips a byte wide (`samples = a+b`).
 - **Pnickies** (early; `games/pnickies`, set `pnickj`, CPS-1, Japan 940608): Compile's and Capcom's falling jelly of 1994, for one player or
   two against each other or side by side, at one machine or online. The game's words in Japanese or in the English the program has too,
   a start at any level, any of the board's thirty-two unused songs, cheats, score attack, attract mode by its parts, the pictures in a viewer,
