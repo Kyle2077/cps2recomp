@@ -28,6 +28,7 @@ void BoardState(Archive &ar);
 void RegisterMusic();    // music.cpp
 void RegisterModes();    // modes.cpp
 void RegisterTraining(); // training.cpp
+void TrainingExtState(Archive &ar); // training_ext.cpp
 void RegisterCourt();    // court.cpp (before the battle's: its page is among theirs)
 void RegisterBattle();   // battle.cpp
 void RegisterModel();    // model.cpp
@@ -98,6 +99,7 @@ void RegisterGame() {
         BoardState(ar);
         ChoosingState(ar);
         session::State(ar);
+        TrainingExtState(ar);
         modes::State(ar);
         BattleState(ar);
         ModelState(ar);
