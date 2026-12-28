@@ -1387,6 +1387,21 @@ The same songs as [Progear](#progear).
 | `continue` | `11` | Continue? |
 | `game_over` | `13` | Game over (played once) |
 | `ranking` | `24` | Score ranking (played once) |
+| `ryu_ending` | `15` | Ryu's ending |
+| `ken_ending` | `16` | Ken's ending |
+| `chunli_ending` | `17` | Chun-Li's ending (and its staff roll) (played once) |
+| `sagat_ending` | `18` | Sagat's ending |
+| `sodom_ending` | `19` | Sodom's ending |
+| `adon_ending` | `1A` | Adon's ending |
+| `birdie_ending` | `1B` | Birdie's ending |
+| `guy_ending` | `1C` | Guy's ending |
+| `charlie_ending` | `1D` | Charlie's ending |
+| `rose_ending` | `1E` | Rose's ending |
+| `akuma_ending` | `1F` | Akuma's ending |
+| `bison_ending` | `20` | M. Bison's ending |
+| `dan_ending` | `33` | Dan's ending |
+| `staff_roll_a` | `21` | Staff roll (after Ryu's, Akuma's, Charlie's, Guy's, Rose's, M. Bison's and Sagat's endings) |
+| `staff_roll_b` | `31` | Staff roll (after Ken's, Adon's, Sodom's, Birdie's and Dan's endings) |
 
 ## Street Fighter Alpha 2
 
@@ -1896,21 +1911,6 @@ The same songs as [Street Fighter Alpha 2](#street-fighter-alpha-2).
 | `dont_pull_time` | `5D` | Don't Pull: Time Over (played once) |
 | `dont_pull_ending` | `3E` | Don't Pull: Ending |
 
-| `ryu_ending` | `15` | Ryu's ending |
-| `ken_ending` | `16` | Ken's ending |
-| `chunli_ending` | `17` | Chun-Li's ending (and its staff roll) (played once) |
-| `sagat_ending` | `18` | Sagat's ending |
-| `sodom_ending` | `19` | Sodom's ending |
-| `adon_ending` | `1A` | Adon's ending |
-| `birdie_ending` | `1B` | Birdie's ending |
-| `guy_ending` | `1C` | Guy's ending |
-| `charlie_ending` | `1D` | Charlie's ending |
-| `rose_ending` | `1E` | Rose's ending |
-| `akuma_ending` | `1F` | Akuma's ending |
-| `bison_ending` | `20` | M. Bison's ending |
-| `dan_ending` | `33` | Dan's ending |
-| `staff_roll_a` | `21` | Staff roll (after Ryu's, Akuma's, Charlie's, Guy's, Rose's, M. Bison's and Sagat's endings) |
-| `staff_roll_b` | `31` | Staff roll (after Ken's, Adon's, Sodom's, Birdie's and Dan's endings) |
 
 ## U.N. Squadron
 
