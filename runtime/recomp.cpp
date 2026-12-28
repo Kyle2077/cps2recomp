@@ -512,7 +512,11 @@ bool RunHook(M68K &c, uint32_t address) {
         NoWaits quiet(c);
         c.busWait = 0;
         c.pc = address; // (translated code does not keep it as it goes: a hook sees where it is)
-        return hook.fn(c);
+        const bool done = hook.fn(c);
+        if (!done) {
+            c.pc = address; // (it may have called a routine of the game's: the interpreter goes on from here all the same)
+        }
+        return done;
     }
     if (g_noRewrites) {
         return false;
