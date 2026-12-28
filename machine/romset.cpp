@@ -429,6 +429,7 @@ RomList ParseRomList(const char *program, const char *graphics, const char *soun
             }
             if (word == "handle") {
                 list.board.handle = true;
+            }
             if (word == "rasters") {
                 list.board.rasters = true;
             }
