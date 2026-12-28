@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
+  unless the host had it on. The player who joins needs this version; the host doesn't.
 - **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the
   launcher. **Show IP addresses** (Online page, and the in-game menu's Online tab) brings them back; it is off at first.
 - **Hosting while you play takes one small line**: the match's code was always in the largest letters, whatever Overlay text said, with
