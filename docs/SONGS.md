@@ -29,6 +29,7 @@ no name for yet by number.
 - [Giga Wing](#giga-wing) (16)
 - [Gulun.Pa!](#gulunpa) (34)
 - [Hyper Street Fighter II](#hyper-street-fighter-ii) (43)
+- [Janpai Puzzle Choukou](#janpai-puzzle-choukou) (22)
 - [Jyangokushi](#jyangokushi) (13)
 - [Knights of the Round](#knights-of-the-round) (31)
 - [Magic Sword](#magic-sword) (23)
@@ -52,11 +53,8 @@ no name for yet by number.
 - [Puzz Loop 2](#puzz-loop-2) (16)
 - [Quiz & Dragons](#quiz--dragons) (43)
 - [Quiz Nanairo Dreams](#quiz-nanairo-dreams) (40)
-- [Puzz Loop 2](#puzz-loop-2) (16)
-- [Janpai Puzzle Choukou](#janpai-puzzle-choukou) (22)
 - [Quiz Tonosama no Yabou 2](#quiz-tonosama-no-yabou-2) (27)
 - [Street Fighter Alpha](#street-fighter-alpha) (37)
-- [Street Fighter Zero CPS Changer](#street-fighter-zero-cps-changer) (36)
 - [Street Fighter Alpha 2](#street-fighter-alpha-2) (59)
 - [Street Fighter Alpha 3](#street-fighter-alpha-3) (44)
 - [Street Fighter II Champion Edition](#street-fighter-ii-champion-edition) (29)
@@ -66,6 +64,7 @@ no name for yet by number.
 - [Street Fighter II Hyper Fighting CSL Remix Edition](#street-fighter-ii-hyper-fighting-csl-remix-edition) (29)
 - [Street Fighter II The World Warrior](#street-fighter-ii-the-world-warrior) (29)
 - [Street Fighter Zero 2 Alpha](#street-fighter-zero-2-alpha) (59)
+- [Street Fighter Zero CPS Changer](#street-fighter-zero-cps-changer) (36)
 - [Strider](#strider) (36)
 - [Super Gem Fighter Mini Mix](#super-gem-fighter-mini-mix) (21)
 - [Super Puzzle Fighter II Turbo](#super-puzzle-fighter-ii-turbo) (24)
@@ -671,6 +670,33 @@ no name for yet by number.
 | `ranking` | `3A` | Score ranking (played once) |
 | `ryu_ending` | `23` | Ryu's ending |
 | `staff_roll` | `3C` | Staff roll |
+
+## Janpai Puzzle Choukou
+
+| File name | Number | What it is |
+|---|---|---|
+| `story` | `09` | The show: the story and the title |
+| `chapter_begins` | `01` | A chapter's name, and its tiles dealt |
+| `battle_1` | `0A` | The battle: a companion's first chapter |
+| `battle_2` | `0E` | The battle: a companion's second chapter |
+| `training_1` | `15` | How to play, and the training's even chapters |
+| `training_2` | `0F` | The training's odd chapters |
+| `all_stops` | `0B` | An item that stops the sides and the clock |
+| `chapter_won` | `07` | A chapter won |
+| `picture` | `10` | The picture after a chapter |
+| `choice` | `03` | The choice of a companion or a chapter |
+| `between` | `00` | Between two chapters, and after the name's entry |
+| `sides_met` | `13` | A chapter lost: the two sides meet |
+| `no_pair` | `14` | A chapter lost: no pair can go |
+| `continue` | `04` | Continue? |
+| `game_over` | `02` | The end of a game, and the name's entry |
+| `ranking` | `08` | The staff, and the ranking |
+| `song_05` | `05` | In the sound program, but not heard in play |
+| `song_06` | `06` | In the sound program, but not heard in play |
+| `song_0c` | `0C` | In the sound program, but not heard in play |
+| `song_0d` | `0D` | In the sound program, but not heard in play |
+| `song_11` | `11` | In the sound program, but not heard in play |
+| `song_12` | `12` | In the sound program, but not heard in play |
 
 ## Jyangokushi
 
@@ -1303,53 +1329,6 @@ The same songs as [Progear](#progear).
 | `continue` | `0F` | Continue? |
 | `game_over` | `10` | The end of a game |
 
-## Puzz Loop 2
-
-| File name | Number | What it is |
-|---|---|---|
-| `opening` | `1A` | The Opening |
-| `title` | `16` | The Title |
-| `mode_select` | `01` | Mode Select (and the choice of a course) |
-| `ready` | `18` | Ready (played once) |
-| `play_1` | `06` | A Stage, the first of its two tunes (the game draws which) |
-| `play_2` | `0B` | A Stage, the second of its two tunes |
-| `danger` | `0F` | The Balls Are Near the Middle |
-| `stage_clear` | `12` | Stage Clear (and a target reached, and a match won) (played once) |
-| `round_over` | `10` | A Round of Versus Won (played once) |
-| `all_clear` | `17` | The Last Stage Clear (played once) |
-| `ending` | `15` | The Ending |
-| `continue` | `0E` | Continue? |
-| `result` | `13` | The Result |
-| `name_entry` | `14` | Name Entry |
-| `game_over` | `11` | Game Over (played once) |
-| `ranking` | `02` | The Ranking |
-
-## Janpai Puzzle Choukou
-
-| File name | Number | What it is |
-|---|---|---|
-| `story` | `09` | The show: the story and the title |
-| `chapter_begins` | `01` | A chapter's name, and its tiles dealt |
-| `battle_1` | `0A` | The battle: a companion's first chapter |
-| `battle_2` | `0E` | The battle: a companion's second chapter |
-| `training_1` | `15` | How to play, and the training's even chapters |
-| `training_2` | `0F` | The training's odd chapters |
-| `all_stops` | `0B` | An item that stops the sides and the clock |
-| `chapter_won` | `07` | A chapter won |
-| `picture` | `10` | The picture after a chapter |
-| `choice` | `03` | The choice of a companion or a chapter |
-| `between` | `00` | Between two chapters, and after the name's entry |
-| `sides_met` | `13` | A chapter lost: the two sides meet |
-| `no_pair` | `14` | A chapter lost: no pair can go |
-| `continue` | `04` | Continue? |
-| `game_over` | `02` | The end of a game, and the name's entry |
-| `ranking` | `08` | The staff, and the ranking |
-| `song_05` | `05` | In the sound program, but not heard in play |
-| `song_06` | `06` | In the sound program, but not heard in play |
-| `song_0c` | `0C` | In the sound program, but not heard in play |
-| `song_0d` | `0D` | In the sound program, but not heard in play |
-| `song_11` | `11` | In the sound program, but not heard in play |
-| `song_12` | `12` | In the sound program, but not heard in play |
 ## Quiz Tonosama no Yabou 2
 
 | File name | Number | What it is |
@@ -1408,108 +1387,6 @@ The same songs as [Progear](#progear).
 | `continue` | `11` | Continue? |
 | `game_over` | `13` | Game over (played once) |
 | `ranking` | `24` | Score ranking (played once) |
-## Street Fighter Zero CPS Changer
-
-| File name | Number | What it is |
-|---|---|---|
-| `ryu` | `01` | Ryu's theme |
-| `ken` | `02` | Ken's theme |
-| `chunli` | `03` | Chun-Li's theme |
-| `sagat` | `04` | Sagat's theme |
-| `sodom` | `05` | Sodom's theme |
-| `adon` | `06` | Adon's theme |
-| `birdie` | `07` | Birdie's theme |
-| `guy` | `08` | Guy's theme |
-| `charlie` | `09` | Charlie's theme |
-| `rose` | `0A` | Rose's theme |
-| `akuma` | `0B` | Akuma's theme |
-| `bison` | `0C` | M. Bison's theme |
-| `dan` | `32` | Dan's theme |
-| `attract` | `0D` | The introduction (and its demonstration fights) (played once) |
-| `player_select` | `0E` | Player select |
-| `versus` | `0F` | Versus screen (played once) |
-| `winner` | `10` | Winner (the winner's quote) (played once) |
-| `challenger` | `12` | Here comes a new challenger (played once) |
-| `continue` | `11` | Continue? |
-| `game_over` | `13` | Game over (played once) |
-| `ranking` | `24` | Score ranking (played once) |
-| `ryu_ending` | `15` | Ryu's ending |
-| `ken_ending` | `16` | Ken's ending |
-| `chunli_ending` | `17` | Chun-Li's ending (and its staff roll) (played once) |
-| `sagat_ending` | `18` | Sagat's ending |
-| `sodom_ending` | `19` | Sodom's ending |
-| `adon_ending` | `1A` | Adon's ending |
-| `birdie_ending` | `1B` | Birdie's ending |
-| `guy_ending` | `1C` | Guy's ending |
-| `charlie_ending` | `1D` | Charlie's ending |
-| `rose_ending` | `1E` | Rose's ending |
-| `akuma_ending` | `1F` | Akuma's ending |
-| `bison_ending` | `20` | M. Bison's ending |
-| `dan_ending` | `33` | Dan's ending |
-| `staff_roll_a` | `21` | Staff roll (after Ryu's, Akuma's, Charlie's, Guy's, Rose's, M. Bison's and Sagat's endings) |
-| `staff_roll_b` | `31` | Staff roll (after Ken's, Adon's, Sodom's, Birdie's and Dan's endings) |
-
-## Three Wonders
-
-| File name | Number | What it is |
-|---|---|---|
-| `title` | `2F` | Three Wonders |
-| `select` | `E6` | The Choice of a Game |
-| `wanderers_1` | `20` | Midnight Wanderers: Stage 1 |
-| `wanderers_1_golem` | `22` | Midnight Wanderers: Golem Wood (Stage 1) |
-| `wanderers_1_caves` | `23` | Midnight Wanderers: The Caves (Stage 1) |
-| `wanderers_2` | `25` | Midnight Wanderers: Stage 2 |
-| `wanderers_2_boss` | `26` | Midnight Wanderers: Stage 2's Boss |
-| `wanderers_3` | `27` | Midnight Wanderers: Stage 3 |
-| `wanderers_3_dumpty` | `28` | Midnight Wanderers: Dumpty (Stage 3) |
-| `wanderers_boss` | `29` | Midnight Wanderers: A Boss (Stages 3 and 5) |
-| `wanderers_4` | `2A` | Midnight Wanderers: Stage 4 |
-| `wanderers_5` | `2C` | Midnight Wanderers: Stage 5 |
-| `wanderers_5_boss` | `2D` | Midnight Wanderers: The Last Boss |
-| `wanderers_clear` | `30` | Midnight Wanderers: Stage Clear (played once) |
-| `wanderers_ending` | `32` | Midnight Wanderers: Ending |
-| `wanderers_name` | `2E` | Midnight Wanderers: A Name for the Ranking |
-| `chariot_1` | `35` | Chariot: Stage 1 |
-| `chariot_2` | `36` | Chariot: Stage 2 |
-| `chariot_3` | `37` | Chariot: Stage 3 |
-| `chariot_4` | `38` | Chariot: Stage 4 |
-| `chariot_5` | `39` | Chariot: Stage 5 |
-| `chariot_6` | `E4` | Chariot: Stage 6 |
-| `chariot_7` | `E5` | Chariot: Stage 7 |
-| `chariot_midway` | `34` | Chariot: The Enemy Midway |
-| `chariot_1_boss` | `3A` | Chariot: Stage 1's Boss |
-| `chariot_2_boss` | `3B` | Chariot: Stage 2's Boss |
-| `chariot_3_boss` | `3C` | Chariot: Stage 3's Boss |
-| `chariot_4_boss` | `3D` | Chariot: Stage 4's Boss |
-| `chariot_5_boss` | `C8` | Chariot: Stage 5's Boss |
-| `chariot_6_boss` | `2B` | Chariot: Stage 6's Boss |
-| `chariot_7_boss` | `C4` | Chariot: Stage 7's Boss |
-| `chariot_clear` | `C2` | Chariot: Stage Clear (played once) |
-| `chariot_ending` | `33` | Chariot: Ending |
-| `chariot_name` | `C7` | Chariot: A Name for the Ranking |
-| `dont_pull_1` | `40` | Don't Pull: Rounds 1, 5, 9 and so on |
-| `dont_pull_2` | `41` | Don't Pull: Rounds 2, 6, 10 and so on |
-| `dont_pull_3` | `42` | Don't Pull: Rounds 3, 7, 11 and so on |
-| `dont_pull_4` | `43` | Don't Pull: Rounds 4, 8, 12 and so on |
-| `dont_pull_start` | `7B` | Don't Pull: A Round Begins (played once) |
-| `dont_pull_time` | `5D` | Don't Pull: Time Over (played once) |
-| `dont_pull_ending` | `3E` | Don't Pull: Ending |
-
-| `ryu_ending` | `15` | Ryu's ending |
-| `ken_ending` | `16` | Ken's ending |
-| `chunli_ending` | `17` | Chun-Li's ending (and its staff roll) (played once) |
-| `sagat_ending` | `18` | Sagat's ending |
-| `sodom_ending` | `19` | Sodom's ending |
-| `adon_ending` | `1A` | Adon's ending |
-| `birdie_ending` | `1B` | Birdie's ending |
-| `guy_ending` | `1C` | Guy's ending |
-| `charlie_ending` | `1D` | Charlie's ending |
-| `rose_ending` | `1E` | Rose's ending |
-| `akuma_ending` | `1F` | Akuma's ending |
-| `bison_ending` | `20` | M. Bison's ending |
-| `dan_ending` | `33` | Dan's ending |
-| `staff_roll_a` | `21` | Staff roll (after Ryu's, Akuma's, Charlie's, Guy's, Rose's, M. Bison's and Sagat's endings) |
-| `staff_roll_b` | `31` | Staff roll (after Ken's, Adon's, Sodom's, Birdie's and Dan's endings) |
 
 ## Street Fighter Alpha 2
 
@@ -1681,6 +1558,47 @@ The same songs as [Street Fighter II Champion Edition](#street-fighter-ii-champi
 ## Street Fighter Zero 2 Alpha
 
 The same songs as [Street Fighter Alpha 2](#street-fighter-alpha-2).
+
+## Street Fighter Zero CPS Changer
+
+| File name | Number | What it is |
+|---|---|---|
+| `ryu` | `01` | Ryu's theme |
+| `ken` | `02` | Ken's theme |
+| `chunli` | `03` | Chun-Li's theme |
+| `sagat` | `04` | Sagat's theme |
+| `sodom` | `05` | Sodom's theme |
+| `adon` | `06` | Adon's theme |
+| `birdie` | `07` | Birdie's theme |
+| `guy` | `08` | Guy's theme |
+| `charlie` | `09` | Charlie's theme |
+| `rose` | `0A` | Rose's theme |
+| `akuma` | `0B` | Akuma's theme |
+| `bison` | `0C` | M. Bison's theme |
+| `dan` | `32` | Dan's theme |
+| `attract` | `0D` | The introduction (and its demonstration fights) (played once) |
+| `player_select` | `0E` | Player select |
+| `versus` | `0F` | Versus screen (played once) |
+| `winner` | `10` | Winner (the winner's quote) (played once) |
+| `challenger` | `12` | Here comes a new challenger (played once) |
+| `continue` | `11` | Continue? |
+| `game_over` | `13` | Game over (played once) |
+| `ranking` | `24` | Score ranking (played once) |
+| `ryu_ending` | `15` | Ryu's ending |
+| `ken_ending` | `16` | Ken's ending |
+| `chunli_ending` | `17` | Chun-Li's ending (and its staff roll) (played once) |
+| `sagat_ending` | `18` | Sagat's ending |
+| `sodom_ending` | `19` | Sodom's ending |
+| `adon_ending` | `1A` | Adon's ending |
+| `birdie_ending` | `1B` | Birdie's ending |
+| `guy_ending` | `1C` | Guy's ending |
+| `charlie_ending` | `1D` | Charlie's ending |
+| `rose_ending` | `1E` | Rose's ending |
+| `akuma_ending` | `1F` | Akuma's ending |
+| `bison_ending` | `20` | M. Bison's ending |
+| `dan_ending` | `33` | Dan's ending |
+| `staff_roll_a` | `21` | Staff roll (after Ryu's, Akuma's, Charlie's, Guy's, Rose's, M. Bison's and Sagat's endings) |
+| `staff_roll_b` | `31` | Staff roll (after Ken's, Adon's, Sodom's, Birdie's and Dan's endings) |
 
 ## Strider
 
@@ -1977,6 +1895,22 @@ The same songs as [Street Fighter Alpha 2](#street-fighter-alpha-2).
 | `dont_pull_start` | `7B` | Don't Pull: A Round Begins (played once) |
 | `dont_pull_time` | `5D` | Don't Pull: Time Over (played once) |
 | `dont_pull_ending` | `3E` | Don't Pull: Ending |
+
+| `ryu_ending` | `15` | Ryu's ending |
+| `ken_ending` | `16` | Ken's ending |
+| `chunli_ending` | `17` | Chun-Li's ending (and its staff roll) (played once) |
+| `sagat_ending` | `18` | Sagat's ending |
+| `sodom_ending` | `19` | Sodom's ending |
+| `adon_ending` | `1A` | Adon's ending |
+| `birdie_ending` | `1B` | Birdie's ending |
+| `guy_ending` | `1C` | Guy's ending |
+| `charlie_ending` | `1D` | Charlie's ending |
+| `rose_ending` | `1E` | Rose's ending |
+| `akuma_ending` | `1F` | Akuma's ending |
+| `bison_ending` | `20` | M. Bison's ending |
+| `dan_ending` | `33` | Dan's ending |
+| `staff_roll_a` | `21` | Staff roll (after Ryu's, Akuma's, Charlie's, Guy's, Rose's, M. Bison's and Sagat's endings) |
+| `staff_roll_b` | `31` | Staff roll (after Ken's, Adon's, Sodom's, Birdie's and Dan's endings) |
 
 ## U.N. Squadron
 
