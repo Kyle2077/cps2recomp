@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Pokonyan! Balloon** (early; `games/pokonyan`, set `pokonyan`, CPS-1, Japan 940322): Capcom's 1994 ride for small children, in Japanese: a
+  flight in a balloon over three of six places. Flights of 6 or 12 places or with no end, a choice of each place and of who is at home at
+  the end, stage and model viewers, free play, the board's settings, the custom soundtrack.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
   left. Off at first: the count shows for five seconds as it changes.
 - **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the
