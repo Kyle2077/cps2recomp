@@ -147,6 +147,7 @@ void SetPlusBoard(uint8_t *window, uint32_t size, uint32_t base) {
     g_window = window;
     g_windowSize = size;
     g_windowBase = base;
+    SetSecondRom(size);
 }
 bool PlusBoard() {
     return g_plus;

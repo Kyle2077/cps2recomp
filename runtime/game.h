@@ -375,6 +375,7 @@ void SetProgram(uint8_t *program, uint32_t size);
 void SetProgramOpcodes(uint8_t *opcodes);
 uint32_t ProgramSize();
 uint8_t *Program(uint32_t address); // (the extra set's too, and a CPS+'s second ROM, where the 68000 sees them)
+void SetSecondRom(size_t size); // (recomp.cpp: SetPlusBoard gives it the size of a CPS+'s second program ROM)
 bool InProgram(uint32_t address);   // (the game's program, the extra set's or a CPS+'s second ROM)
 // A CPS+ (machine/romset.h, Board::plus): its second program ROM, where the 68000 sees it. And is the board one? (for what
 // is told of an object by its tile: native_video::FirstTile)

@@ -9,6 +9,7 @@
 #include "native.h"
 #include "native_z80.h"
 #include "game.h"
+#include "../machine/romset.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -21,6 +22,10 @@ namespace cps2recomp {
 
 namespace {
     const PatchedCode *g_patchedCode = nullptr; // the patched set played, if it is translated
+    size_t g_secondRom = 0;                     // the size of a CPS+'s second program ROM (SetSecondRom)
+    bool InSecondRom(uint32_t address) {
+        return g_secondRom && PlusWindowAt(address, g_secondRom) >= 0;
+    }
 
     // By address / 2: the routine a block starting there is in; whether a block starts there; whether the
     // instruction there is inside a translated block. A CPS+'s second ROM (kHigh on) comes after the program in the tables:
@@ -608,13 +613,17 @@ bool HasNativeCode() {
     return kNativeCode.entryCount != 0;
 }
 
+void SetSecondRom(size_t size) {
+    g_secondRom = size;
+}
+
 void M68K::Record(uint32_t address, bool inside) {
     // (with a patched set, a place inside a block only where the interpreter had to go on from there: an interrupt's return
     // to the middle of one is no entry)
     if (patched && !inside && GetTables().Inside(address)) {
         return;
     }
-    if (recording && (address < romSize || InProgram(address)) && !(address & 1) && !GetTables().At(address) && !GetTables().Tail(address)) {
+    if (recording && (address < romSize || InSecondRom(address)) && !(address & 1) && !GetTables().At(address) && !GetTables().Tail(address)) {
         newEntries.push_back(address);
         if (newEntries.size() > 100000) {
             // (kept small: the same places come again and again)
@@ -700,7 +709,7 @@ void M68K::Run(uint64_t until, Mode mode) {
             if (keepHistory) {
                 Remember(pc);
             }
-            const bool inRam = pc >= 0xFF0000 || (pc >= 0x800000 && !InProgram(pc));
+            const bool inRam = pc >= 0xFF0000 || (pc >= 0x800000 && !InSecondRom(pc));
             ExecuteOne();
             cycles += m_cycles;
             if (!finishing || mode == Mode::Interpreter) {
