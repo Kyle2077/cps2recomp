@@ -416,6 +416,25 @@
 		<rom name="ca_18.11c" size="131072" crc="4a613a2c" sha1="06e10644fc60925b85d2ca0888c9fa057bfe996a"/>
 		<rom name="ca_19.12c" size="131072" crc="74584493" sha1="5cfb15f1b9729323707972646313aee8ab3ac4eb"/>
 	</game>
+	<game name="choko">
+		<description>Janpai Puzzle Choukou (Japan 010820)</description>
+		<year>2001</year>
+		<manufacturer>Mitchell (Capcom license)</manufacturer>
+		<rom name="tkoj.03" size="524288" crc="11f5452f" sha1="1575729cdbb857a3a780df6e3e0efd6968926fb8"/>
+		<rom name="tkoj.04" size="524288" crc="68655378" sha1="a2d82996394cc28622e93f6c338f9b78aa798775"/>
+		<rom name="tkoj1_d.simm1" size="2097152" crc="6933377d" sha1="a79e129e5faaadd401379905ac76a24fa616d736"/>
+		<rom name="tkoj1_c.simm1" size="2097152" crc="7f668950" sha1="247b2b3fa24afd43b0fe6cfb3df987a38c7385cf"/>
+		<rom name="tkoj1_b.simm1" size="2097152" crc="cfb68ca9" sha1="36460724b8df36a4ccf88228d9d5f027714c6628"/>
+		<rom name="tkoj1_a.simm1" size="2097152" crc="437e21c5" sha1="2c4ace6fa421c91effab8ab8db931b8451b8e6b1"/>
+		<rom name="tkoj3_d.simm3" size="2097152" crc="a9e32b57" sha1="0ddbfefa0cc110e46297ecbfbf4b8bc87ce43c95"/>
+		<rom name="tkoj3_c.simm3" size="2097152" crc="b7ab9338" sha1="0bb57640eed167e672b5f40cdff0a7b177ff2507"/>
+		<rom name="tkoj3_b.simm3" size="2097152" crc="4d3f919a" sha1="eb7f90415a263f0a2b94d9699d72c1d14b4fdaad"/>
+		<rom name="tkoj3_a.simm3" size="2097152" crc="cfef17ab" sha1="1de738c1e537c3df80171e82bc1cc05a25d9cc13"/>
+		<rom name="tko.01" size="131072" crc="6eda50c2" sha1="7e67c104094a3ced8b3fdd81f52ee42483b30fc5"/>
+		<rom name="tkoj5_a.simm5" size="2097152" crc="ab45d509" sha1="c58cf87d3828dfe0643cf4c58615f3352bd45508"/>
+		<rom name="tkoj5_b.simm5" size="2097152" crc="fa905c3d" sha1="3eae65b01d50ec4ec4aeff49f434b9b88a50463c"/>
+		<rom name="choko.key" size="20" crc="08505e8b" sha1="5c481ffaa93faec57d0b80b678c8c0cca1a699c0"/>
+	</game>
 	<game name="csclub">
 		<description>Capcom Sports Club (Europe 971017)</description>
 		<year>1997</year>
@@ -453,7 +472,9 @@
 		<rom name="csclub.key" size="20" crc="903907d7" sha1="d70384b64637dbbcc064d39f984f73fc48bbac44"/>
 	</game>
 	<game name="cworld2j">
-		<description>Adventure Quiz: Capcom World 2 (Japan 920611)</description>
+		<description>Adventure Quiz Capcom World 2 (Japan 920611)</description>
+		<year>1992</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="q5_36.12f" size="131072" crc="38a08099" sha1="961f733baa2bbf8419e4de70f18660098dba7d52"/>
 		<rom name="q5_42.12h" size="131072" crc="4d29b3a4" sha1="bf40fc22c0161fe131ca69100b2a4d102e86bde6"/>
 		<rom name="q5_37.13f" size="131072" crc="eb547ebc" sha1="fce470b05ce095badd180c3740677146f52f6080"/>
@@ -1308,6 +1329,23 @@
 		<rom name="lw-03u.14c" merge="lw-03u.12e" size="131072" crc="807d051f" sha1="720e4733787b9b11f4d1cdce0892b69475802844"/>
 		<rom name="lw-04u.13c" merge="lw-04u.13e" size="131072" crc="e6cd098e" sha1="667f6e5736f76a1c4c450c4e2035574ea89d7910"/>
 	</game>
+	<game name="ganbare">
+		<description>Ganbare! Marine Kun (Japan 2K0411)</description>
+		<year>2000</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="mrnj_23d.8f" size="524288" crc="f929be72" sha1="d175bdcace469277479ef85bf4e1b9d5a63cffde"/>
+		<rom name="mrnj_01.3a" size="524288" crc="3f878020" sha1="b18faa50d88c76d19db1af73cf4b3095e928f51f"/>
+		<rom name="mrnj_02.4a" size="524288" crc="3e5624d8" sha1="502e4897916af1c9e121b096de1369d06f1ffe87"/>
+		<rom name="mrnj_03.5a" size="524288" crc="d1e61f96" sha1="5f6dee8adbf83c697416e440fbdd3a84a6e698da"/>
+		<rom name="mrnj_04.6a" size="524288" crc="d241971b" sha1="b641740b40a043affbb79ea91ba12f821a259bad"/>
+		<rom name="mrnj_05.7a" size="524288" crc="c0a14562" sha1="2fb6cf98fed83ac92c33df9526102a101454e276"/>
+		<rom name="mrnj_06.8a" size="524288" crc="e6a71dfc" sha1="67178b020f87fb28ef35292d008ce9b80e02a2db"/>
+		<rom name="mrnj_07.9a" size="524288" crc="99afb6c7" sha1="5caead2b71cd54f6b53765f09829cc9e92e1e2d6"/>
+		<rom name="mrnj_08.10a" size="524288" crc="52882c20" sha1="5e3fca6da3470aeb78534f01e1575d8c0e067c0e"/>
+		<rom name="mrnj_09.12a" size="65536" crc="62470d72" sha1="1de357a20f794defb49ed01af5b95ad00e2aa1d9"/>
+		<rom name="mrnj_18.11c" size="131072" crc="08e13940" sha1="5c7dd7ff6a66f100b59cf9244e78f2c8702faca1"/>
+		<rom name="mrnj_19.12c" size="131072" crc="5fa59927" sha1="f05246cf566c214b008a91816c71e7c03b7cc218"/>
+	</game>
 	<game name="ghouls">
 		<description>Ghouls'n Ghosts (World)</description>
 		<year>1988</year>
@@ -1438,7 +1476,9 @@
 		<rom name="gmahou.key" size="20" crc="76a5e659" sha1="7babf076dee618ec9f88d8ca0eaef6af29c43a3b"/>
 	</game>
 	<game name="gulunpa">
-		<description>Gulun.Pa! (Japan 931220 L, prototype)</description>
+		<description>Gulun.Pa! (Japan 931220 L) (prototype)</description>
+		<year>1993</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="26" size="131072" crc="f30ffa29" sha1="9e70daf4229485dc5700b074dba55839c7357351"/>
 		<rom name="30" size="131072" crc="5d35f737" sha1="47b6bfa6eaa512684e12c23162243d1a21cb1a7a"/>
 		<rom name="1" size="524288" crc="b55e648f" sha1="e22eec707b3b1ad8fb93c0f2df41ccf72cd03440"/>
@@ -1531,6 +1571,24 @@
 		<rom name="hs2.02" merge="hs2.02" size="131072" crc="2d8794aa" sha1="c634affdc2568020cce6af97b4fa79925d9943f3"/>
 		<rom name="hs2.11m" merge="hs2.11m" size="8388608" crc="0e15c359" sha1="176108b0d76d821a849324680aba0cd04b5016c1"/>
 		<rom name="hsf2j.key" size="20" crc="19455a93" sha1="925cee29b37cb7a4048383ac715ad96f83280d37"/>
+	</game>
+	<game name="jyangoku">
+		<description>Jyangokushi: Haoh no Saihai (Japan 990527)</description>
+		<year>1999</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="majj.03" size="524288" crc="4614a3b2" sha1="f7226006feafaf561046ae7fce18bf62289d41df"/>
+		<rom name="maj1_d.simm1" size="2097152" crc="ba0fe27b" sha1="60a4fdee8da663777af1e126a1aa6308c9d9a5a9"/>
+		<rom name="maj1_c.simm1" size="2097152" crc="2cd141bf" sha1="57ec73ea24d594fc1e4d2d194a3c548a7043666e"/>
+		<rom name="maj1_b.simm1" size="2097152" crc="e29e4c26" sha1="51e99536f40481c4c208695354e90fb3fe9416d5"/>
+		<rom name="maj1_a.simm1" size="2097152" crc="7f68b88a" sha1="944bf34dc998dffe39b25c3e9fcec17ad421ce81"/>
+		<rom name="maj3_d.simm3" size="2097152" crc="3aaeb90b" sha1="d426d5c7ae5ca99321ec1280abdd1fdfe4882829"/>
+		<rom name="maj3_c.simm3" size="2097152" crc="97894cea" sha1="a501cd80e6da75409e3381d66bd0a13e021e89f3"/>
+		<rom name="maj3_b.simm3" size="2097152" crc="ec737d9d" sha1="cfff42cc24ac011fab2670dec42cab16f4e0d84d"/>
+		<rom name="maj3_a.simm3" size="2097152" crc="c23b6f22" sha1="fb3120ea28c67ecb7c4a2b61a64feb62c033ef68"/>
+		<rom name="maj.01" size="131072" crc="1fe8c213" sha1="e0045566337851d8261ed65d5bea483f09ae96b4"/>
+		<rom name="maj5_a.simm5" size="2097152" crc="5ad9ee53" sha1="acfb7ec137209409c1a439ebc62d8fa3f87e7012"/>
+		<rom name="maj5_b.simm5" size="2097152" crc="efb3dbfb" sha1="3b32b9890f79805b6a2e1ec63f2cadaca14cf11a"/>
+		<rom name="jyangoku.key" size="20" crc="95b0a560" sha1="6c0684ab321bd555ec9f8f16e63f6c358318ad7e"/>
 	</game>
 	<game name="knights">
 		<description>Knights of the Round (World 911127)</description>
@@ -1829,6 +1887,8 @@
 	</game>
 	<game name="mmancp2u" cloneof="megaman" romof="megaman">
 		<description>Mega Man: The Power Battle (CPS2, USA 951006, SAMPLE Version)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="rcmu.03b" size="524288" crc="c39f037f" sha1="eefc5aa0fde322c6f895a37399424060c702a459"/>
 		<rom name="rcmu.04b" size="524288" crc="cd6f5e99" sha1="46d5298bdf7dd3ccfe5d491c61f3c2e2da011e3b"/>
 		<rom name="rcm.05b" merge="rcmu_21a.6f" size="524288" crc="4376ea95" sha1="7370ceffca513aa9f68a74f6869d561476589200"/>
@@ -1937,6 +1997,27 @@
 		<rom name="mpn-simm.05a" size="2097152" crc="318a2e21" sha1="c573cd88f8279a062c73ef1d79cd8421dbdcd93e"/>
 		<rom name="mpn-simm.05b" size="2097152" crc="5462f4e8" sha1="299fbdab700e735e6395c5d9e3f079bb2e3dbd73"/>
 		<rom name="mpang.key" size="20" crc="95354b0f" sha1="6e015eda29ac94aa420d7c70cdebffee52fde032"/>
+	</game>
+	<game name="mpumpkin">
+		<description>Magical Pumpkin: Puroland de Daibouken (Japan 960712)</description>
+		<year>1996</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="mpa_23.8f" size="524288" crc="38b9883a" sha1="94a89a360a502f209aa905e7eb2f1d472960850f"/>
+		<rom name="mpa_01.3a" size="524288" crc="7c8c0c22" sha1="29659c37a519470452afcd553a501788ad56dc1e"/>
+		<rom name="mpa_02.4a" size="524288" crc="23f95339" sha1="09227f55ecdf86265e85ea3d09e0a829a1220f3a"/>
+		<rom name="mpa_03.5a" size="524288" crc="107842a6" sha1="8410370d97ac2e6e23774375c4e9d5d000a6eda4"/>
+		<rom name="mpa_04.6a" size="524288" crc="fce457ae" sha1="7e2116aeeb6204311a78af5f3c1736fbff4e6723"/>
+		<rom name="mpa_05.7a" size="524288" crc="ba8f3585" sha1="7f43328d8a921478a24909eed18c8c921177add0"/>
+		<rom name="mpa_06.8a" size="524288" crc="037f20cc" sha1="d702d648bcf47fe6f9fa033aa5b9fa1238191cf2"/>
+		<rom name="mpa_07.9a" size="524288" crc="ba8f3585" sha1="7f43328d8a921478a24909eed18c8c921177add0"/>
+		<rom name="mpa_08.10a" size="524288" crc="037f20cc" sha1="d702d648bcf47fe6f9fa033aa5b9fa1238191cf2"/>
+		<rom name="mpa_10.3c" size="524288" crc="870f3a2a" sha1="7e852cb7a0d2c49aeb3ff28676b2f66bb42646ed"/>
+		<rom name="mpa_11.4c" size="524288" crc="8923fc3a" sha1="619ac7218ef14d863180e70c9d55729025f14d7c"/>
+		<rom name="mpa_12.5c" size="524288" crc="87b88629" sha1="85fed8a00e4c960456732ba6e6ae45ce23a60470"/>
+		<rom name="mpa_13.6c" size="524288" crc="a09a6acf" sha1="cb6b75dabb5422572123be60356765cedcdcbfe9"/>
+		<rom name="mpa_09.12a" size="65536" crc="0b5b1b72" sha1="a8883f141a00870c98a74d9d57378c4a607dc590"/>
+		<rom name="mpa_18.11c" size="131072" crc="cef6d39e" sha1="3180a3f397b5c4fbbc2b8f84cf461764ddd10d4e"/>
+		<rom name="mpa_19.12c" size="131072" crc="24947f8e" sha1="e26270962cc4b0f9a6a5c306fa09d2cdd524cfa9"/>
 	</game>
 	<game name="msh">
 		<description>Marvel Super Heroes (Europe 951024)</description>
@@ -2846,8 +2927,27 @@
 		<rom name="pcf.12m" merge="pcf.12m" size="4194304" crc="4ce235fe" sha1="795b94557e954cc0e45fd3778b609064d57a34a2"/>
 		<rom name="pfghtj.key" size="20" crc="62297638" sha1="efe090ffa8992823cfd787ade736df5487d69ca7"/>
 	</game>
+	<game name="pmonster">
+		<description>Gamushara Battle! Puchi Monster (Japan 990519)</description>
+		<year>1999</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="gbpj_23a.8f" size="524288" crc="52ef2d85" sha1="e6ec80159474e974987c6057a989d71ccb9b1b89"/>
+		<rom name="gbpj_01.3a" size="524288" crc="a7bea5bb" sha1="57b594afcc4b42d7c61bab90574d45a53c2a4237"/>
+		<rom name="gbpj_02.4a" size="524288" crc="357b76ec" sha1="247e18e0a289d833d6c0268265f775148c498378"/>
+		<rom name="gbpj_03.5a" size="524288" crc="bcbc1881" sha1="15793dda4b72125a2c9e14b1d931648e4fb490fe"/>
+		<rom name="gbpj_04.6a" size="524288" crc="b1126fde" sha1="5258226018ab8233d245f3b2f8fbe205dd338f27"/>
+		<rom name="gbpj_05.7a" size="524288" crc="bb5be4b0" sha1="7febfb78606912419a65d66aef89772fa2fdd26c"/>
+		<rom name="gbpj_06.8a" size="524288" crc="1be8fd86" sha1="4b1dac47c15dd08e60f47c36d110844937a18c14"/>
+		<rom name="gbpj_07.9a" size="524288" crc="deb8ef02" sha1="25217e988ea26c8af1ba877f914185abd3bd70b2"/>
+		<rom name="gbpj_08.10a" size="524288" crc="9f90359d" sha1="cb673c9d902a75ed833248e5abacba4bb785930d"/>
+		<rom name="gbpj_09.12a" size="65536" crc="fc431024" sha1="58e90c1b98cd3c2e2597f2f11374395952b8a8f3"/>
+		<rom name="gbpj_18.11c" size="131072" crc="cc54778d" sha1="bc31397d6b0ae7357c1df9e537bbe5acbea430b2"/>
+		<rom name="gbpj_19.12c" size="131072" crc="ea8b56d8" sha1="ac0b2a32f5ac1c624bf7a80636a6b0e3944b9acc"/>
+	</game>
 	<game name="pnickj">
 		<description>Pnickies (Japan 940608)</description>
+		<year>1994</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="pnij_36.12f" size="131072" crc="2d4ffb2b" sha1="6e49cf89a36834fd1de8b4b860fe66f3d7d67a84"/>
 		<rom name="pnij_42.12h" size="131072" crc="c085dfaf" sha1="a31ededc3413ec4f3f5e3a1fb615b60c6197f4a5"/>
 		<rom name="pnij_09.4b" size="131072" crc="48177b0a" sha1="eba5de6cd9bb0c4ad76a13bddc9cdeb2e4380122"/>
@@ -2869,6 +2969,34 @@
 		<rom name="pnij_17.13b" size="65536" crc="e86f787a" sha1="de04cbe89c655faf04afe169bfd9913049ccc4a8"/>
 		<rom name="pnij_24.12c" size="131072" crc="5092257d" sha1="95dc9d10940653b2fb37baf5c1ed27145b02104e"/>
 		<rom name="pnij_25.13c" size="131072" crc="22109aaa" sha1="cf21e75674d81b2daae2083d02f9f4b6e52722c6"/>
+	</game>
+	<game name="pokonyan">
+		<description>Pokonyan! Balloon (Japan 940322)</description>
+		<year>1994</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="xmqq-12f.bin" size="131072" crc="196297bf" sha1="4724c4ccb755d3d457f5224d4c4ea860664d3b10"/>
+		<rom name="xmqq-12h.bin" size="131072" crc="2d7ee2e9" sha1="af9f8c346e36b4bd6284913129782187e242aa3f"/>
+		<rom name="xmqq-13f.bin" size="131072" crc="8f6abf26" sha1="e9918abc5ca02c8b3f3b5b2410aedc350dc12ec2"/>
+		<rom name="xmqq-13h.bin" size="131072" crc="3fefe432" sha1="42763c047fd976c9a8fec3a38f2b132b6e2e15a9"/>
+		<rom name="xmqq-4b.bin" size="131072" crc="933ab76d" sha1="a51536b0ad89e08356cbb500c60099bd2a192a76"/>
+		<rom name="xmqq-4a.bin" size="131072" crc="b098e7a9" sha1="c848ddc0e6559dac6ca23d29c12bc65ea19b7dc4"/>
+		<rom name="xmqq-9b.bin" size="131072" crc="b66d62d4" sha1="1be1b89aa24382b4a3d4585b22b83f35b2a27333"/>
+		<rom name="xmqq-9a.bin" size="131072" crc="9c23e40b" sha1="9b5de73c4c6679a53871a45743a60c7cdefc8aaa"/>
+		<rom name="xmqq-5e.bin" size="131072" crc="63d06d6f" sha1="364d81aafa4d97e8d709e13b481585f655924254"/>
+		<rom name="xmqq-5c.bin" size="131072" crc="e2169bb5" sha1="2ca3d6eeee27606af0b21c69491c3bfbe1f82ed6"/>
+		<rom name="xmqq-8h.bin" size="131072" crc="113121f5" sha1="d5b3c97e70c3f53d4d68ed56d98e84df59f42073"/>
+		<rom name="xmqq-8f.bin" size="131072" crc="beb00e07" sha1="ab0264cb98fe9d77c5acff86800273ed4bdf2e1f"/>
+		<rom name="xmqq-5b.bin" size="131072" crc="05354905" sha1="6a53c47c9d87f76bf73b8cab540910cdcfcb9133"/>
+		<rom name="xmqq-5a.bin" size="131072" crc="bd40215e" sha1="7350e56ecef8e87cf5a4d4f50231fada6fc5356b"/>
+		<rom name="xmqq-10b.bin" size="131072" crc="9fa773ef" sha1="4f0cf813cfe7fbdf20403cfab81b1c01907eb62f"/>
+		<rom name="xmqq-10a.bin" size="131072" crc="638d4bc7" sha1="fca924ad53ad1d00dc2e70436fd22de81c08115f"/>
+		<rom name="xmqq-7e.bin" size="131072" crc="72c45858" sha1="e1ea89568077739b891c95f57c867c02f6c109ff"/>
+		<rom name="xmqq-7c.bin" size="131072" crc="d91cda18" sha1="ef40cb78484355be74d2a08fdd870b49263ab57d"/>
+		<rom name="xmqq-9h.bin" size="131072" crc="3cd8594b" sha1="a099428d0f0231f91881beee0bd6a80ba2c3d693"/>
+		<rom name="xmqq-9f.bin" size="131072" crc="1ec10bed" sha1="139563c41450591b5674d885e3260cb99b206e25"/>
+		<rom name="xmqq-13b.bin" size="65536" crc="4e8b81a8" sha1="4a837345223c51d668ec7f4d7460871c00f71482"/>
+		<rom name="xmqq-12c.bin" size="131072" crc="71ac69ad" sha1="401fe0294c6b7bc79426ab1922e02a97415cd2ef"/>
+		<rom name="xmqq-13c.bin" size="131072" crc="71e29699" sha1="8f19a925bbd47ef965c41af233359a1552c7f8b0"/>
 	</game>
 	<game name="progear">
 		<description>Progear (Europe 010117)</description>
@@ -3064,6 +3192,8 @@
 	</game>
 	<game name="qndream">
 		<description>Quiz Nanairo Dreams: Nijiirochou no Kiseki (Japan 960826)</description>
+		<year>1996</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="tqzj.03a" size="524288" crc="7acf3e30" sha1="5e2a697f98185731afc4130286a2699033dd02af"/>
 		<rom name="tqzj.04" size="524288" crc="f1044a87" sha1="3fd6e5dd6be8c037c8a77cb840bf7d387497a98b"/>
 		<rom name="tqzj.05" size="524288" crc="4105ba0e" sha1="73aacdf4176029f8e21506319e41ce03ed480122"/>
@@ -3076,6 +3206,30 @@
 		<rom name="tqz.11m" size="2097152" crc="78e7884f" sha1="82fbbf704ac4bc0e0e7a6f407686861aa3693c23"/>
 		<rom name="tqz.12m" size="2097152" crc="2e049b13" sha1="e026f444b905e679e8240c7dd371658c4a3fd713"/>
 		<rom name="qndream.key" size="20" crc="97eee4ff" sha1="541da3a62311e35e563cbf720389988464b6ed7d"/>
+	</game>
+	<game name="qtono2j">
+		<description>Quiz Tonosama no Yabou 2: Zenkoku-ban (Japan 950123)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="tn2j_30.11e" size="131072" crc="9226eb5e" sha1="91649974f9652caed90eb28ec6caf4fe61f5d279"/>
+		<rom name="tn2j_37.11f" size="131072" crc="d1d30da1" sha1="7ca1695ed804b5860d4c15964cdbb922db3918ee"/>
+		<rom name="tn2j_31.12e" size="131072" crc="015e6a8a" sha1="0835bec4867438a167bd01e3550090c88e7ae779"/>
+		<rom name="tn2j_38.12f" size="131072" crc="1f139bcc" sha1="ee907f1bfef1a887e2c768648fe811e0733eddf7"/>
+		<rom name="tn2j_28.9e" size="131072" crc="86d27f71" sha1="89d6d18e05deaaa1ac7deb70ca03d051d2fde472"/>
+		<rom name="tn2j_35.9f" size="131072" crc="7a1ab87d" sha1="f1729a8c0c82cf42f60644a7796dc8a39bf7c6fa"/>
+		<rom name="tn2j_29.10e" size="131072" crc="9c384e99" sha1="3d3961f625ccc4776531eff50fc1b4bee062370e"/>
+		<rom name="tn2j_36.10f" size="131072" crc="4c4b2a0a" sha1="9a25fcfb9358ea42d9bc662df2cafea08febb411"/>
+		<rom name="tn2-02m.4a" size="524288" crc="f2016a34" sha1="3862960fa14742547f6a6deacf0b9f409d08fee8"/>
+		<rom name="tn2-04m.6a" size="524288" crc="094e0fb1" sha1="7c9a9a7d03e226109002dd389c872e3d4be43287"/>
+		<rom name="tn2-01m.3a" size="524288" crc="cb950cf9" sha1="8337a500141c1aec82b6636ad79ecafbdbebd691"/>
+		<rom name="tn2-03m.5a" size="524288" crc="18a5bf59" sha1="afbfcb28c40551747bb5276aac2b9c15a24328e1"/>
+		<rom name="tn2-11m.4c" size="524288" crc="d0edd30b" sha1="a76d7f134f9e52f79a485402d17dcc7a1fe99f29"/>
+		<rom name="tn2-13m.6c" size="524288" crc="426621c3" sha1="89156bc9d585f546cd619db419dd1f4d9871d930"/>
+		<rom name="tn2-10m.3c" size="524288" crc="a34ece70" sha1="15864d6b280f624245add8a611f1699da570392b"/>
+		<rom name="tn2-12m.5c" size="524288" crc="e04ff2f4" sha1="774c19909a2ae2c691f5d3f15b6e19cc94baf799"/>
+		<rom name="tn2j_09.12a" size="65536" crc="e464b969" sha1="18a0b9fd3a1eb4d1364b0e8601cd49a9574406c8"/>
+		<rom name="tn2j_18.11c" size="131072" crc="a40bf9a7" sha1="07cb1076262a281e31a621cbcc10be0cae883175"/>
+		<rom name="tn2j_19.12c" size="131072" crc="5b3b931e" sha1="cf28891f84814cbfaa3adaade8bb08b1e0546a3d"/>
 	</game>
 	<game name="ringdest">
 		<description>Ring of Destruction: Slammasters II (Europe 940902)</description>
@@ -3741,6 +3895,34 @@
 		<rom name="sz3up.q3" size="25165824" crc="c6814ec3" sha1="11617f7dcaba7b4daf7fd1e27ee1bc4e88a89325"/>
 		<rom name="sfz3j.key" size="20" crc="d30cca8d" sha1="b05869902d4d5968d5f79ed6165eb4b78e1ddcdd"/>
 	</game>
+	<game name="sfach" cloneof="sfzch" romof="sfzch">
+		<description>Street Fighter Alpha: Warriors' Dreams (CPS Changer, Publicity USA 950727)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="sfach23" size="524288" crc="02a1a853" sha1="d92b9e774844fdcc9d9946b3e892b021e672d876"/>
+		<rom name="sfza22" merge="sfza22" size="524288" crc="8d9b2480" sha1="405305c1572908d00eab735f28676fbbadb4fac6"/>
+		<rom name="sfzch21" merge="sfzch21" size="524288" crc="5435225d" sha1="6b1156fd82d0710e244ede39faaae0847c598376"/>
+		<rom name="sfza20" merge="sfza20" size="524288" crc="806e8f38" sha1="b6d6912aa8f2f590335d7ff9a8214648e7131ebb"/>
+		<rom name="sfz01" merge="sfz_01.3a" size="524288" crc="0dd53e62" sha1="5f3bcf5ca0fd564d115fe5075a4163d3ee3226df"/>
+		<rom name="sfz02" merge="sfz_02.4a" size="524288" crc="94c31e3f" sha1="2187b3d4977514f2ae486eb33ed76c86121d5745"/>
+		<rom name="sfz03" merge="sfz_03.5a" size="524288" crc="9584ac85" sha1="bbd62d66b0f6909630e801ce5d6331d43f44d741"/>
+		<rom name="sfz04" merge="sfz_04.6a" size="524288" crc="b983624c" sha1="841106bb9453e3dfb7869c4b0e9149cc610d515a"/>
+		<rom name="sfz05" merge="sfz_05.7a" size="524288" crc="2b47b645" sha1="bc6426eff5df9417f32666586744626fa544f7b5"/>
+		<rom name="sfz06" merge="sfz_06.8a" size="524288" crc="74fd9fb1" sha1="7945472591f3c06970e96611a0363ed8f3d52c36"/>
+		<rom name="sfz07" merge="sfz_07.9a" size="524288" crc="bb2c734d" sha1="97a06935f86f31755d2ffdc5b56bef53944bdecd"/>
+		<rom name="sfz08" merge="sfz_08.10a" size="524288" crc="454f7868" sha1="eecccba7542d893bc41676246a20aa4914b79bbc"/>
+		<rom name="sfz10" merge="sfz_10.3c" size="524288" crc="2a7d675e" sha1="0144ba34a29fb08b41c780ce65bb06d25724e88f"/>
+		<rom name="sfz11" merge="sfz_11.4c" size="524288" crc="e35546c8" sha1="7b08aa3413494d12c5c550263a5f00b64b98e6ab"/>
+		<rom name="sfz12" merge="sfz_12.5c" size="524288" crc="f122693a" sha1="71ce901d8d30207e506b6a8d6a4e0fcf3a1b0eac"/>
+		<rom name="sfz13" merge="sfz_13.6c" size="524288" crc="7cf942c8" sha1="a7109facb97a8a11ddf1b4e07de6ff3164d713a1"/>
+		<rom name="sfz14" merge="sfz_14.7c" size="524288" crc="09038c81" sha1="3461d70902fbfb92ce40f804be6388276a01d153"/>
+		<rom name="sfz15" merge="sfz_15.8c" size="524288" crc="1aa17391" sha1="b4d0f760a430b7fc4443b6c94da2659315c5b926"/>
+		<rom name="sfz16" merge="sfz_16.9c" size="524288" crc="19a5abd6" sha1="73ba1de15c883fdc69fd7dccdb58d00ca512d4ea"/>
+		<rom name="sfz17" merge="sfz_17.10c" size="524288" crc="248b3b73" sha1="95810a17b1caf6372b33ed3e4ee8a7e51482c70d"/>
+		<rom name="sfz09" merge="sfz_09.12a" size="65536" crc="c772628b" sha1="ebc5b7c173caf1e151f733f23c1b20abec24e16d"/>
+		<rom name="sfz18" merge="sfz_18.11c" size="131072" crc="61022b2d" sha1="6369d0c1d08a30ee19b94e52ab1463a7784b9de5"/>
+		<rom name="sfz19" merge="sfz_19.12c" size="131072" crc="3b5886d5" sha1="7e1b7d40ef77b5df628dd663d45a9a13c742cf58"/>
+	</game>
 	<game name="sfaexu" cloneof="sfa" romof="sfa">
 		<description>Street Fighter Alpha EX (USA) [Enhanced rc5]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
@@ -4066,6 +4248,34 @@
 		<rom name="sz3up.q3" size="25165824" crc="c6814ec3" sha1="11617f7dcaba7b4daf7fd1e27ee1bc4e88a89325"/>
 		<rom name="sfz3j.key" size="20" crc="d30cca8d" sha1="b05869902d4d5968d5f79ed6165eb4b78e1ddcdd"/>
 	</game>
+	<game name="sfzbch" cloneof="sfzch" romof="sfzch">
+		<description>Street Fighter Zero (CPS Changer, Brazil 950727)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="sfzbch23" size="524288" crc="53699f68" sha1="d7f132faf8c31b5e79c32e6b0cce45377ec8d474"/>
+		<rom name="sfza22" merge="sfza22" size="524288" crc="8d9b2480" sha1="405305c1572908d00eab735f28676fbbadb4fac6"/>
+		<rom name="sfzch21" merge="sfzch21" size="524288" crc="5435225d" sha1="6b1156fd82d0710e244ede39faaae0847c598376"/>
+		<rom name="sfza20" merge="sfza20" size="524288" crc="806e8f38" sha1="b6d6912aa8f2f590335d7ff9a8214648e7131ebb"/>
+		<rom name="sfz_01.3a" merge="sfz_01.3a" size="524288" crc="0dd53e62" sha1="5f3bcf5ca0fd564d115fe5075a4163d3ee3226df"/>
+		<rom name="sfz_02.4a" merge="sfz_02.4a" size="524288" crc="94c31e3f" sha1="2187b3d4977514f2ae486eb33ed76c86121d5745"/>
+		<rom name="sfz_03.5a" merge="sfz_03.5a" size="524288" crc="9584ac85" sha1="bbd62d66b0f6909630e801ce5d6331d43f44d741"/>
+		<rom name="sfz_04.6a" merge="sfz_04.6a" size="524288" crc="b983624c" sha1="841106bb9453e3dfb7869c4b0e9149cc610d515a"/>
+		<rom name="sfz_05.7a" merge="sfz_05.7a" size="524288" crc="2b47b645" sha1="bc6426eff5df9417f32666586744626fa544f7b5"/>
+		<rom name="sfz_06.8a" merge="sfz_06.8a" size="524288" crc="74fd9fb1" sha1="7945472591f3c06970e96611a0363ed8f3d52c36"/>
+		<rom name="sfz_07.9a" merge="sfz_07.9a" size="524288" crc="bb2c734d" sha1="97a06935f86f31755d2ffdc5b56bef53944bdecd"/>
+		<rom name="sfz_08.10a" merge="sfz_08.10a" size="524288" crc="454f7868" sha1="eecccba7542d893bc41676246a20aa4914b79bbc"/>
+		<rom name="sfz_10.3c" merge="sfz_10.3c" size="524288" crc="2a7d675e" sha1="0144ba34a29fb08b41c780ce65bb06d25724e88f"/>
+		<rom name="sfz_11.4c" merge="sfz_11.4c" size="524288" crc="e35546c8" sha1="7b08aa3413494d12c5c550263a5f00b64b98e6ab"/>
+		<rom name="sfz_12.5c" merge="sfz_12.5c" size="524288" crc="f122693a" sha1="71ce901d8d30207e506b6a8d6a4e0fcf3a1b0eac"/>
+		<rom name="sfz_13.6c" merge="sfz_13.6c" size="524288" crc="7cf942c8" sha1="a7109facb97a8a11ddf1b4e07de6ff3164d713a1"/>
+		<rom name="sfz_14.7c" merge="sfz_14.7c" size="524288" crc="09038c81" sha1="3461d70902fbfb92ce40f804be6388276a01d153"/>
+		<rom name="sfz_15.8c" merge="sfz_15.8c" size="524288" crc="1aa17391" sha1="b4d0f760a430b7fc4443b6c94da2659315c5b926"/>
+		<rom name="sfz_16.9c" merge="sfz_16.9c" size="524288" crc="19a5abd6" sha1="73ba1de15c883fdc69fd7dccdb58d00ca512d4ea"/>
+		<rom name="sfz_17.10c" merge="sfz_17.10c" size="524288" crc="248b3b73" sha1="95810a17b1caf6372b33ed3e4ee8a7e51482c70d"/>
+		<rom name="sfz_09.12a" merge="sfz_09.12a" size="65536" crc="c772628b" sha1="ebc5b7c173caf1e151f733f23c1b20abec24e16d"/>
+		<rom name="sfz_18.11c" merge="sfz_18.11c" size="131072" crc="61022b2d" sha1="6369d0c1d08a30ee19b94e52ab1463a7784b9de5"/>
+		<rom name="sfz_19.12c" merge="sfz_19.12c" size="131072" crc="3b5886d5" sha1="7e1b7d40ef77b5df628dd663d45a9a13c742cf58"/>
+	</game>
 	<game name="sfzbr1" cloneof="sfa" romof="sfa">
 		<description>Street Fighter Zero (Brazil 950727)</description>
 		<year>1995</year>
@@ -4083,6 +4293,34 @@
 		<rom name="sfz.11m" merge="sfz.11m" size="2097152" crc="c4b093cd" sha1="256526bb693a0b72443f047e060304c9b739acd1"/>
 		<rom name="sfz.12m" merge="sfz.12m" size="2097152" crc="8bdbc4b4" sha1="0e21c9a75a17a7e7dfd8bb51098c2b9dc4c933ec"/>
 		<rom name="sfzb.key" size="20" crc="b0570359" sha1="1d35b79cc1c48c866d381f9a0a4b40626ec617c5"/>
+	</game>
+	<game name="sfzch">
+		<description>Street Fighter Zero (CPS Changer, Japan 951020)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="sfzch23" size="524288" crc="1140743f" sha1="10bcedb5cca266f2aa3ed99ede6f9a64fc877539"/>
+		<rom name="sfza22" size="524288" crc="8d9b2480" sha1="405305c1572908d00eab735f28676fbbadb4fac6"/>
+		<rom name="sfzch21" size="524288" crc="5435225d" sha1="6b1156fd82d0710e244ede39faaae0847c598376"/>
+		<rom name="sfza20" size="524288" crc="806e8f38" sha1="b6d6912aa8f2f590335d7ff9a8214648e7131ebb"/>
+		<rom name="sfz_01.3a" size="524288" crc="0dd53e62" sha1="5f3bcf5ca0fd564d115fe5075a4163d3ee3226df"/>
+		<rom name="sfz_02.4a" size="524288" crc="94c31e3f" sha1="2187b3d4977514f2ae486eb33ed76c86121d5745"/>
+		<rom name="sfz_03.5a" size="524288" crc="9584ac85" sha1="bbd62d66b0f6909630e801ce5d6331d43f44d741"/>
+		<rom name="sfz_04.6a" size="524288" crc="b983624c" sha1="841106bb9453e3dfb7869c4b0e9149cc610d515a"/>
+		<rom name="sfz_05.7a" size="524288" crc="2b47b645" sha1="bc6426eff5df9417f32666586744626fa544f7b5"/>
+		<rom name="sfz_06.8a" size="524288" crc="74fd9fb1" sha1="7945472591f3c06970e96611a0363ed8f3d52c36"/>
+		<rom name="sfz_07.9a" size="524288" crc="bb2c734d" sha1="97a06935f86f31755d2ffdc5b56bef53944bdecd"/>
+		<rom name="sfz_08.10a" size="524288" crc="454f7868" sha1="eecccba7542d893bc41676246a20aa4914b79bbc"/>
+		<rom name="sfz_10.3c" size="524288" crc="2a7d675e" sha1="0144ba34a29fb08b41c780ce65bb06d25724e88f"/>
+		<rom name="sfz_11.4c" size="524288" crc="e35546c8" sha1="7b08aa3413494d12c5c550263a5f00b64b98e6ab"/>
+		<rom name="sfz_12.5c" size="524288" crc="f122693a" sha1="71ce901d8d30207e506b6a8d6a4e0fcf3a1b0eac"/>
+		<rom name="sfz_13.6c" size="524288" crc="7cf942c8" sha1="a7109facb97a8a11ddf1b4e07de6ff3164d713a1"/>
+		<rom name="sfz_14.7c" size="524288" crc="09038c81" sha1="3461d70902fbfb92ce40f804be6388276a01d153"/>
+		<rom name="sfz_15.8c" size="524288" crc="1aa17391" sha1="b4d0f760a430b7fc4443b6c94da2659315c5b926"/>
+		<rom name="sfz_16.9c" size="524288" crc="19a5abd6" sha1="73ba1de15c883fdc69fd7dccdb58d00ca512d4ea"/>
+		<rom name="sfz_17.10c" size="524288" crc="248b3b73" sha1="95810a17b1caf6372b33ed3e4ee8a7e51482c70d"/>
+		<rom name="sfz_09.12a" size="65536" crc="c772628b" sha1="ebc5b7c173caf1e151f733f23c1b20abec24e16d"/>
+		<rom name="sfz_18.11c" size="131072" crc="61022b2d" sha1="6369d0c1d08a30ee19b94e52ab1463a7784b9de5"/>
+		<rom name="sfz_19.12c" size="131072" crc="3b5886d5" sha1="7e1b7d40ef77b5df628dd663d45a9a13c742cf58"/>
 	</game>
 	<game name="sfzra" cloneof="sfa" romof="sfa">
 		<description>Street Fighter Zero (Asia) [English Restoration rc2]</description>

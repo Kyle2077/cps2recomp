@@ -1399,12 +1399,12 @@ int WindowSize() {
 #ifdef GAME_REGION_AT
 namespace {
     // Where the region is in the code, not the header (game.cfg's region_at: an instruction `move.w #region,d16(a5)`, or
-    // `move.b`):
+    // `move.b`, or several of them, each its own variable's):
     // the translated code has the game's own set's region in it, so once the instruction is past, its variable is
     // given the one the program as it is now has there (another region's set, or online the host's: Netplay)
-    uint32_t g_regionAt = 0;
+    constexpr uint32_t kRegionInstruction = 6; // bytes
     bool AfterRegion(M68K &c) {
-        const uint8_t *op = ProgramOpcodes(g_regionAt);
+        const uint8_t *op = ProgramOpcodes((c.pc & 0xFFFFFF) - kRegionInstruction);
         const int16_t variable = static_cast<int16_t>((op[4] << 8) | op[5]);
         const uint32_t at = (c.a[5] + variable) & 0xFFFFFF;
         if (op[0] == 0x1B) {
@@ -1420,8 +1420,7 @@ namespace {
             fprintf(stderr, "region_at %06X: not move.w or move.b #region,d16(a5)\n", at);
             return;
         }
-        g_regionAt = at;
-        AddHook(at + 6, "Region", AfterRegion);
+        AddHook(at + kRegionInstruction, "Region", AfterRegion);
     }
 } // namespace
 #endif
@@ -1609,7 +1608,15 @@ bool Port::Init(std::string &error) {
         TheGame().graphics(roms.graphics.data(), roms.graphics.size());
     }
 #ifdef GAME_REGION_AT
-    RegisterRegion(static_cast<uint32_t>(strtoul(GAME_REGION_AT, nullptr, 16)));
+    for (const char *at = GAME_REGION_AT; *at;) {
+        char *end = nullptr;
+        const unsigned long place = strtoul(at, &end, 16);
+        if (end == at) {
+            break;
+        }
+        RegisterRegion(static_cast<uint32_t>(place));
+        at = end;
+    }
 #endif
     machine->cpu.pointerFrom = PointerLoads(machine->cpu.extraLow, machine->cpu.extraHigh);
     machine->cpu.keepHistory = getenv("CPS2RECOMP_PC_HISTORY") != nullptr;
@@ -1847,6 +1854,7 @@ bool Port::Init(std::string &error) {
             std::filesystem::rename(std::filesystem::u8path(scoresPath), std::filesystem::u8path(scoresPath + ".bad"), ignored);
         }
     }
+    ReadBattery();
     SyncBoardFreePlay(true);
     if (!opt.moviePlay.empty() && !playMovie.Load(opt.moviePlay)) {
         error = "cannot read the movie " + opt.moviePlay;
@@ -4695,6 +4703,42 @@ void Port::SaveScores(bool atEnd) {
     std::filesystem::rename(std::filesystem::u8path(scoresPath + ".new"), std::filesystem::u8path(scoresPath), failed);
 }
 
+// The battery-backed RAM as it was at the last play's end, and its clock at this computer's time. Not where a run is to be the same each
+// time: a movie's, and any with no window, are a new board's
+void Port::ReadBattery() {
+    if (machine->Battery().empty() || PlayerFolder().empty() || opt.headless || opt.rollbackTest || !opt.moviePlay.empty() ||
+        !opt.movieRecord.empty() || opt.exportVideo) {
+        return;
+    }
+    batteryPath = PlayerFolder() + "battery.bin";
+    std::vector<uint8_t> data;
+    if (ReadFile(batteryPath, data)) {
+        machine->SetBattery(data);
+    }
+    const time_t now = time(nullptr);
+    if (const tm *at = localtime(&now)) {
+        machine->SetClock(at->tm_year + 1900, at->tm_mon + 1, at->tm_mday, at->tm_wday + 1, at->tm_hour, at->tm_min, at->tm_sec);
+    }
+    batteryKept = machine->Battery();
+}
+
+void Port::SaveBattery() {
+    if (batteryPath.empty()) {
+        return;
+    }
+    if (net || matches.playing) {
+        batteryPath.clear();
+        return;
+    }
+    std::vector<uint8_t> data = machine->Battery();
+    if (data == batteryKept || !WriteFile(batteryPath + ".new", data.data(), data.size())) {
+        return;
+    }
+    std::error_code failed;
+    std::filesystem::rename(std::filesystem::u8path(batteryPath + ".new"), std::filesystem::u8path(batteryPath), failed);
+    batteryKept = std::move(data);
+}
+
 void Port::ScoresPutOver() {
     if (scores.Any() && ScoresOn()) {
         scores.PutOver();
@@ -6924,6 +6968,9 @@ void Port::RunFrame() {
             }
         }
     }
+    if (!batteryPath.empty() && (net || matches.playing || frame % 1800 == 0)) { // (every half a minute, and at the end)
+        SaveBattery();
+    }
     early.pending = keepEarly && !SpareRan();
     if (opt.earlyTest && early.pending) {
         EarlyAmend(whole);
@@ -7157,6 +7204,7 @@ void Port::Finish() {
         recMovie.Save(opt.movieRecord);
     }
     SaveScores(true);
+    SaveBattery();
     if (!opt.eepromPath.empty() && machine->eeprom.changed && !opt.exportVideo) { // (an export ends in the replay's game, not the player's)
         WriteFile(opt.eepromPath, machine->eeprom.words, sizeof(machine->eeprom.words));
     }
@@ -7392,6 +7440,8 @@ void Usage() {
             "  --net-invite-name NAME ... TO's name, as the wait says it\n"
             "  --net-delay N          this machine's own input delay, over the game's and the launcher's (0-8 frames)\n"
             "  --net-fake MS[:JIT[:LOSS]]  (tests) each packet sent MS ms late, give or take JIT, LOSS in 100 lost\n"
+            "  --net-stall FRAME:MS[:EVERY[:TIMES]]  (tests) the window's loop held up MS ms at that frame of a match\n"
+            "  --tick-log FILE        (tests) the window's loop, a line a tick: milliseconds, frame, whether one ran\n"
             "  --test-switch FROM:TO  the operator's test switch held from frame FROM to TO\n"
             "  --music-test FRAMES    each piece of the game's music in turn on the board, FRAMES each (with the test\n"
             "                         switch held, say), and how long each made a sound for (to tell the ones that end)\n"
@@ -7628,6 +7678,16 @@ bool ParseArgs(int argc, char **argv, port::Options &o) {
             else o.launcherNetDelay = value[0] - '0';
         } else if (a == "--net-people") {
             o.net.people = std::clamp(atoi(next()), 1, port::Netplay::kMostSeats);
+        } else if (a == "--net-stall") {
+            // (FRAME:MS[:EVERY[:TIMES]])
+            unsigned long long at = 0, every = 0; int ms = 0, times = 1;
+            sscanf(next(), "%llu:%d:%llu:%d", &at, &ms, &every, &times);
+            o.stallAt = at;
+            o.stallMs = ms;
+            o.stallEvery = every;
+            o.stallTimes = times;
+        } else if (a == "--tick-log") {
+            o.tickLog = next();
         } else if (a == "--net-fake") {
             const std::string v = next();
             const size_t colon = v.find(':'), second = colon == std::string::npos ? colon : v.find(':', colon + 1);

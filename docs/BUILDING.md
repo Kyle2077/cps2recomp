@@ -20,7 +20,9 @@ the build tells you which one is missing or different.
 | [Super Street Fighter II Turbo](../games/ssf2t/README.md) | `ssf2t` | `ssf2xjr1` (Japan 940223) |
 | [Super Street Fighter II Turbo (USA 940223)](../games/ssf2tur1/README.md) | `ssf2tur1` | `ssf2tur1` (USA 940223) |
 | [Hyper Street Fighter II](../games/hsf2/README.md) | `hsf2` | `hsf2` (USA 040202) |
+| [Jyangokushi](../games/jyangoku/README.md) | `jyangoku` | `jyangoku` (Japan 990527) |
 | [Street Fighter Alpha](../games/sfa/README.md) | `sfa` | `sfa` (Europe 950727) |
+| [Street Fighter Zero (CPS Changer)](../games/sfzch/README.md) | `sfzch` | `sfzch` (Japan 951020), `sfach` (USA 950727) or `sfzbch` (Brazil 950727) |
 | [Street Fighter Alpha 2](../games/sfa2/README.md) | `sfa2` | `sfa2u` (USA 960430) |
 | [Street Fighter Alpha 2 (Japan)](../games/sfz2j/README.md) | `sfz2j` | `sfz2j` (Japan 960430) |
 | [Street Fighter Zero 2 Alpha](../games/sfz2al/README.md) | `sfz2al` | `sfz2al` (Asia 960826) |
@@ -54,6 +56,7 @@ the build tells you which one is missing or different.
 | [Progear](../games/progear/README.md) | `progear` | `progearu` (USA 010117) |
 | [Progear (Japan)](../games/progearj/README.md) | `progearj` | `progearj` (Japan 010117) |
 | [Puzz Loop 2](../games/pzloop2/README.md) | `pzloop2` | `pzloop2` (Europe 010302) |
+| [Janpai Puzzle Choukou](../games/choko/README.md) | `choko` | `choko` (Japan 010820) |
 | [Quiz Nanairo Dreams](../games/qndream/README.md) | `qndream` | `qndream` (Japan 960826) |
 | [Dimahoo](../games/dimahoo/README.md) | `dimahoo` | `dimahoou` (USA 000121) |
 | [1941: Counter Attack](../games/1941/README.md) | `1941` | `1941u` (USA 900227) |
@@ -89,9 +92,14 @@ the build tells you which one is missing or different.
 | [Pang! 3](../games/pang3/README.md) | `pang3` | `pang3` (Europe 950601) |
 | [Pnickies](../games/pnickies/README.md) | `pnickies` | `pnickj` (Japan 940608) |
 | [Quiz & Dragons](../games/qad/README.md) | `qad` | `qad` (USA 920701) |
+| [Quiz Tonosama no Yabou 2](../games/qtono2j/README.md) | `qtono2j` | `qtono2j` (Japan 950123) |
 | [Capcom World 2](../games/cworld2j/README.md) | `cworld2j` | `cworld2j` (Japan 920611) |
 | [Dynasty Wars](../games/dynwar/README.md) | `dynwar` | `dynwar` (USA, B-Board 89624B-?) |
 | [Mercs](../games/mercs/README.md) | `mercs` | `mercs` (World 900302) |
+| [Pokonyan! Balloon](../games/pokonyan/README.md) | `pokonyan` | `pokonyan` (Japan 940322) |
+| [Magical Pumpkin](../games/mpumpkin/README.md) | `mpumpkin` | `mpumpkin` (Japan 960712) |
+| [Gamushara Battle! Puchi Monster](../games/pmonster/README.md) | `pmonster` | `pmonster` (Japan 990519) |
+| [Ganbare! Marine Kun](../games/ganbare/README.md) | `ganbare` | `ganbare` (Japan 2K0411) |
 
 ## macOS
 
