@@ -257,7 +257,7 @@ run-ahead and Early frame (said in the hello; ? until known), and One frame less
 **Corner** stacks all of it in three lines at the top right, with the frame rate (the FPS counter is then not drawn as well).
 Beside long or large names the readings are shortened; what still finds no room goes under the names. Each number has a place of its own (`overlay::Number`), so that the words
 around it stay where they are, and a win streak is under the player's name while any of it shows.
-**N SPECTATORS** shows at the bottom for the players for five seconds as someone starts or stops watching, Network stats or not.
+**N SPECTATORS** shows at the bottom for the players for five seconds as someone starts or stops watching, Network stats or not; **Hide spectator count** (Online page, and the match's menu) hides it.
 
 **Overlay text** (Display) is the size of all the port writes over the game: Normal, Large or Extra large. In the window it is at
 the screen's own size (`port/smooth_text.h`), in square dots, each a whole number of the screen's pixels, or with

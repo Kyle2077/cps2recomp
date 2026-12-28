@@ -149,6 +149,8 @@ inline constexpr recomp::i18n::Entry kKorean[] = {
     {"Hide chat from spectators", "스펙트레이터들에게 채팅 숨기기"},
     {"In matches you host, spectators don't get the chat: only the players see it.", "당신이 주최하는 매치에서는 관람자는 채팅을 보지 못합니다: 플레이어만 채팅을 볼 수 있습니다."},
     {"Mute spectators", "스펙트레이터 무음"},
+    {"Hide spectator count", "관전자 수 숨기기"},
+    {"In an online match others watch, nothing on your screen says that a spectator came or left, or how many there are. They can still watch.", "관전자가 있는 온라인 대전에서 관전자가 들어오거나 나간 것과 관전자 수를 화면에 표시하지 않습니다. 관전은 계속할 수 있습니다."},
     {"Spectators' chat isn't shown on your screen. In matches you host, nobody gets it.", "스펙터터의 채팅은 당신의 화면에 나타나지 않는다. 당신이 주최하는 매치에서는 누구도 보지 못한다."},
     {"Hide names", "이름 숨기기"},
     {"Show IP addresses", "IP 주소 표시"},
