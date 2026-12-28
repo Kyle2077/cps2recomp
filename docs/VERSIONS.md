@@ -1,6 +1,6 @@
 # Regions and patches
 
-Every ROM set CPS-2 Recomp plays: 175 of Capcom's, 1 community game, 59 patched ones, and 5 mods. No game files and no patches are
+Every ROM set CPS-2 Recomp plays: 185 of Capcom's, 1 community game, 59 patched ones, and 5 mods. No game files and no patches are
 included.
 
 <!-- Made by tools/versions.py from games/*/game.cfg and games/*/patched/*.cfg: change those, not this. -->
@@ -96,6 +96,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Street Fighter Alpha 3 Japan](../games/sfz3jr1/README.md) | `sfz3jr1` (Japan 980727) | – |
 | [Street Fighter Zero 2 Alpha](../games/sfz2al/README.md) | `sfz2al` (Asia 960826) | – |
 | [Street Fighter Zero 2 Alpha Japan](../games/sfz2alj/README.md) | `sfz2alj` (Japan 960805) | – |
+| [Street Fighter Zero CPS Changer](../games/sfzch/README.md) | `sfzch` (CPS Changer, Japan 951020) | `sfach` (CPS Changer, Publicity USA 950727), `sfzbch` (CPS Changer, Brazil 950727) |
 
 ### Street Fighter II
 
@@ -134,12 +135,17 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Final Fight](../games/ffight/README.md) | `ffight` (World, set 1) | `ffightj` (Japan) |
 | [Final Fight Anniversary Edition](../games/ffightae/README.md) | `ffightae_cps2` (CPS-2) | – |
 | [Forgotten Worlds](../games/forgottn/README.md) | `forgottn` (World, newer) | `forgottna` (World), `forgottnuaa` (USA, B-Board 88618B-2, Rev. AA) |
+| [Gamushara Battle! Puchi Monster](../games/pmonster/README.md) | `pmonster` (Japan 990519) | – |
+| [Ganbare! Marine Kun](../games/ganbare/README.md) | `ganbare` (Japan 2K0411) | – |
 | [Ghouls n Ghosts](../games/ghouls/README.md) | `ghouls` (World) | – |
 | [Ghouls n Ghosts Japan](../games/daimakair/README.md) | `daimakair` (Japan Resale Ver.) | – |
 | [Giga Wing](../games/gigawing/README.md) | `gigawing` (USA 990222) | `gigawinga` (Asia 990222), `gigawingh` (Hispanic 990222), `gigawingb` (Brazil 990222), `gigawingj` (Japan 990223) |
 | [Gulun.Pa!](../games/gulunpa/README.md) | `gulunpa` (Japan 931220 L, prototype) | – |
+| [Janpai Puzzle Choukou](../games/choko/README.md) | `choko` (Japan 010820) | – |
+| [Jyangokushi](../games/jyangoku/README.md) | `jyangoku` (Japan 990527) | – |
 | [Knights of the Round](../games/knights/README.md) | `knights` (World 911127) | – |
 | [Magic Sword](../games/msword/README.md) | `msword` (World 900725) | – |
+| [Magical Pumpkin](../games/mpumpkin/README.md) | `mpumpkin` (Japan 960712) | – |
 | [Mars Matrix](../games/mmatrix/README.md) | `mmatrix` (USA 000412) | `mmatrixa` (Asia 000412), `mmatrixj` (Japan 000412) |
 | [Mega Man 2: The Power Fighters](../games/megaman2/README.md) | `megaman2` (USA 960708) | `megaman2a` (Asia 960708), `rockman2j` (Japan 960708) |
 | [Mega Man: The Power Battle](../games/megaman/README.md) | `megaman` (CPS1, USA 951006) | `megamana` (CPS1, Asia 951006) |
@@ -149,11 +155,13 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Nemo](../games/nemo/README.md) | `nemo` (World 901130) | – |
 | [Pang! 3](../games/pang3/README.md) | `pang3` (Europe 950601) | – |
 | [Pnickies](../games/pnickies/README.md) | `pnickj` (Japan 940608) | – |
+| [Pokonyan! Balloon](../games/pokonyan/README.md) | `pokonyan` (Japan 940322) | – |
 | [Progear](../games/progear/README.md) | `progearu` (USA 010117) | `progeara` (Asia 010117), `progear` (Europe 010117) |
 | [Progear Japan](../games/progearj/README.md) | `progearj` (Japan 010117) | – |
 | [Puzz Loop 2](../games/pzloop2/README.md) | `pzloop2` (Europe 010302) | – |
 | [Quiz & Dragons](../games/qad/README.md) | `qad` (USA 920701) | – |
 | [Quiz Nanairo Dreams](../games/qndream/README.md) | `qndream` (Japan 960826) | – |
+| [Quiz Tonosama no Yabou 2](../games/qtono2j/README.md) | `qtono2j` (Japan 950123) | – |
 | [Strider](../games/strider/README.md) | `strider` (USA, B-Board 89624B-2) | – |
 | [Super Gem Fighter Mini Mix](../games/pocket_fighter/README.md) | `sgemf` (USA 970904) | `pfghtj` (Japan 970904), `sgemfa` (Asia 970904), `sgemfh` (Hispanic 970904) |
 | [Super Puzzle Fighter II Turbo](../games/puzzle_fighter/README.md) | `spf2t` (Europe 960529) | `spf2ta` (Asia 960529) |

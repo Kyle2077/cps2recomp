@@ -16,6 +16,52 @@
   like the game itself, where the interpreter ran it before. Marvel Super Heroes vs. Street Fighter EX and X-Men vs. Street Fighter PLUS are the first.
 - **Online, patched versions**: two players on different releases of the same patched version (EX rc7 and rc8) are told so, where they were matched and
   came apart.
+- **Jyangokushi** (early; `games/jyangoku`, set `jyangoku`, CPS-2, Japan 990527): Capcom's 1999 mahjong for the China of the Three Kingdoms, in
+  Japanese, for one player: a ruler of four, a map to take a province at a time, and a general to beat for each. The opponent's tiles shown, a
+  ready hand dealt and seven other cheats, score attack, attract mode by its parts, the board's settings, the ranking kept, the custom
+  soundtrack. The toolkit knows a CPS-2 board whose samples are on chips a byte wide (`samples = a+b`).
+- **Janpai Puzzle Choukou** (early; `games/choko`, set `choko`, CPS-2, Japan 010820): Mitchell's 2001 puzzle of mahjong tiles, in Japanese, for one
+  player: pairs joined by a line of two corners at most, before the two halves of the tiles meet. The tiles that can go outlined, a pointer
+  that finds them, any pair taken and four other cheats, a first chapter to choose, score attack, attract mode by its parts, the board's
+  settings (Gal mode among them: the game has nudity unless it is off), the ranking kept, the custom soundtrack.
+- **Quiz Tonosama no Yabou 2** (early; `games/qtono2j`, set `qtono2j`, CPS-1, Japan 950123): Capcom's 1995 quiz to conquer Japan, in Japanese,
+  for one or two players, at one machine or online. Questions about one of eighteen things alone, a start with 10, 20, 30 or all but one of
+  the provinces, the right answer marked and four other cheats, score attack, attract mode by its parts, the board's settings, the two
+  rankings kept, the custom soundtrack.
+- **Pokonyan! Balloon** (early; `games/pokonyan`, set `pokonyan`, CPS-1, Japan 940322): Capcom's 1994 ride for small children, in Japanese: a
+  flight in a balloon over three of six places. Flights of 6 or 12 places or with no end, a choice of each place and of who is at home at
+  the end, stage and model viewers, free play, the board's settings, the custom soundtrack.
+- **Magical Pumpkin** (early; `games/mpumpkin`, set `mpumpkin`, CPS-1, Japan 960712): Capcom's 1996 ride for small children with Hello Kitty,
+  Keroppi and Badtz-Maru, in Japanese. A ride that begins at any of its parts, a choice of the place on the way, stage and model viewers,
+  free play, the board's settings, the custom soundtrack. The cabinet's handle is the stick held left or right (`board = cps1-classic
+  handle`).
+- **Gamushara Battle! Puchi Monster** (early; `games/pmonster`, set `pmonster`, CPS-1, Japan 990519): Capcom's 1999 medal game, in Japanese: a race, a
+  tug of war and a ball toss against three rivals, and a roulette for a win. Medals from the Start button, the level, three cheats, stage and
+  model viewers, the board's settings (the payout rate too), the custom soundtrack. The cabinet's Select button is a board's word (`select`).
+- **Ganbare! Marine Kun** (early; `games/ganbare`, set `ganbare`, CPS-1, Japan 2K0411): Capcom's 2000 medal game of a little submarine and the
+  ships that go by, in Japanese. Medals from the Start button, two cheats, stage and model viewers, the board's settings (the payout rate too), the
+  custom soundtrack. New for its board: the CPS-B-21's raster interrupt on a CPS-1 (`rasters`), a memory with a battery and a clock, kept in
+  `battery.bin` (`timekeeper`), and a medal hopper (`hopper`).
+- **Street Fighter Zero for the CPS Changer** (early; `games/sfzch`, set `sfzch`, Japan 951020): the home cartridge's Street Fighter Alpha, a
+  CPS-1 game, with everything Alpha's port has (training, the battle modes, widescreen, custom colours, the viewers, online play) from the
+  same sources, and the cartridge's own extras as switches: a dramatic battle with any two characters or with the computer as the partner,
+  Tokoton, the hidden mode, the choice of the route. The toolkit knows the Changer's two pads (`board = cps1-classic changer`) and its
+  two-byte sound requests. Its USA (`sfach`) and Brazil (`sfzbch`) releases play too: a game's `region_at` can now name several places.
+- **Street Fighter Alpha: what its CPS Changer version added**: the dramatic battle with any two characters, or in a one-player game with the
+  computer as Ryu's or Ken's partner; Tokoton (no clock, no damage, full gauges); and which opponents a one-player game meets, one of the
+  eight lists the board draws from or the same one up to the last fight.
+
+- **More training aids in the Street Fighter II games**: the dummy's reversals (as it gets up, stops reeling or both; which move and how strong,
+  or at random), projectiles thrown again and again, charge meters and charges that are always ready, hints (a cross-up, a safe jump), and throw
+  boxes all the time or only as a throw is tried. Hyper Street Fighter II has the throw boxes with hit boxes off.
+- **More training aids in every fighting game**: how long the health waits before it comes back, how late a reversal was, the gap between two
+  attacks and the distance between the players. The stun meter shows bars, text or both.
+- **Online: a hitch on one computer no longer slows both games**: a game waiting for the other player's controls goes on the
+  moment they come (it gave up a whole frame each time, which on an uneven connection played slow all through, music too), one
+  that was held up catches up at once, and the two are kept level by a frame here and there, not a burst at half speed.
+- **Online: what went wrong is said**: a controller that disconnects in a match, on the screen; in the log, controllers coming and
+  going and whatever held this computer's game up, by its part. A match that goes through a relay or is held up tells the online
+  service how it went, in numbers: no names, no addresses; the service adds the country and the provider.
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
