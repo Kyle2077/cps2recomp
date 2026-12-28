@@ -148,6 +148,8 @@ inline constexpr recomp::i18n::Entry kPortuguese[] = {
     {"Hide chat from spectators", "Ocultar o chat dos espectadores"},
     {"In matches you host, spectators don't get the chat: only the players see it.", "Nas partidas que você hospeda, os espectadores não recebem o chat: só os jogadores o veem."},
     {"Mute spectators", "Silenciar espectadores"},
+    {"Hide spectator count", "Ocultar número de espectadores"},
+    {"In an online match others watch, nothing on your screen says that a spectator came or left, or how many there are. They can still watch.", "Em uma partida online com espectadores, nada na sua tela informa que alguém entrou ou saiu, nem quantos há. Eles ainda podem assistir."},
     {"Spectators' chat isn't shown on your screen. In matches you host, nobody gets it.", "O chat dos espectadores não aparece na sua tela. Nas partidas que você hospeda, ninguém o recebe."},
     {"Hide names", "Ocultar nomes"},
     {"Show IP addresses", "Mostrar endereços IP"},

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
+  left. Off at first: the count shows for five seconds as it changes.
 - **Street Fighter II games: a strip of the stage no longer goes missing** (Zangief's fence without its post, reported from Hyper
   Fighting): a rare fault of the games' own. **Fix the missing strip in the stage** (launcher, Advanced) is on in the Enhanced preset
   and off in Pure.
