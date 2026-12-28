@@ -1060,6 +1060,12 @@ uint16_t Machine::ReadCps1(uint32_t address) {
     const uint16_t p2 = players[1];
     // (a quiz game's fourth button, the first kick's bit, is on the byte's top line)
     const uint16_t lines = m_roms.board.fourButtons ? 0xFF : 0x7F;
+    // (a board with a Select button: player 1's second is that one, in the place of the first kick)
+    const bool selects = m_roms.board.select && (players[0] & kPunch2);
+    const uint16_t p1 = m_roms.board.select ? static_cast<uint16_t>((players[0] & ~(kPunch2 | kKick1)) | (selects ? kKick1 : 0)) : players[0];
+    const uint16_t p2 = players[1];
+    // (a quiz game's fourth button and that Select, the first kick's bit, are on the byte's top line)
+    const uint16_t lines = m_roms.board.fourButtons || m_roms.board.select ? 0xFF : 0x7F;
     auto stick = [lines](uint16_t p) { return static_cast<uint16_t>(p & lines); };
     if (address >= 0x800000 && address < 0x800008) {
         // (players 3 and 4's third button is in the bit over players 1 and 2's: Slam Masters)
