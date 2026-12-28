@@ -290,6 +290,7 @@ it is a game of its own (`games/sf2hf_csl`). To check one:
   Darkstalkers Chronicle EX's in Vampire Savior's `game.cpp`). Look for them in each of the patch's modes, not only the
   ones made-up play reaches.
 - A sound program it changes is translated whole, beside the game's own; the sound driver in C++ is the game's own, so the Z80's code runs.
+- `tools/check_patched.sh GAME SET` plays the set translated and with `--cpu blocks` and compares every frame's state.
 - `make GAME=<id> check-blocks ROM=<patched set>` runs every translated block, the patch's too, beside the interpreter.
 - A character the patch adds goes in the lists of the modes only with that set (`PatchedSet()`, `kPatchedCharacters` in
   Zero 2 Alpha's `family.h`), and in the characters the rewrites are checked with.
