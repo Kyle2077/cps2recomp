@@ -10,7 +10,8 @@
 set -eu
 game=${1:?which game}; set=${2:?which patched set}; mode=${3:-measure}
 work=work/$game/patched/$set
-rom=$(ls "$work"/rom/*.zip | head -1)
+own=$(python3 tools/gamecfg.py rom_set "$game")
+rom=$(ls "$work"/rom/*.zip | grep -v "/$own.zip$" | head -1)
 [ -f "$work/program.bin" ] || { echo "no $work: build the game with the set's files there first" >&2; exit 1; }
 out=$work/explore; rm -rf "$out"; mkdir -p "$out"
 ladder=$(python3 tools/gamecfg.py explore_ladder_features "$game")
@@ -28,6 +29,9 @@ movies=games/$game/movies
 } > "$out/runs.txt"
 cat > "$out/one.sh" <<'EOF'
 line=$1; name=${line%%|*}; args=${line#*|}
+# (a settings memory the line names is where the run starts from: a copy, as the run writes to it)
+from=$(echo "$args" | sed -n 's/.*--eeprom \([^ ]*\).*/\1/p')
+[ -z "$from" ] || { cp "$from" "$OUT/$name.eeprom"; args=$(echo "$args" | sed 's/--eeprom [^ ]*//'); }
 [ "$MODE" != record ] || args="$args --record-entries $OUT/$name.new"
 # shellcheck disable=SC2086 (the arguments are words)
 "build/$GAME/$GAME" --rom "$ROM" --eeprom "$OUT/$name.eeprom" --settings "$OUT/$name.ini" --headless --cpu native --stats $args \

@@ -143,7 +143,8 @@ modes page (or the launcher's Features page) chooses how.
 ## X-Men vs. Street Fighter PLUS
 
 [X-Men vs. Street Fighter PLUS](https://rob2d.itch.io/x-men-vs-street-fighter-plus) by rob2d gives every character but
-Apocalypse six colours, one for each attack button, and has more choices in the game's test menu. Version 1.5 is the one supported. Its Patcher download makes
+Apocalypse six colours, one for each attack button, puts Akuma, Chun-Li in her *Street Fighter Alpha* clothes and a random choice on the
+character screen, and adds choices to the game's test menu: the music, less flashing, the time to choose, and the computer's teams. Version 1.5 is the one supported. Its Patcher download makes
 `xmvsfplus.zip` from your own `xmvsf` set: show the launcher that file, and it is then in the Version list. The modes, training,
 widescreen and the colour editor (all six sets) work with it. Online, both players need it.
 

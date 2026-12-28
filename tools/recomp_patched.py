@@ -52,9 +52,25 @@ def configs(game):
     return [(os.path.basename(path)[:-len(".cfg")], gamecfg.read(path)) for path in gamecfg.patched_files(folder)]
 
 
+def parent(game, rom):
+    """The game's own set as a .zip, which is how a split set's other files are looked for beside it: a folder of files
+    packed (not compressed) once"""
+    if os.path.isfile(rom):
+        return rom
+    path = os.path.join("work", game, "patched", gamecfg.load(game)["rom_set"] + ".zip")
+    if not os.path.exists(path):
+        with zipfile.ZipFile(path + ".part", "w") as z:
+            for name in sorted(os.listdir(rom)):
+                if os.path.isfile(os.path.join(rom, name)):
+                    z.write(os.path.join(rom, name), name)
+        os.replace(path + ".part", path)
+    return path
+
+
 def dump(game, port, rom, folder):
     """Each set's deciphered program, as the port writes it, for the sets whose files are below the folder"""
     zips = {}
+    os.makedirs(os.path.join("work", game, "patched"), exist_ok=True)
     for where, _, names in os.walk(folder):
         for name in names:
             if name.endswith(".zip"):
@@ -83,13 +99,13 @@ def dump(game, port, rom, folder):
         # (the set, and the game's own beside it by its name, where a split set's other files are looked for)
         roms = os.path.join(place, "rom")
         os.makedirs(roms, exist_ok=True)
-        for link, target in ((cfg["rom_set"] + ".zip", found), (gamecfg.load(game)["rom_set"], rom)):
+        for link, target in ((cfg["rom_set"] + ".zip", found), (gamecfg.load(game)["rom_set"] + ".zip", parent(game, rom))):
             link = os.path.join(roms, link)
             if os.path.islink(link):
                 os.remove(link)
             os.symlink(os.path.abspath(target), link)
         program = os.path.join(place, "program.bin")
-        done = subprocess.run([port, "--rom", os.path.join(roms, cfg["rom_set"] + ".zip"), "--dump-program", program],
+        done = subprocess.run([port, "--headless", "--rom", os.path.join(roms, cfg["rom_set"] + ".zip"), "--dump-program", program],
                               capture_output=True, text=True)
         if done.returncode or not os.path.exists(program + ".crc"):
             sys.exit("recomp_patched: %s: the port did not write its program:\n%s" % (name, done.stderr[-2000:]))
@@ -109,6 +125,7 @@ class Stock:
             start, end = (int(word, 16) for word in line.split())
             self.starts[start] = end
             self.covered.update(range(start, end, 2))
+        self.patches = {int(word, 16) for word in open(os.path.join(gen, "patches.txt")).read().split()}
         watches = os.path.join(gen, "video_watches.txt")
         self.watches = {int(word, 16) for word in open(watches).read().split()} if os.path.exists(watches) else set()
 
@@ -133,14 +150,13 @@ def find(stock, mem, entries):
             starts.add(addr)
             work.append(addr)
 
-    # (the first instruction changed in each block of the game's: its translation hands over there)
+    # (the first instruction in each block of the game's that any patched set changes: its translation hands over there,
+    # whichever set is played, so a set that leaves the block alone has the rest of it here too)
     for start, end in stock.starts.items():
-        if stock.mem[start:end] == mem[start:end]:
-            continue
         addr = start
         while addr < end:
             length = m68k.decode(stock.mem, addr).length
-            if stock.mem[addr:addr + length] != mem[addr:addr + length]:
+            if addr in stock.patches or stock.mem[addr:addr + length] != mem[addr:addr + length]:
                 # (a block that starts with it hands over too, once it has looked at the time)
                 if addr not in tails:
                     tails[addr] = None
@@ -249,7 +265,7 @@ def main():
         sys.exit(10 if dump(args.game, args.dump, args.rom, args.sets) else 0)
     gen = os.path.join(work, "gen")
     stock = Stock(work)
-    rows, written, spaces = [], ["patched_table.cpp"], []
+    rows, written, spaces, crcs = [], ["patched_table.cpp"], [], set()
     for name, cfg in configs(args.game):
         program = os.path.join(work, "patched", name, "program.bin")
         note = os.path.join(work, "patched", name, "made_from.txt")
@@ -271,6 +287,9 @@ def main():
             written.append(space + "_z80.cpp")
             sound = "&%s::kSound" % space
         crc = open(program + ".crc").read().strip()
+        if int(crc, 16) == 0 or crc in crcs:
+            sys.exit("recomp_patched: %s: its program's checksum %s is no way to tell it from the other sets" % (name, crc))
+        crcs.add(crc)
         spaces.append("namespace %s {\nextern const cps2recomp::NativeEntry kEntries[], kTails[];\nextern const cps2recomp::NativeRange kRanges[];\n%s}"
                       % (space, "extern const cps2recomp::Z80Code kSound;\n" if cfg.get("sound_program") else ""))
         rows.append('    {0x%su, "%s", {%s::kEntries, %d, %s::kRanges, %d, nullptr, 0}, %s::kTails, %d, %s},'

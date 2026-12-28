@@ -207,7 +207,7 @@ game's zip beside it. Only the version in the table works: an earlier or later o
 | [Marvel Super Heroes vs. Street Fighter EX](https://arcadepatches.com/mshvsf-ex/) | `mshvsfex` | rc8 (rc7 too) | The added fighters, colours and Console mode, in a new English translation | `mshvsfj` |
 | [Marvel Super Heroes vs. Street Fighter Restoration (Japan)](https://arcadepatches.com/mshvsf-restoration/) | `mshvsfrj` | rc1 | The Japanese text, with its fixes | `mshvsfj` |
 | [Marvel Super Heroes vs. Street Fighter English Restoration](https://arcadepatches.com/mshvsf-restoration/) | `mshvsfru` | rc1 | The Japanese game in English | `mshvsfj` |
-| [X-Men vs. Street Fighter PLUS](https://rob2d.itch.io/x-men-vs-street-fighter-plus) | `xmvsfplus` | – | Six colours a character, one for each attack button, and more choices in the test menu | `xmvsf` |
+| [X-Men vs. Street Fighter PLUS](https://rob2d.itch.io/x-men-vs-street-fighter-plus) | `xmvsfplus` | – | Six colours a character, Akuma and a random choice on the character screen, and more choices in the test menu | `xmvsf` |
 | [X-Men vs. Street Fighter EX](https://arcadepatches.com/xmvsf-ex/) | `xmvsfex` | rc3 (rc2 too) | Apocalypse to play, more colours and Console mode, with the English Restoration | `xmvsfj` |
 | [X-Men vs. Street Fighter EX (Japan)](https://arcadepatches.com/xmvsf-ex/) | `xmvsfexj` | rc3 (rc2 too) | Apocalypse to play, more colours and Console mode, in Japanese | `xmvsfj` |
 | [X-Men vs. Street Fighter English Restoration](https://arcadepatches.com/xmvsf-restoration/) | `xmvsfre` | rc1 | The last Japanese release in English | `xmvsfj` |

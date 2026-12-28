@@ -509,6 +509,7 @@ def main():
                 f.write(text)
 
     # (what tools/recomp_patched.py goes by: the blocks, the hooks and the watches)
+    write("patches.txt", "".join("%X\n" % a for a in sorted(patches & set(insns))))
     write("blocks.txt", "".join("%X %X\n" % (a, blocks[a].end) for a in sorted(blocks)))
     write("hooks.txt", "".join("%X\n" % h for h in hooks))
 

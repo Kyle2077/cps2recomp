@@ -663,7 +663,8 @@ void M68K::Run(uint64_t until, Mode mode) {
                     continue;
                 }
                 if (patched && !interpreting) {
-                    Record(pc, tables.Inside(pc));
+                    // (not where the run an instruction at a time before a raster interrupt left off: that has a translation)
+                    Record(pc, tables.Inside(pc) && !finishing);
                     interpreting = true;
                 }
             }
