@@ -494,12 +494,13 @@ struct Port {
     // shader's name ("crt-lottes"), "own:" and the preset's name for Your own, "file:" and the file's for --shader
     std::string ShaderKey(const std::string &preset) const;
     void SoundtrackFollow(); // (each frame: the feature switched on or off in the menu)
-    // CPS+ 2.0 soundtrack packs (third_party/cpsplus2_audio.h): the loose .cpk files in the soundtrack folder and in
-    // the soundtracks folder beside settings.ini whose directories name this set. The Sound page's CPS+ soundtrack
+    // CPS+ 2.0 soundtrack packs (third_party/cpsplus2_audio.h): the loose .cpk files in the soundtrack folders and in
+    // the soundtracks folder every game shares, whose directories name this set (or its stand-in: game.cfg's pack_sets). The Sound page's CPS+ soundtrack
     // (Original, then each admitted pack in menu order) and Pack volume are kept in settings.ini by the recording and
     // the percentage. Custom soundtrack plays while Original is chosen. Packs are disabled online because
     // both machines would need the same packs and choice.
     std::unique_ptr<cpsplus2::Session> cpsplus;
+    std::string cpsplusRefused, cpsplusDescription; // (the files that can't be played; the row's description with them)
     std::vector<std::string> cpsplusTitles, cpsplusIds; // (cpsplusIds: "original", then "r" and the recording ID)
     std::vector<int> cpsplusKeys; // (the menu's choices' slots: 0 Original)
     int cpsplusChoice = -1, cpsplusVolume = -1;
