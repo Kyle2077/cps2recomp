@@ -61,6 +61,9 @@
 - **Overlay font** (Display, and the Online menu): Retro, in square dots, or Smooth, the launcher's font.
 - **Window size 1x** (Display): the board's own 224 lines, for a program that enlarges the window itself.
 - **Android TV** (issue #629): the app is listed among a TV's apps, with a picture of its own.
+- **Stage lists: only the other games whose ROM sets are there.** The in-game menu's Stage page, its favourites and the
+  stage viewer pass over another game's stages when its set is missing. (Since 1.6.0 such a stage played as the game's own
+  choice, but the lists still offered it.)
 
 ## 2.8.0
 
