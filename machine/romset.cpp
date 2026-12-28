@@ -429,6 +429,14 @@ RomList ParseRomList(const char *program, const char *graphics, const char *soun
             }
             if (word == "handle") {
                 list.board.handle = true;
+            if (word == "rasters") {
+                list.board.rasters = true;
+            }
+            if (word == "hopper") {
+                list.board.hopper = true;
+            }
+            if (word == "timekeeper") {
+                list.board.timekeeper = true;
             }
             if (word.rfind("stars=", 0) == 0) { // (Board::starsAt, starsEnable)
                 unsigned at = 0, first = 0, second = 0;
