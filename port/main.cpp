@@ -7939,6 +7939,13 @@ int main(int argc, char **argv) {
                 fclose(ops);
             }
         }
+        // (and a CPS+'s plain program, the second ROM and what follows it: PlusWindowAt has where the 68000 sees it)
+        if (!p.roms.window.empty()) {
+            if (FILE *window = fopen((p.opt.dumpProgram + ".window").c_str(), "wb")) {
+                fwrite(p.roms.window.data(), 1, p.roms.window.size(), window);
+                fclose(window);
+            }
+        }
         // (and the program as data: what the game's tables are read from)
         if (FILE *crc = p.roms.patched ? fopen((p.opt.dumpProgram + ".crc").c_str(), "wb") : nullptr) {
             fprintf(crc, "%08x\n", p.roms.patchedCrc); // (which patched set it is: runtime/native.h, PatchedCode)

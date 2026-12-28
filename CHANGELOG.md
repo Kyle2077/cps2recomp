@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Hyper Street Fighter II EX** (sets `hsf2ex` and `hsf2exj`, rc2, by strygo): an Arcade mode for each game from The World Warrior to Ultra,
+  every fighter's Ultra version, Evil Ryu and Violent Ken, Ultra's stages, and a console mode, in Hyper Street Fighter II's Version list,
+  with training, the modes and everything else this port adds.
+- **strygo's releases of 27 December 2026**: Alpha EX rc6, Alpha 2 EX rc7, Alpha 3 MAX and Double Upper rc5, Alpha 3 Upper rc8, Alpha 3's English
+  Restoration rc9, Super Street Fighter II EX rc17, Ultra Street Fighter II rc10, Cyberbots EX and its Restoration rc2, Darkstalkers EX rc2, Night
+  Warriors EX rc2 and its Restoration rc3, Darkstalkers Chronicle EX rc2, Vampire Savior Arrange rc8, Vampire Savior 2 Arrange and Night Warriors 2
+  Arrange rc7. The kits' new names for the zips are known too, and zips of the earlier releases still play.
+- **EX's Console mode with Free play off**: Start did nothing on its title. The port put out the free play that Console mode turns on for itself.
 - **X-Men vs. Street Fighter PLUS** (set `xmvsfplus`, version 1.5, by rob2d): six colours a character, Akuma and a random choice on the character screen, and more
   choices in the test menu, in X-Men vs. Street Fighter's Version list, with training, the modes, widescreen and all six colours in the colour editor.
 - **Patched sets run as translated code**: what a patch changes in a game, on both processors, is translated ahead of time

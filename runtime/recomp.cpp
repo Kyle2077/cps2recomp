@@ -23,31 +23,51 @@ namespace {
     const PatchedCode *g_patchedCode = nullptr; // the patched set played, if it is translated
 
     // By address / 2: the routine a block starting there is in; whether a block starts there; whether the
-    // instruction there is inside a translated block
+    // instruction there is inside a translated block. A CPS+'s second ROM (kHigh on) comes after the program in the tables:
+    // Place has where
     struct Tables {
+        static constexpr uint32_t kHigh = 0xA00000;
+        static constexpr size_t kNowhere = SIZE_MAX;
         std::vector<NativeFn> fn;
         std::vector<uint8_t> covered;
         std::vector<NativeFn> tail; // (a patched set's: the rest of a block, from a place inside it)
         uint32_t limit = 0; // addresses below this are in the tables
+        uint32_t highLimit = kHigh; // ... and those from kHigh to below this
+        size_t Place(uint32_t pc) const {
+            if (pc & 1) {
+                return kNowhere;
+            }
+            if (pc < limit) {
+                return pc / 2;
+            }
+            return pc >= kHigh && pc < highLimit ? limit / 2 + 1 + (pc - kHigh) / 2 : kNowhere;
+        }
+        void Reach(uint32_t end) {
+            uint32_t &to = end > kHigh ? highLimit : limit;
+            to = std::max(to, (end + 1) & ~1u);
+        }
         Tables() {
             for (size_t n = 0; n < kNativeCode.rangeCount; n++) {
-                limit = std::max(limit, kNativeCode.ranges[n].end);
+                Reach(kNativeCode.ranges[n].end);
             }
             for (size_t n = 0; n < kNativeCode.entryCount; n++) {
-                limit = std::max(limit, kNativeCode.entries[n].address + 2);
+                Reach(kNativeCode.entries[n].address + 2);
             }
             if (g_patchedCode) {
                 const PatchedCode &p = *g_patchedCode;
                 for (size_t n = 0; n < p.code.rangeCount; n++) {
-                    limit = std::max(limit, p.code.ranges[n].end);
-                }
-                tail.assign(limit / 2 + 1, nullptr);
-                for (size_t n = 0; n < p.tailCount; n++) {
-                    tail[p.tails[n].address / 2] = p.tails[n].fn;
+                    Reach(p.code.ranges[n].end);
                 }
             }
-            fn.assign(limit / 2 + 1, nullptr);
-            covered.assign(limit / 2 + 1, 0);
+            const size_t places = limit / 2 + 1 + (highLimit - kHigh) / 2 + 1;
+            if (g_patchedCode) {
+                tail.assign(places, nullptr);
+                for (size_t n = 0; n < g_patchedCode->tailCount; n++) {
+                    tail[Place(g_patchedCode->tails[n].address)] = g_patchedCode->tails[n].fn;
+                }
+            }
+            fn.assign(places, nullptr);
+            covered.assign(places, 0);
             for (size_t n = 0; n < kNativeCode.entryCount; n++) {
                 fn[kNativeCode.entries[n].address / 2] = kNativeCode.entries[n].fn;
             }
@@ -59,24 +79,27 @@ namespace {
             if (g_patchedCode) { // (only where the game's own set has no code: tools/recomp_patched.py)
                 const NativeCode &code = g_patchedCode->code;
                 for (size_t n = 0; n < code.entryCount; n++) {
-                    fn[code.entries[n].address / 2] = code.entries[n].fn;
+                    fn[Place(code.entries[n].address)] = code.entries[n].fn;
                 }
                 for (size_t n = 0; n < code.rangeCount; n++) {
                     for (uint32_t at = code.ranges[n].start; at < code.ranges[n].end; at += 2) {
-                        covered[at / 2] = 1;
+                        covered[Place(at)] = 1;
                     }
                 }
             }
         }
         NativeFn At(uint32_t pc) const {
-            return (pc < limit && !(pc & 1)) ? fn[pc / 2] : nullptr;
+            const size_t at = Place(pc);
+            return at != kNowhere ? fn[at] : nullptr;
         }
         NativeFn Tail(uint32_t pc) const {
-            return (pc / 2 < tail.size() && !(pc & 1)) ? tail[pc / 2] : nullptr;
+            const size_t at = tail.empty() ? kNowhere : Place(pc);
+            return at != kNowhere ? tail[at] : nullptr;
         }
         // Inside a block, not at its start: time is not looked at here
         bool Inside(uint32_t pc) const {
-            return pc < limit && !(pc & 1) && covered[pc / 2] && !fn[pc / 2];
+            const size_t at = Place(pc);
+            return at != kNowhere && covered[at] && !fn[at];
         }
     };
     const Tables &GetTables() {
@@ -160,6 +183,10 @@ namespace {
             bool known = false;
             for (size_t n = 0; n < kNativeCode.hookCount; n++) {
                 known = known || kNativeCode.hooks[n] == hook.address;
+            }
+            // (the blocks a patched set adds stop by for a hook at every one's start: tools/recomp_patched.py)
+            for (size_t n = 0; !known && g_patchedCode && n < g_patchedCode->code.entryCount; n++) {
+                known = g_patchedCode->code.entries[n].address == hook.address;
             }
             if (!known && GetTables().At(hook.address)) {
                 fprintf(stderr, "the hook %s at %06X was added after the game's code was translated: run make again\n", hook.name,
@@ -587,7 +614,7 @@ void M68K::Record(uint32_t address, bool inside) {
     if (patched && !inside && GetTables().Inside(address)) {
         return;
     }
-    if (recording && address < romSize && !(address & 1) && !GetTables().At(address) && !GetTables().Tail(address)) {
+    if (recording && (address < romSize || InProgram(address)) && !(address & 1) && !GetTables().At(address) && !GetTables().Tail(address)) {
         newEntries.push_back(address);
         if (newEntries.size() > 100000) {
             // (kept small: the same places come again and again)
@@ -673,7 +700,7 @@ void M68K::Run(uint64_t until, Mode mode) {
             if (keepHistory) {
                 Remember(pc);
             }
-            const bool inRam = pc >= 0x800000;
+            const bool inRam = pc >= 0xFF0000 || (pc >= 0x800000 && !InProgram(pc));
             ExecuteOne();
             cycles += m_cycles;
             if (!finishing || mode == Mode::Interpreter) {

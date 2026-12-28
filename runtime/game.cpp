@@ -356,6 +356,9 @@ void SetBoardKeepsFreePlay(bool on) {
 bool BoardKeepsFreePlay() {
     return g_boardKeepsFreePlay;
 }
+bool FreePlayLeftOn(bool flag, bool coinMode) {
+    return g_boardKeepsFreePlay && flag && (coinMode || PatchedSet().empty());
+}
 
 void TrainingAids(std::initializer_list<const char *> names) {
     for (const char *name : names) {

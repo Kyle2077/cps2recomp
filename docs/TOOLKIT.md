@@ -264,7 +264,7 @@ back to, and its sound program. All of it is beside the game's translation, whic
 again, until `tools/explore_patched.sh GAME SET` finds nothing (it prints each run's instructions left to the interpreter, for both
 CPUs). **A set is done when that is close to none.** A set whose files are not there when the port is built still plays, with
 the interpreter running those parts as `--cpu blocks` would; `make` and the release scripts say which. A CPS+'s second ROM is
-not translated yet.
+translated the same way.
 
 A patch made for another region's set, whose code is the game's own, works the same way with that set's key in the file's
 `key` (Alpha EX, made from Japan's `sfzj`, on the European `sfa`). The files then differ everywhere, so `patched_set.py`
@@ -298,7 +298,8 @@ it is a game of its own (`games/sf2hf_csl`). To check one:
 A patch made for the CPS+, strygo's extension of the CPS-2 (a second program ROM at A00000, 64 MB of graphics, a larger
 sound program, of 512 KB or 1 MB: `machine/romset.h`), says `board = cpsplus` in its file, and lists the second ROM last in `program`. Vampire
 Savior Arrange is the first; Vampire Savior 2's and Vampire Hunter 2's are the same way (`kArrangeSets` in each `family.h`).
-The second ROM's code is still the interpreter's; `Program()` and `InProgram()` reach its data. An object's tile has one more bit
+The second ROM's code is translated too, from what the patch's own code calls and what the runs find (`--dump-program FILE` writes
+the ROM beside the program, as `FILE.window`); `Program()` and `InProgram()` reach its data. An object's tile has one more bit
 there: work it out with `native_video::FirstTile`.
 
 The launcher lists it under the game as a mod with its own settings and saves, and says which set is to be played
