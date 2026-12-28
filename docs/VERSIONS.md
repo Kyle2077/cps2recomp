@@ -1,6 +1,6 @@
 # Regions and patches
 
-Every ROM set CPS-2 Recomp plays: 175 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
+Every ROM set CPS-2 Recomp plays: 175 of Capcom's, 1 community game, 57 patched ones, and 5 mods. No game files and no patches are
 included.
 
 <!-- Made by tools/versions.py from games/*/game.cfg and games/*/patched/*.cfg: change those, not this. -->
@@ -207,6 +207,7 @@ game's zip beside it. Only the version in the table works: an earlier or later o
 | [Marvel Super Heroes vs. Street Fighter EX](https://arcadepatches.com/mshvsf-ex/) | `mshvsfex` | rc8 (rc7 too) | The added fighters, colours and Console mode, in a new English translation | `mshvsfj` |
 | [Marvel Super Heroes vs. Street Fighter Restoration (Japan)](https://arcadepatches.com/mshvsf-restoration/) | `mshvsfrj` | rc1 | The Japanese text, with its fixes | `mshvsfj` |
 | [Marvel Super Heroes vs. Street Fighter English Restoration](https://arcadepatches.com/mshvsf-restoration/) | `mshvsfru` | rc1 | The Japanese game in English | `mshvsfj` |
+| [X-Men vs. Street Fighter PLUS](https://rob2d.itch.io/x-men-vs-street-fighter-plus) | `xmvsfplus` | – | Six colours a character, one for each attack button, and more choices in the test menu | `xmvsf` |
 | [X-Men vs. Street Fighter EX](https://arcadepatches.com/xmvsf-ex/) | `xmvsfex` | rc3 (rc2 too) | Apocalypse to play, more colours and Console mode, with the English Restoration | `xmvsfj` |
 | [X-Men vs. Street Fighter EX (Japan)](https://arcadepatches.com/xmvsf-ex/) | `xmvsfexj` | rc3 (rc2 too) | Apocalypse to play, more colours and Console mode, in Japanese | `xmvsfj` |
 | [X-Men vs. Street Fighter English Restoration](https://arcadepatches.com/xmvsf-restoration/) | `xmvsfre` | rc1 | The last Japanese release in English | `xmvsfj` |

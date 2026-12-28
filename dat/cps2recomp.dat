@@ -453,7 +453,9 @@
 		<rom name="csclub.key" size="20" crc="903907d7" sha1="d70384b64637dbbcc064d39f984f73fc48bbac44"/>
 	</game>
 	<game name="cworld2j">
-		<description>Adventure Quiz: Capcom World 2 (Japan 920611)</description>
+		<description>Adventure Quiz Capcom World 2 (Japan 920611)</description>
+		<year>1992</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="q5_36.12f" size="131072" crc="38a08099" sha1="961f733baa2bbf8419e4de70f18660098dba7d52"/>
 		<rom name="q5_42.12h" size="131072" crc="4d29b3a4" sha1="bf40fc22c0161fe131ca69100b2a4d102e86bde6"/>
 		<rom name="q5_37.13f" size="131072" crc="eb547ebc" sha1="fce470b05ce095badd180c3740677146f52f6080"/>
@@ -1438,7 +1440,9 @@
 		<rom name="gmahou.key" size="20" crc="76a5e659" sha1="7babf076dee618ec9f88d8ca0eaef6af29c43a3b"/>
 	</game>
 	<game name="gulunpa">
-		<description>Gulun.Pa! (Japan 931220 L, prototype)</description>
+		<description>Gulun.Pa! (Japan 931220 L) (prototype)</description>
+		<year>1993</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="26" size="131072" crc="f30ffa29" sha1="9e70daf4229485dc5700b074dba55839c7357351"/>
 		<rom name="30" size="131072" crc="5d35f737" sha1="47b6bfa6eaa512684e12c23162243d1a21cb1a7a"/>
 		<rom name="1" size="524288" crc="b55e648f" sha1="e22eec707b3b1ad8fb93c0f2df41ccf72cd03440"/>
@@ -1829,6 +1833,8 @@
 	</game>
 	<game name="mmancp2u" cloneof="megaman" romof="megaman">
 		<description>Mega Man: The Power Battle (CPS2, USA 951006, SAMPLE Version)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="rcmu.03b" size="524288" crc="c39f037f" sha1="eefc5aa0fde322c6f895a37399424060c702a459"/>
 		<rom name="rcmu.04b" size="524288" crc="cd6f5e99" sha1="46d5298bdf7dd3ccfe5d491c61f3c2e2da011e3b"/>
 		<rom name="rcm.05b" merge="rcmu_21a.6f" size="524288" crc="4376ea95" sha1="7370ceffca513aa9f68a74f6869d561476589200"/>
@@ -2848,6 +2854,8 @@
 	</game>
 	<game name="pnickj">
 		<description>Pnickies (Japan 940608)</description>
+		<year>1994</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="pnij_36.12f" size="131072" crc="2d4ffb2b" sha1="6e49cf89a36834fd1de8b4b860fe66f3d7d67a84"/>
 		<rom name="pnij_42.12h" size="131072" crc="c085dfaf" sha1="a31ededc3413ec4f3f5e3a1fb615b60c6197f4a5"/>
 		<rom name="pnij_09.4b" size="131072" crc="48177b0a" sha1="eba5de6cd9bb0c4ad76a13bddc9cdeb2e4380122"/>
@@ -3064,6 +3072,8 @@
 	</game>
 	<game name="qndream">
 		<description>Quiz Nanairo Dreams: Nijiirochou no Kiseki (Japan 960826)</description>
+		<year>1996</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="tqzj.03a" size="524288" crc="7acf3e30" sha1="5e2a697f98185731afc4130286a2699033dd02af"/>
 		<rom name="tqzj.04" size="524288" crc="f1044a87" sha1="3fd6e5dd6be8c037c8a77cb840bf7d387497a98b"/>
 		<rom name="tqzj.05" size="524288" crc="4105ba0e" sha1="73aacdf4176029f8e21506319e41ce03ed480122"/>
@@ -5785,6 +5795,30 @@
 		<rom name="xvs.11m" merge="xvs.11m" size="2097152" crc="9cadcdbc" sha1="64d3bd53b04daec84c9af4aa3ff010867b3d306d"/>
 		<rom name="xvs.12m" merge="xvs.12m" size="2097152" crc="7b11e460" sha1="a581c84acaaf0ce056841c15a6f36889e88be68d"/>
 		<rom name="xmvsfj.key" size="20" crc="87576cda" sha1="65905400f4462c175baa93b43e015e8596def31b"/>
+	</game>
+	<game name="xmvsfplus" cloneof="xmvsf" romof="xmvsf">
+		<description>X-Men Vs. Street Fighter (Europe 961004) [PLUS 1.5]</description>
+		<manufacturer>rob2d</manufacturer>
+		<rom name="xvsplus.03f" size="524288" crc="387a5855" sha1="5afe946cf3b7f6ccdacc16cc932e6203b8d18c60"/>
+		<rom name="xvsplus.04f" size="524288" crc="2cdf254d" sha1="8211c55baec617bb3f3aefb028936ef1ece8b3d9"/>
+		<rom name="xvsplus.05a" size="524288" crc="e167fd0c" sha1="4b4606a92adc59880a5f8d9610d3df2ab2f10383"/>
+		<rom name="xvs.06a" size="524288" crc="ce2f9ed1" sha1="c9b805693e2203cac04f4d5732f932bae34adc62"/>
+		<rom name="xvs.07" merge="xvs.07" size="524288" crc="08f0abed" sha1="ef16c376232dba63b0b9bc3aa0640f9001ccb68a"/>
+		<rom name="xvsplus.08" size="524288" crc="5654270f" sha1="26075802bbe20d15e560783d0cde7ddd29135539"/>
+		<rom name="xvsplus.09" size="524288" crc="157e452a" sha1="83dceb629a640de61c73eeb358d2fb42ef59a77a"/>
+		<rom name="xvsplus.13m" size="4194304" crc="655125e8" sha1="71e1814bc3ed0a7b6273aaba27ce4cb1f53a6e76"/>
+		<rom name="xvsplus.15m" size="4194304" crc="bd3562d2" sha1="50bc5429252bba21f01d4671ce786b14960f393a"/>
+		<rom name="xvsplus.17m" size="4194304" crc="dcaf0ec4" sha1="1552bd5186e1dd11835aee9418d69363e78f5b7f"/>
+		<rom name="xvsplus.19m" size="4194304" crc="ee89c22c" sha1="b4d6bbd68e5922ef36a082518212d9fba9bcfbdb"/>
+		<rom name="xvs.14m" merge="xvs.14m" size="4194304" crc="bcac2e41" sha1="838ff24f7e8543a787a55a5d592c9517ce3b8b93"/>
+		<rom name="xvs.16m" merge="xvs.16m" size="4194304" crc="ea04a272" sha1="cd7c79037b5b4a39bef5156433e984dc4dc2c081"/>
+		<rom name="xvs.18m" merge="xvs.18m" size="4194304" crc="b0def86a" sha1="da3a6705ea7050fc5c2c10d33400ed67be9f455d"/>
+		<rom name="xvs.20m" merge="xvs.20m" size="4194304" crc="4b40ff9f" sha1="9a981d442132efff09a27408d74646ba357c7357"/>
+		<rom name="xvsplus.01" size="131072" crc="dfcaf174" sha1="e46ba3db1411bf58ab254cd1d21cd844f60eb479"/>
+		<rom name="xvs.02" merge="xvs.02" size="131072" crc="101bdee9" sha1="75920e88bf46fcd33a7957777a1d799818ffb0d6"/>
+		<rom name="xvs.11m" merge="xvs.11m" size="2097152" crc="9cadcdbc" sha1="64d3bd53b04daec84c9af4aa3ff010867b3d306d"/>
+		<rom name="xvs.12m" merge="xvs.12m" size="2097152" crc="7b11e460" sha1="a581c84acaaf0ce056841c15a6f36889e88be68d"/>
+		<rom name="xmvsf.key" merge="xmvsf.key" size="20" crc="d5c07311" sha1="1b401ffc241436c4869486c174774b67e3bf3df8"/>
 	</game>
 	<game name="xmvsfr1" cloneof="xmvsf" romof="xmvsf">
 		<description>X-Men Vs. Street Fighter (Europe 960910)</description>

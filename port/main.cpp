@@ -1498,6 +1498,7 @@ bool Port::Init(std::string &error) {
     AdjustGraphics(roms.graphics); // (the game sources' own tiles, if they have some: runtime/game.h)
     if (roms.patched) {
         SetPatchedSet(roms.set);
+        patchedNative = SelectPatchedCode(roms.patchedCrc);
         g_playedId = roms.set;
         g_playedName = roms.name;
 #ifdef GAME_PATCHED_NAMES
@@ -1674,10 +1675,12 @@ bool Port::Init(std::string &error) {
         error = "--cpu: native, blocks, interp or check";
         return false;
     }
-    // (a patched set's own sound program: the interpreter alone. Not as the translated code is run, block by block: those are
+    // (a patched set's own sound program: translated with the set (tools/recomp_patched.py), or the interpreter alone. Not as the translated code is run, block by block: those are
     // the game's own program's blocks, and a loop of this one inside one of them would never end)
     if (roms.patchedSound) {
-        machine->soundMode = Z80::Mode::Interpreter;
+        if (!patchedNative) {
+            machine->soundMode = Z80::Mode::Interpreter; // (no translation of it in this build: runtime/native.h, PatchedCode)
+        }
         opt.sound = "z80";
     }
     // The sound program as ordinary code where there is one for it, unless the Z80's code is what is being
@@ -7931,6 +7934,10 @@ int main(int argc, char **argv) {
             }
         }
         // (and the program as data: what the game's tables are read from)
+        if (FILE *crc = p.roms.patched ? fopen((p.opt.dumpProgram + ".crc").c_str(), "wb") : nullptr) {
+            fprintf(crc, "%08x\n", p.roms.patchedCrc); // (which patched set it is: runtime/native.h, PatchedCode)
+            fclose(crc);
+        }
         if (FILE *data = fopen((p.opt.dumpProgram + ".data").c_str(), "wb")) {
             fwrite(p.roms.program.data(), 1, p.roms.program.size(), data);
             fclose(data);

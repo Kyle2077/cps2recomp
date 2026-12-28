@@ -7,6 +7,7 @@
 // translation). The interpreter can be run the same way (Mode::Blocks), and then does exactly what the
 // translated code does, cycle for cycle: that is what translated code is checked against.
 #include "native.h"
+#include "native_z80.h"
 #include "game.h"
 
 #include <algorithm>
@@ -19,11 +20,14 @@
 namespace cps2recomp {
 
 namespace {
+    const PatchedCode *g_patchedCode = nullptr; // the patched set played, if it is translated
+
     // By address / 2: the routine a block starting there is in; whether a block starts there; whether the
     // instruction there is inside a translated block
     struct Tables {
         std::vector<NativeFn> fn;
         std::vector<uint8_t> covered;
+        std::vector<NativeFn> tail; // (a patched set's: the rest of a block, from a place inside it)
         uint32_t limit = 0; // addresses below this are in the tables
         Tables() {
             for (size_t n = 0; n < kNativeCode.rangeCount; n++) {
@@ -31,6 +35,16 @@ namespace {
             }
             for (size_t n = 0; n < kNativeCode.entryCount; n++) {
                 limit = std::max(limit, kNativeCode.entries[n].address + 2);
+            }
+            if (g_patchedCode) {
+                const PatchedCode &p = *g_patchedCode;
+                for (size_t n = 0; n < p.code.rangeCount; n++) {
+                    limit = std::max(limit, p.code.ranges[n].end);
+                }
+                tail.assign(limit / 2 + 1, nullptr);
+                for (size_t n = 0; n < p.tailCount; n++) {
+                    tail[p.tails[n].address / 2] = p.tails[n].fn;
+                }
             }
             fn.assign(limit / 2 + 1, nullptr);
             covered.assign(limit / 2 + 1, 0);
@@ -42,9 +56,23 @@ namespace {
                     covered[at / 2] = 1;
                 }
             }
+            if (g_patchedCode) { // (only where the game's own set has no code: tools/recomp_patched.py)
+                const NativeCode &code = g_patchedCode->code;
+                for (size_t n = 0; n < code.entryCount; n++) {
+                    fn[code.entries[n].address / 2] = code.entries[n].fn;
+                }
+                for (size_t n = 0; n < code.rangeCount; n++) {
+                    for (uint32_t at = code.ranges[n].start; at < code.ranges[n].end; at += 2) {
+                        covered[at / 2] = 1;
+                    }
+                }
+            }
         }
         NativeFn At(uint32_t pc) const {
             return (pc < limit && !(pc & 1)) ? fn[pc / 2] : nullptr;
+        }
+        NativeFn Tail(uint32_t pc) const {
+            return (pc / 2 < tail.size() && !(pc & 1)) ? tail[pc / 2] : nullptr;
         }
         // Inside a block, not at its start: time is not looked at here
         bool Inside(uint32_t pc) const {
@@ -57,18 +85,38 @@ namespace {
     }
 } // namespace
 
-void RunPatched(M68K &c, uint32_t address) {
-#ifdef CPS2RECOMP_CHECK
-    if (check::side) {
-        check::handed = true; // (there is nothing of the translation's left to compare: the interpreter runs the block)
-        return;
+bool SelectPatchedCode(uint32_t crc) {
+    for (size_t n = 0; n < kPatchedCode.count; n++) {
+        if (kPatchedCode.sets[n].crc == crc) {
+            g_patchedCode = &kPatchedCode.sets[n];
+            SelectZ80Code(g_patchedCode->sound);
+            return true;
+        }
     }
-#endif
+    return false;
+}
+
+void RunPatched(M68K &c, uint32_t address) {
+    const Tables &tables = GetTables();
     c.pc = address;
+    bool interpreting = false;
     do {
+        if (const NativeFn tail = tables.Tail(c.pc)) {
+            tail(c);
+            interpreting = false;
+            continue;
+        }
+#ifdef CPS2RECOMP_CHECK
+        if (check::side) {
+            check::handed = true; // (there is nothing of the translation's left to compare: the interpreter runs the block)
+            return;
+        }
+#endif
+        c.Record(c.pc, !interpreting);
+        interpreting = true;
         c.Interpret(c.pc);
         c.interpreted++;
-    } while (!c.stopped && GetTables().Inside(c.pc));
+    } while (!c.stopped && tables.Inside(c.pc));
 }
 
 namespace native {
@@ -512,7 +560,8 @@ void M68K::CallGuest(uint32_t address) {
             continue;
         }
 #ifndef CPS2RECOMP_CHECK
-        if (const NativeFn fn = g_inOriginal || ownHooked ? nullptr : tables.At(pc)) {
+        const NativeFn block = g_inOriginal || ownHooked ? nullptr : tables.At(pc);
+        if (const NativeFn fn = block || g_inOriginal || ownHooked ? block : tables.Tail(pc)) {
             depth = 0;
             fn(*this);
             continue;
@@ -532,8 +581,13 @@ bool HasNativeCode() {
     return kNativeCode.entryCount != 0;
 }
 
-void M68K::Record(uint32_t address) {
-    if (recording && address < romSize && !(address & 1) && !GetTables().At(address)) {
+void M68K::Record(uint32_t address, bool inside) {
+    // (with a patched set, a place inside a block only where the interpreter had to go on from there: an interrupt's return
+    // to the middle of one is no entry)
+    if (patched && !inside && GetTables().Inside(address)) {
+        return;
+    }
+    if (recording && address < romSize && !(address & 1) && !GetTables().At(address) && !GetTables().Tail(address)) {
         newEntries.push_back(address);
         if (newEntries.size() > 100000) {
             // (kept small: the same places come again and again)
@@ -598,7 +652,21 @@ void M68K::Run(uint64_t until, Mode mode) {
         }
         // The interpreter: one instruction; on through the rest of a block when inside one
     inside:
+        bool interpreting = false;
         do {
+            if (mode == Mode::Native && !ownHooked) {
+                if (const NativeFn tail = tables.Tail(pc)) { // (a patched set's: the rest of the block, translated)
+                    depth = 0;
+                    tail(*this);
+                    Record(pc);
+                    interpreting = false;
+                    continue;
+                }
+                if (patched && !interpreting) {
+                    Record(pc, tables.Inside(pc));
+                    interpreting = true;
+                }
+            }
             m_cycles = 0;
             m_jumped = m_returned = false;
             if (keepHistory) {
@@ -760,7 +828,8 @@ void M68K::RunChecked(uint64_t until) {
         if (!g_hooked.empty() && RunHook(*this, pc)) {
             continue;
         }
-        const NativeFn fn = tables.At(pc);
+        const NativeFn block = tables.At(pc);
+        const NativeFn fn = block ? block : tables.Tail(pc);
         Regs before = save(), native;
         check::handed = false;
         if (fn) {

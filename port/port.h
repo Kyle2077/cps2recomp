@@ -176,6 +176,7 @@ struct RollbackTest {
 struct Port {
     Options opt;
     cps2recomp::RomSet roms;
+    bool patchedNative = false; // (a patched set, and this build has its translation: runtime/native.h, PatchedCode)
     cps2recomp::RomSet extraRoms; // (game.cfg's extra_set: another set the game reads, if it has one)
     std::unique_ptr<cps2recomp::Machine> machine;
     uint64_t frame = 0;       // frames run

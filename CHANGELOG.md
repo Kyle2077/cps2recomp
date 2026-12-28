@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **X-Men vs. Street Fighter PLUS** (set `xmvsfplus`, version 1.5, by rob2d): six colours a character and more choices in the test menu, in
+  X-Men vs. Street Fighter's Version list, with training, the modes, widescreen and all six colours in the colour editor.
+- **Patched sets run as translated code**: what a patch changes in a game, on both processors, is translated ahead of time
+  like the game itself, where the interpreter ran it before. Marvel Super Heroes vs. Street Fighter EX and X-Men vs. Street Fighter PLUS are the first.
 - **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the
   launcher. **Show IP addresses** (Online page, and the in-game menu's Online tab) brings them back; it is off at first.
 - **Hosting while you play takes one small line**: the match's code was always in the largest letters, whatever Overlay text said, with
