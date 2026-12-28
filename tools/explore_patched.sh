@@ -15,6 +15,7 @@ rom=$(ls "$work"/rom/*.zip | grep -v "/$own.zip$" | head -1)
 [ -f "$work/program.bin" ] || { echo "no $work: build the game with the set's files there first" >&2; exit 1; }
 out=$work/explore; rm -rf "$out"; mkdir -p "$out"
 ladder=$(python3 tools/gamecfg.py explore_ladder_features "$game")
+[ -n "$ladder" ] || ladder=$(python3 tools/gamecfg.py explore_features "$game")
 movies=games/$game/movies
 {
     echo "attract|--frames 15000"

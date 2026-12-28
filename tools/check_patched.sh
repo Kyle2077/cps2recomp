@@ -15,6 +15,7 @@ own=$(python3 tools/gamecfg.py rom_set "$game")
 rom=$(ls "$work"/rom/*.zip | grep -v "/$own.zip$" | head -1)
 out=$work/check; rm -rf "$out"; mkdir -p "$out"
 ladder=$(python3 tools/gamecfg.py explore_ladder_features "$game")
+[ -n "$ladder" ] || ladder=$(python3 tools/gamecfg.py explore_features "$game")
 movies=games/$game/movies
 {
     echo "attract|--frames 8000"
