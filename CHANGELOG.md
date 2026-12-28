@@ -10,6 +10,10 @@
   player: pairs joined by a line of two corners at most, before the two halves of the tiles meet. The tiles that can go outlined, a pointer
   that finds them, any pair taken and four other cheats, a first chapter to choose, score attack, attract mode by its parts, the board's
   settings (Gal mode among them: the game has nudity unless it is off), the ranking kept, the custom soundtrack.
+- **Quiz Tonosama no Yabou 2** (early; `games/qtono2j`, set `qtono2j`, CPS-1, Japan 950123): Capcom's 1995 quiz to conquer Japan, in Japanese,
+  for one or two players, at one machine or online. Questions about one of eighteen things alone, a start with 10, 20, 30 or all but one of
+  the provinces, the right answer marked and four other cheats, score attack, attract mode by its parts, the board's settings, the two
+  rankings kept, the custom soundtrack.
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
