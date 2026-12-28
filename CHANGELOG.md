@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Ganbare! Marine Kun** (early; `games/ganbare`, set `ganbare`, CPS-1, Japan 2K0411): Capcom's 2000 medal game of a little submarine and the
+  ships that go by, in Japanese. Medals from the Start button, two cheats, stage and model viewers, the board's settings (the payout rate too), the
+  custom soundtrack. New for its board: the CPS-B-21's raster interrupt on a CPS-1 (`rasters`), a memory with a battery and a clock, kept in
+  `battery.bin` (`timekeeper`), and a medal hopper (`hopper`).
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
   left. Off at first: the count shows for five seconds as it changes.
 - **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the

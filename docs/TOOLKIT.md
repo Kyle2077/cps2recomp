@@ -380,6 +380,10 @@ behind every layer (where their list is in the graphics, and the layer control's
 drawn by `video.cpp` and the native picture, and by the CPU while they are on), and `dial`, the counters of a stick that is
 turned (800052 and 80005A, set to 0 by a write to 800041 and 800049). A player's second and third buttons turn his,
 `Machine::dialStep` counts a frame, and a game's sources can turn it too (`Machine::dialTurn`). Forgotten Worlds has both.
+The last boards have three more: `rasters`, the CPS-B-21's raster interrupt, which reaches the 68000 as a CPS-2's does (level 4, the
+counters at 80014E to 800152); `timekeeper`, a memory with a battery (an M48T35) as the low byte of each word of work RAM, with a clock in
+its last eight bytes (`Machine::TurnClock`), which the port keeps in `battery.bin`; and `hopper`, which pays medals out (its motor bit 3 of
+800030, its eye the top line of 800018; `Machine::TurnHopper`, `Machine::medalsPaid`). Ganbare! Marine Kun has all three.
 A `gfx_map` whose objects go on past 0x1FFFF (a set made for this port: no board has as many tiles) gives each object entry a
 17th tile bit: bit 13 of its y, when bit 7 of its attributes is set (`MoreObjectTile`, `machine/romset.h`).
 
