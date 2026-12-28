@@ -943,6 +943,7 @@ inline constexpr recomp::i18n::Entry kPortuguese[] = {
     {"Pause on controller disconnect", "Pausar ao desconectar um controle"},
     {"In an offline Cross Fever fight, open the pause menu if a player's controller disconnects. Reconnect the controller and close the menu to resume.", "Em uma luta local de Cross Fever, abre o menu de pausa se o controle de um jogador for desconectado. Reconecte o controle e feche o menu para continuar."},
     {"P{} controller disconnected. Close the menu to resume.", "O controle de P{} foi desconectado. Feche o menu para continuar."},
+    {"Controller disconnected", "Controle desconectado"},
     {"Cross Fever tag", "Troca no Cross Fever"},
     {"Point", "Titular"},
     {"Either", "Qualquer um"},

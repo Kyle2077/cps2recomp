@@ -42,6 +42,12 @@
   boxes all the time or only as a throw is tried. Hyper Street Fighter II has the throw boxes with hit boxes off.
 - **More training aids in every fighting game**: how long the health waits before it comes back, how late a reversal was, the gap between two
   attacks and the distance between the players. The stun meter shows bars, text or both.
+- **Online: a hitch on one computer no longer slows both games**: a game waiting for the other player's controls goes on the
+  moment they come (it gave up a whole frame each time, which on an uneven connection played slow all through, music too), one
+  that was held up catches up at once, and the two are kept level by a frame here and there, not a burst at half speed.
+- **Online: what went wrong is said**: a controller that disconnects in a match, on the screen; in the log, controllers coming and
+  going and whatever held this computer's game up, by its part. A match that goes through a relay or is held up tells the online
+  service how it went, in numbers: no names, no addresses; the service adds the country and the provider.
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or

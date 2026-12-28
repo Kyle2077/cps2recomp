@@ -7379,6 +7379,8 @@ void Usage() {
             "  --net-invite-name NAME ... TO's name, as the wait says it\n"
             "  --net-delay N          this machine's own input delay, over the game's and the launcher's (0-8 frames)\n"
             "  --net-fake MS[:JIT[:LOSS]]  (tests) each packet sent MS ms late, give or take JIT, LOSS in 100 lost\n"
+            "  --net-stall FRAME:MS[:EVERY[:TIMES]]  (tests) the window's loop held up MS ms at that frame of a match\n"
+            "  --tick-log FILE        (tests) the window's loop, a line a tick: milliseconds, frame, whether one ran\n"
             "  --test-switch FROM:TO  the operator's test switch held from frame FROM to TO\n"
             "  --music-test FRAMES    each piece of the game's music in turn on the board, FRAMES each (with the test\n"
             "                         switch held, say), and how long each made a sound for (to tell the ones that end)\n"
@@ -7615,6 +7617,16 @@ bool ParseArgs(int argc, char **argv, port::Options &o) {
             else o.launcherNetDelay = value[0] - '0';
         } else if (a == "--net-people") {
             o.net.people = std::clamp(atoi(next()), 1, port::Netplay::kMostSeats);
+        } else if (a == "--net-stall") {
+            // (FRAME:MS[:EVERY[:TIMES]])
+            unsigned long long at = 0, every = 0; int ms = 0, times = 1;
+            sscanf(next(), "%llu:%d:%llu:%d", &at, &ms, &every, &times);
+            o.stallAt = at;
+            o.stallMs = ms;
+            o.stallEvery = every;
+            o.stallTimes = times;
+        } else if (a == "--tick-log") {
+            o.tickLog = next();
         } else if (a == "--net-fake") {
             const std::string v = next();
             const size_t colon = v.find(':'), second = colon == std::string::npos ? colon : v.find(':', colon + 1);
