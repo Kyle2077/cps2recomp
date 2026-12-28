@@ -208,7 +208,7 @@ region_at = 001078
 One line a set: its name, MAME's name for it, its program files and its key (a CPS-1's is empty); the graphics, the
 sound and the samples are the game's own set's. A set with graphics of its own has them as a fifth part (Hyper Fighting's
 Japanese title), and its program's byte-wide chips are joined in pairs, `even:crc+odd:crc` (Final Fight's Japanese board). `machine/romset.cpp` reads the set the player chose (the zip or folder named for one of
-them comes first; then the game's own; then the others), and `RomSet::set` says which. With `region_at` (a `move.w` or `move.b #region,d16(a5)`), the
+them comes first; then the game's own; then the others), and `RomSet::set` says which. With `region_at` (a `move.w` or `move.b #region,d16(a5)`; more than one with spaces between), the
 translated code has the game's own set's region in it, so the port hooks the instruction after it and gives the
 variable the value the program has there as it runs (`port/main.cpp`, `RegisterRegion`). Online, two sets of the game
 play together, as the host's: `online_words` lists the program's words where the game's sets differ as the game
@@ -380,6 +380,13 @@ behind every layer (where their list is in the graphics, and the layer control's
 drawn by `video.cpp` and the native picture, and by the CPU while they are on), and `dial`, the counters of a stick that is
 turned (800052 and 80005A, set to 0 by a write to 800041 and 800049). A player's second and third buttons turn his,
 `Machine::dialStep` counts a frame, and a game's sources can turn it too (`Machine::dialTurn`). Forgotten Worlds has both.
+A later one can say `handle`: player 1's right and left are the two lines of a handle that turns, one a quarter of a step behind the
+other, and the stick held to a side turns it a quarter of a step a frame (`Machine::TurnHandle`; Magical Pumpkin).
+The last boards have three more: `rasters`, the CPS-B-21's raster interrupt, which reaches the 68000 as a CPS-2's does (level 4, the
+counters at 80014E to 800152); `timekeeper`, a memory with a battery (an M48T35) as the low byte of each word of work RAM, with a clock in
+its last eight bytes (`Machine::TurnClock`), which the port keeps in `battery.bin`; and `hopper`, which pays medals out (its motor bit 3 of
+800030, its eye the top line of 800018; `Machine::TurnHopper`, `Machine::medalsPaid`). Ganbare! Marine Kun has all three.
+Puchi Monster has them too, and `select`: player 1's second button is the cabinet's Select, on the top line of the stick's byte.
 A `gfx_map` whose objects go on past 0x1FFFF (a set made for this port: no board has as many tiles) gives each object entry a
 17th tile bit: bit 13 of its y, when bit 7 of its attributes is set (`MoreObjectTile`, `machine/romset.h`).
 

@@ -89,16 +89,21 @@ the in-game menu.
 | Three Wonders | `3wonders` |
 | Pang! 3 | `pang3` |
 | Pnickies | `pnickies` |
+| Pokonyan! Balloon | `pokonyan` |
 | Ultra Final Fighter | `ffightsf2` |
 | Final Fight Anniversary Edition | `ffightae` |
 | Forgotten Worlds | `forgottn` |
+| Gamushara Battle! Puchi Monster | `pmonster` |
+| Ganbare! Marine Kun | `ganbare` |
 | Ghouls n Ghosts | `ghouls` |
 | Ghouls n Ghosts Japan | `daimakair` |
 | Giga Wing | `gigawing` |
 | Gulun.Pa! | `gulunpa` |
 | Hyper Street Fighter II | `hsf2` |
+| Jyangokushi | `jyangoku` |
 | Knights of the Round | `knights` |
 | Magic Sword | `msword` |
+| Magical Pumpkin | `mpumpkin` |
 | Mars Matrix | `mmatrix` |
 | Marvel Super Heroes | `msh` |
 | Marvel Super Heroes Japan | `mshj` |
@@ -117,10 +122,13 @@ the in-game menu.
 | Mega Man 2: The Power Fighters | `megaman2` |
 | Quiz & Dragons | `qad` |
 | Puzz Loop 2 | `pzloop2` |
+| Janpai Puzzle Choukou | `choko` |
 | Quiz Nanairo Dreams | `qndream` |
+| Quiz Tonosama no Yabou 2 | `qtono2j` |
 | Ring of Destruction | `ringdest` |
 | Saturday Night Slam Masters | `slammast` |
 | Street Fighter Alpha | `sfa` |
+| Street Fighter Zero CPS Changer | `sfzch` |
 | Street Fighter Alpha 2 | `sfa2` |
 | Street Fighter Alpha 2 Japan | `sfz2j` |
 | Street Fighter Alpha 3 | `sfa3` |
