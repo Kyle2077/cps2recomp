@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Gamushara Battle! Puchi Monster** (early; `games/pmonster`, set `pmonster`, CPS-1, Japan 990519): Capcom's 1999 medal game, in Japanese: a race, a
+  tug of war and a ball toss against three rivals, and a roulette for a win. Medals from the Start button, the level, three cheats, stage and
+  model viewers, the board's settings (the payout rate too), the custom soundtrack. The cabinet's Select button is a board's word (`select`).
 - **Ganbare! Marine Kun** (early; `games/ganbare`, set `ganbare`, CPS-1, Japan 2K0411): Capcom's 2000 medal game of a little submarine and the
   ships that go by, in Japanese. Medals from the Start button, two cheats, stage and model viewers, the board's settings (the payout rate too), the
   custom soundtrack. New for its board: the CPS-B-21's raster interrupt on a CPS-1 (`rasters`), a memory with a battery and a clock, kept in
