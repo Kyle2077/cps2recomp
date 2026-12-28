@@ -98,7 +98,10 @@ the page holds the aids below.
 | Feature | What it does |
 | --- | --- |
 | Hit boxes | The boxes the game itself tests: where a player can be hit (blue), attacks (red; orange for things thrown), pushing boxes (green) |
-| Throw range | The box in front of each player that the other has to be in for a throw, as the game tests it, and the other's place to be thrown by (a yellow bar) |
+| Throw boxes | The box in front of each player that the other has to be in for a throw, as the game tests it, and the other's place to be thrown by (a yellow bar): all the time, or only as a throw is tried |
+| Reversals | The dummy answers with a special, the super, a throw or its recording on the first frame it can: after getting up, after being hit, or both |
+| Projectiles | The dummy throws them again and again, as soon as it can or at random |
+| Charge meters and easy charge | How far each charge has come; or charges that are always ready |
 | Frame data and frame meter | Startup, active and recovery of each move and the advantage after a hit or a guarded hit, counted in the game's own steps; a row of cells for each player, one a step; optionally every move written to `frame_data.csv` beside the settings |
 | Input display | What each player presses and for how long, in numpad notation from the player's side |
 | Combo readout | Hits and damage of a combo, the round's best |

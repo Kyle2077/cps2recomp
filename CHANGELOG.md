@@ -37,6 +37,11 @@
   computer as Ryu's or Ken's partner; Tokoton (no clock, no damage, full gauges); and which opponents a one-player game meets, one of the
   eight lists the board draws from or the same one up to the last fight.
 
+- **More training aids in the Street Fighter II games**: the dummy's reversals (as it gets up, stops reeling or both; which move and how strong,
+  or at random), projectiles thrown again and again, charge meters and charges that are always ready, hints (a cross-up, a safe jump), and throw
+  boxes all the time or only as a throw is tried. Hyper Street Fighter II has the throw boxes with hit boxes off.
+- **More training aids in every fighting game**: how long the health waits before it comes back, how late a reversal was, the gap between two
+  attacks and the distance between the players. The stun meter shows bars, text or both.
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
