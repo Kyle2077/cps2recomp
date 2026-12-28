@@ -231,6 +231,10 @@ reads) and the region's instruction: compare the two, word by word, deciphered a
 same if it is in either). Then run it: its warning screen says its region, the versus movie plays, and the game's
 own set's `--hash-log` is what it was. Other revisions (other dates) move the code, and are other ports.
 
+CPS+ soundtrack packs name the exact sets they are for. `pack_sets = sf2hf:sf2hfu` (pairs, spaces between) has a set they
+don't name play the packs for another, tried only when no pack names the set itself. It is right only when both have the
+same songs under the same commands: the same sound program file, or one compared song by song (Strider).
+
 ## Patched sets
 
 A community patch of a game's own set (a translation, say) is played by that game's program too, with no second game

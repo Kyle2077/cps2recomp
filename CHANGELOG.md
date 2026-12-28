@@ -69,6 +69,11 @@
 - **Stage lists: only the other games whose ROM sets are there.** The in-game menu's Stage page, its favourites and the
   stage viewer pass over another game's stages when its set is missing. (Since 1.6.0 such a stage played as the game's own
   choice, but the lists still offered it.)
+- **CPS+ soundtracks: one folder for every game** (issue #935). Put all your `.cpk` packs in `soundtracks/` beside `launcher.ini`; each
+  game finds its own. The world versions of Street Fighter II, Champion Edition, Hyper Fighting, Final Fight, Ghouls'n Ghosts,
+  Strider, Magic Sword, Captain Commando and Slam Masters now play their packs, which name only other regions, and so do Alpha 2
+  Gold, Alpha EX and Super Street Fighter II EX (Japan). A second copy of a pack no longer stops both from playing, and a pack
+  that can't be played is named in the Sound page's help.
 
 ## 2.8.0
 

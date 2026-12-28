@@ -2029,7 +2029,8 @@ void Port::SoundtrackFollow() {
 }
 
 namespace {
-// (CPS+ 2.0) the packs of several folders by name: a name in an earlier folder is that folder's
+// (CPS+ 2.0) the packs of several folders by name: a name in an earlier folder is that folder's. A copy of a pack under
+// another name ("ssf2_arrange (1).cpk") is left out: two packs of one recording would both be refused.
 struct PackFolders : cpsplus2::Source {
     std::vector<cpsplus2::FolderSource> folders;
     std::vector<std::string> names() override {
@@ -2041,6 +2042,14 @@ struct PackFolders : cpsplus2::Source {
         }
         std::sort(all.begin(), all.end());
         all.erase(std::unique(all.begin(), all.end()), all.end());
+        std::set<std::pair<uint64_t, std::vector<uint8_t>>> seen; // (the header has the checksums of all the rest)
+        all.erase(std::remove_if(all.begin(), all.end(),
+                                 [&](const std::string &name) {
+                                     const std::unique_ptr<cpsplus2::Blob> blob = open(name);
+                                     return blob && blob->size() >= cpsplus2::HEADER_SIZE &&
+                                            !seen.insert({blob->size(), blob->slice(0, cpsplus2::HEADER_SIZE)}).second;
+                                 }),
+                  all.end());
         return all;
     }
     std::unique_ptr<cpsplus2::Blob> open(const std::string &name) override {
@@ -2052,34 +2061,76 @@ struct PackFolders : cpsplus2::Source {
         return nullptr;
     }
 };
+
+// The set whose packs play with `set` when none name it (game.cfg's pack_sets: "sf2hf:sf2hfu ..."), or ""
+std::string PackStandIn(const std::string &set) {
+#ifdef GAME_PACK_SETS
+    std::istringstream pairs(GAME_PACK_SETS);
+    for (std::string pair; pairs >> pair;) {
+        const size_t colon = pair.find(':');
+        if (colon != std::string::npos && pair.compare(0, colon, set) == 0) {
+            return pair.substr(colon + 1);
+        }
+    }
+#endif
+    (void)set;
+    return "";
+}
 } // namespace
 
 // CPS+ 2.0: the packs for this set and board (the launcher derived from their headers, each slot admitted:
-// third_party/cpsplus2_audio.h), in the soundtrack folder and in the soundtracks folder beside settings.ini, where
-// the kits put them; attached to the machine when a launcher is derived, also with no slot admitted (the device then
-// reports no media)
+// third_party/cpsplus2_audio.h), in the custom soundtrack's folder, the soundtrack and soundtracks folders beside
+// settings.ini, and the soundtracks folder every game shares, beside launcher.ini; attached to the machine when a
+// launcher is derived, also with no slot admitted (the device then reports no media)
 void Port::CpsPlusOpen(const std::string &set) {
     PackFolders source;
-    const std::string folder = SoundtrackFolder();
-    if (!folder.empty()) {
-        source.folders.emplace_back(folder);
-    }
-    if (!opt.settingsPath.empty()) {
-        const std::string kits = PathText(TextPath(opt.settingsPath).parent_path() / "soundtracks");
-        if (kits != folder) {
-            source.folders.emplace_back(kits);
+    std::vector<std::string> folders;
+    auto add = [&](const std::string &folder) {
+        if (!folder.empty() && std::find(folders.begin(), folders.end(), folder) == folders.end()) {
+            folders.push_back(folder);
+            source.folders.emplace_back(folder);
         }
+    };
+    add(SoundtrackFolder());
+    if (!opt.settingsPath.empty()) {
+        const std::filesystem::path own = TextPath(opt.settingsPath).parent_path();
+        add(PathText(own / "soundtrack")); // (where the kits' recomp folder goes, whatever folder Custom soundtrack has)
+        add(PathText(own / "soundtracks"));
+        // (the shared one, made here so that it is there to put packs in; CPS2RECOMP_SOUNDTRACKS for another. A run with no
+        // window, a check, has only that one: what it plays is not the player's packs' to change)
+        if (const char *given = getenv("CPS2RECOMP_SOUNDTRACKS"); given && *given) {
+            add(given);
+        }
+#ifndef __ANDROID__ // (no player reaches the app's own folder there: Add music… copies into the game's)
+        else if (const std::filesystem::path launcher = opt.headless ? std::filesystem::path() : LauncherFolder(); !launcher.empty()) {
+            std::error_code error;
+            std::filesystem::create_directories(launcher / "soundtracks", error);
+            add(PathText(launcher / "soundtracks"));
+        }
+#endif
     }
     if (source.folders.empty() || set.empty()) {
         return;
     }
     auto session = std::make_unique<cpsplus2::Session>();
-    const bool derived = session->open(source, set, machine->CpsPlusFamily(), Machine::kMusicRate);
+    bool derived = session->open(source, set, machine->CpsPlusFamily(), Machine::kMusicRate);
+    if (const std::string other = PackStandIn(set); !derived && !other.empty()) {
+        derived = session->open(source, other, machine->CpsPlusFamily(), Machine::kMusicRate);
+        if (derived) {
+            fprintf(stderr, "cps+: %s plays the packs for %s\n", set.c_str(), other.c_str());
+        }
+    }
+    cpsplusRefused.clear();
     for (const auto &[file, rule] : session->rejected_files) {
         fprintf(stderr, "cps+: %s not taken (%s)\n", file.c_str(), rule.c_str());
+        cpsplusRefused += (cpsplusRefused.empty() ? "" : ", ") + file;
     }
     for (const auto &[slot, rule] : session->rejected) {
-        fprintf(stderr, "cps+: slot %d not taken (%s)\n", slot, rule.c_str());
+        const std::string file = session->slot_files.count(slot) ? session->slot_files.at(slot) : "";
+        fprintf(stderr, "cps+: slot %d not taken (%s) %s\n", slot, rule.c_str(), file.c_str());
+        if (!file.empty()) {
+            cpsplusRefused += (cpsplusRefused.empty() ? "" : ", ") + file;
+        }
     }
     if (!derived) {
         return;
@@ -2092,31 +2143,41 @@ void Port::CpsPlusOpen(const std::string &set) {
 }
 
 // The Sound page's rows for the packs (before the settings are read: kept by the recording's id and the percentage);
-// none when no pack was admitted. The Custom soundtrack row stays: it plays while Original is chosen.
+// when there is no pack at all; the soundtrack's row alone, with the reason, when none of those there can be played. The
+// Custom soundtrack row stays: it plays while Original is chosen.
 void Port::CpsPlusFeatures() {
-    if (!PackMusic()) {
+    if (!PackMusic() && cpsplusRefused.empty()) {
         return;
     }
     std::vector<Feature> &features = TheGame().features;
-    if (!cpsplus->automatic()) {
+    if (!PackMusic() || !cpsplus->automatic()) {
         // (in menu order; an id names the recording, so installing another pack does not move the choice)
         cpsplusTitles.clear();
         cpsplusIds = {"original"};
         cpsplusKeys = {0};
-        for (const cpsplus2::Choice &c : cpsplus->choices) {
+        for (const cpsplus2::Choice &c : PackMusic() ? cpsplus->choices : std::vector<cpsplus2::Choice>()) {
             cpsplusTitles.push_back(c.title.empty() ? "Pack " + std::to_string(c.recording) : c.title);
             cpsplusIds.push_back("r" + std::to_string(c.recording));
             cpsplusKeys.push_back(c.key);
         }
-        Feature soundtrackRow{"cpsplus_soundtrack", "Sound", "CPS+ soundtrack",
-                              "The board's music, or an installed CPS+ soundtrack pack in its place. The sound effects and "
-                              "voices are the board's. A game with its own music menu can change it too.",
+        const char *description = "The board's music, or an installed CPS+ soundtrack pack in its place. The sound effects and "
+                                  "voices are the board's. A game with its own music menu can change it too.";
+        if (!cpsplusRefused.empty()) { // (translated here: the menu has no translation of a file's name)
+            cpsplusDescription = std::string(recomp::Tr(description)) + " " +
+                                 recomp::i18n::TrFormat("Can't be played (damaged, a duplicate, or made by another version of the kit): {}.",
+                                                        {cpsplusRefused});
+            description = cpsplusDescription.c_str();
+        }
+        Feature soundtrackRow{"cpsplus_soundtrack", "Sound", "CPS+ soundtrack", description,
                               0, {"Original"}, {cpsplusIds[0].c_str()}};
         for (size_t i = 1; i < cpsplusKeys.size(); i++) {
             soundtrackRow.choices.push_back(cpsplusTitles[i - 1].c_str());
             soundtrackRow.ids.push_back(cpsplusIds[i].c_str());
         }
         features.push_back(soundtrackRow);
+    }
+    if (!PackMusic()) {
+        return;
     }
     features.push_back({"cpsplus_volume", "Sound", "Pack volume", "How loud a CPS+ soundtrack pack plays beside the board's sound.",
                         0, {"100%", "125%", "150%", "75%"}, {"100", "125", "150", "75"}});
