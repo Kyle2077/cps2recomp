@@ -99,6 +99,7 @@ the in-game menu.
 | Hyper Street Fighter II | `hsf2` |
 | Knights of the Round | `knights` |
 | Magic Sword | `msword` |
+| Magical Pumpkin | `mpumpkin` |
 | Mars Matrix | `mmatrix` |
 | Marvel Super Heroes | `msh` |
 | Marvel Super Heroes Japan | `mshj` |

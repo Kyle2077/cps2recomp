@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Magical Pumpkin** (early; `games/mpumpkin`, set `mpumpkin`, CPS-1, Japan 960712): Capcom's 1996 ride for small children with Hello Kitty,
+  Keroppi and Badtz-Maru, in Japanese. A ride that begins at any of its parts, a choice of the place on the way, stage and model viewers,
+  free play, the board's settings, the custom soundtrack. The cabinet's handle is the stick held left or right (`board = cps1-classic
+  handle`).
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
   left. Off at first: the count shows for five seconds as it changes.
 - **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the

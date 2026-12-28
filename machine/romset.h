@@ -92,6 +92,9 @@ struct Board {
     // (a classic CPS-1) a dial for each player on the B-board, whose place a uPD4701 counts: game.cfg's
     // `board = cps1-classic dial` (Forgotten Worlds; Machine::TurnDials)
     bool dial = false;
+    // (a classic CPS-1) player 1's right and left are the two lines of a handle that turns, one a quarter of a step behind the
+    // other: `board = cps1-classic handle` (Magical Pumpkin; Machine::TurnHandle)
+    bool handle = false;
     uint32_t gfxBanks[4] = {};
     std::vector<GfxRange> gfxMap;
     // (a CPS-1) its 68000's clock in MHz, 10 or 12 (game.cfg's cpu_clock), and its three banks of DIP switches, A, B
