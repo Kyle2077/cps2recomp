@@ -1,5 +1,7 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Tommy McLeroy. Part of cps2recomp.
+#
 # Check a patched set's translated code (tools/recomp_patched.py) against the interpreter run the same way, block by block:
 # every frame's state (--hash-log) must be the same. Run from the repository, with the game built:
 #   tools/check_patched.sh GAME SET
