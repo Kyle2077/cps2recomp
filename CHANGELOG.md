@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Jyangokushi** (early; `games/jyangoku`, set `jyangoku`, CPS-2, Japan 990527): Capcom's 1999 mahjong for the China of the Three Kingdoms, in
+  Japanese, for one player: a ruler of four, a map to take a province at a time, and a general to beat for each. The opponent's tiles shown, a
+  ready hand dealt and seven other cheats, score attack, attract mode by its parts, the board's settings, the ranking kept, the custom
+  soundtrack. The toolkit knows a CPS-2 board whose samples are on chips a byte wide (`samples = a+b`).
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
