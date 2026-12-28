@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Street Fighter II games: a strip of the stage no longer goes missing** (Zangief's fence without its post, reported from Hyper
+  Fighting): a rare fault of the games' own. **Fix the missing strip in the stage** (launcher, Advanced) is on in the Enhanced preset
+  and off in Pure.
 - **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the
   launcher. **Show IP addresses** (Online page, and the in-game menu's Online tab) brings them back; it is off at first.
 - **Hosting while you play takes one small line**: the match's code was always in the largest letters, whatever Overlay text said, with
