@@ -176,7 +176,8 @@ namespace {
     std::vector<fight::StageBox> Boxes(Machine &machine) {
         M68K &c = machine.cpu;
         std::vector<fight::StageBox> boxes;
-        for (int n = 0; n < 2; n++) {
+        const bool all = FeatureOn("hit_boxes"); // (off: only the throw range is asked for, Description::alwaysBoxes)
+        for (int n = 0; all && n < 2; n++) {
             const uint32_t player = Player(n);
             if (Ram8(player + kFighting) != 2) {
                 continue;
@@ -198,7 +199,7 @@ namespace {
         }
         // What the players throw (the pool from FF9554, records of a player's layout): their attacks (the thrown things'
         // hit test, 0C2C0A, takes them as a player's)
-        for (int n = 0; n < kThrownRecords; n++) {
+        for (int n = 0; all && n < kThrownRecords; n++) {
             const uint32_t thrown = kThrown + static_cast<uint32_t>(n) * kThrownSize;
             if (Ram8(thrown) != 1) {
                 continue;
@@ -317,7 +318,7 @@ void RegisterTraining() {
                                   "Super Turbo's version.";
     }
     d.boxFeatures = {{"throw_range", modes::kTraining, "Throw range",
-                      "With hit boxes on: the box in front of each player that the other has to be in for a throw, as the game "
+                      "The box in front of each player that the other has to be in for a throw, as the game "
                       "tests it, while the player could throw (on the floor and free to act), and the other's place to be thrown "
                       "by, a yellow bar: a throw reaches when the bar is in the box. Each character's shows once it has tried a "
                       "throw: the game puts the box of the throw tried in place only then."}};

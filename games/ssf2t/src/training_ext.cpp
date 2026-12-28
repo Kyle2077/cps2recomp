@@ -31,11 +31,16 @@ namespace {
     using namespace ssf2t;
 
     constexpr bool kClassic = (kPlayerSize == 0x300);
+    // Super Street Fighter II and Super Turbo do a reversal by a flag (+0x169, cleared as a player's step begins: 06AE80 and 0782A2)
+    // with the move's number and strength beside it (+0x16A, +0x16B); the classic games have none of it
+    constexpr bool kReversalFlag = !kClassic;
 
     // Classic SF2HF / CSL / CSLR ROM table addresses (verified against stock sf2hf & CSL mods)
     constexpr uint32_t kHfChargeDispatch = 0x015D16; // movea.l d8(pc,d0.w),a0 -> table at 0x015D1E
     constexpr uint32_t kHfThrowTable = 0x08E85C;     // word offsets per char -> {x, y, rx, ry} entries
-    constexpr uint32_t kStThrowTable = 0x0B868C;     // SSF2T throw table (read at 0B866A)
+    // Super Turbo's (read at 0B866A; an old character's in a person's hands at 0B885C). The offsets are read as part of the code
+    // (off the program counter: the deciphered program), the boxes as data
+    constexpr uint32_t kStThrowTable = 0x0B868C, kStOldThrowTable = 0x0B887E;
 
     // --- helpers for reading ROM safely ---
     uint8_t Rom8(uint32_t at) {
@@ -273,7 +278,7 @@ namespace {
         uint8_t prevSub[2] = {};
         uint32_t rng = 0x9E3779B9u;
         // Crossup & safe-jump tracking
-        bool p1JumpAttacked = false;
+        bool p1Jumping = false, p1JumpAttacked = false;
         uint8_t p2FaceAtJump = 0;
         int16_t crossupTtl = 0;
         bool p2WasKd = false;
@@ -282,8 +287,10 @@ namespace {
         int16_t safeJumpTtl = 0;
         int16_t safeJumpFrames = 0;
         int32_t frameCount = 0;
-        // Projectile spam timer
+        // Projectile spam: frames until the next, and how far its motion on the stick has come (Super Street Fighter II on)
         int16_t projWait = 0;
+        int16_t projStep = 0;
+        uint8_t projStrength = 0;
     } g_ext;
 
     uint32_t NextRng() {
@@ -388,7 +395,7 @@ namespace {
         bool isSuper;
     };
 
-    const StSpecial *StSpecials(uint8_t ch, int &count) {
+    const StSpecial *TurboSpecials(uint8_t ch, int &count) {
         static constexpr StSpecial kRyu[] = {
             {"Hadouken", 0x00, 2, false}, {"Shoryuken", 0x04, 2, false}, {"Tatsumaki", 0x02, 2, false},
             {"Red Hadouken", 0x06, 2, false}, {"Shinku Hadouken", 0x08, 0, true}};
@@ -456,6 +463,28 @@ namespace {
         }
     }
 
+    // Super Street Fighter II has no supers and lacks some of Super Turbo's moves. Its numbers are jumped through a table (0717EA),
+    // so only the ones its code gives (every write of +0x16A, 0718C2 to 08166C) may be asked for: a bit for each number / 2
+    const StSpecial *StSpecials(uint8_t ch, int &count) {
+        const StSpecial *const all = TurboSpecials(ch, count);
+        if constexpr (family::kTurbo) {
+            return all;
+        }
+        static constexpr uint8_t kThere[16] = {0xF, 0x7, 0xF, 0x3, 0xF, 0x7, 0xF, 0x7, 0xF, 0xF, 0xF, 0x1F, 0x7, 0x5, 0x3, 0x7};
+        static StSpecial there[16][5]; // (the same each time: worked out from the tables above alone)
+        if (all == nullptr) {
+            return nullptr;
+        }
+        int kept = 0;
+        for (int i = 0; i < count; i++) {
+            if (!all[i].isSuper && ((kThere[ch] >> (all[i].id / 2)) & 1) != 0) {
+                there[ch][kept++] = all[i];
+            }
+        }
+        count = kept;
+        return there[ch];
+    }
+
     uint8_t StStrengthByte(int8_t strengthSet, uint8_t strChoice) {
         // strChoice: 0=Light, 1=Medium, 2=Heavy
         if (strengthSet == 0) {
@@ -495,7 +524,7 @@ namespace {
         const uint8_t ch = Ram8(p2 + kCharacter);
 
         int specCount = 0;
-        if constexpr (family::kTurbo) {
+        if constexpr (kReversalFlag) {
             StSpecials(ch, specCount);
         } else {
             ClassicSpecials(ch, specCount);
@@ -517,7 +546,7 @@ namespace {
         if (moveChoice <= 3) {
             g_ext.revMoveIdx = specCount > 0 ? static_cast<int8_t>(std::min(moveChoice, specCount - 1)) : -2;
         } else if (moveChoice == 4) { // Super (or last special in classic)
-            if constexpr (family::kTurbo) {
+            if constexpr (kReversalFlag) {
                 const StSpecial *list = StSpecials(ch, specCount);
                 g_ext.revMoveIdx = specCount > 0 ? static_cast<int8_t>(specCount - 1) : -2;
                 for (int i = 0; i < specCount; i++) {
@@ -638,7 +667,7 @@ namespace {
 
     // Write Super Turbo's native reversal engine flags (+0x169/+0x16A/+0x16B) directly inside PlayerStep
     void ApplyStReversalInStep(uint32_t p2) {
-        if constexpr (!family::kTurbo) {
+        if constexpr (!kReversalFlag) {
             return;
         }
         if (g_ext.revPhase != RevPhase::Stun && g_ext.revPhase != RevPhase::Exec) {
@@ -671,7 +700,7 @@ namespace {
     }
 
     void ClearStReversal(uint32_t p2) {
-        if constexpr (family::kTurbo) {
+        if constexpr (kReversalFlag) {
             const uint8_t ch = Ram8(p2 + kCharacter);
             SetRam8(p2 + (ch == 10 ? 0x16Du : 0x169u), 0);
         }
@@ -683,7 +712,7 @@ namespace {
         const uint8_t ch = Ram8(p2 + kCharacter);
         int count = 0;
         if (moveChoice <= 4) {
-            if constexpr (family::kTurbo) {
+            if constexpr (kReversalFlag) {
                 const StSpecial *list = StSpecials(ch, count);
                 int idx = moveChoice == 4 ? count - 1 : std::min(moveChoice, count - 1);
                 if (moveChoice == 4) {
@@ -721,49 +750,63 @@ namespace {
     // =========================================================================
     // 4. DUMMY PROJECTILE SPAM (FC2 ST "Throw Projectiles")
     // =========================================================================
+    // Super Street Fighter II and Super Turbo: the move done on the stick as a player does it (the game's own reversal flag, +0x169,
+    // is looked at only as a player gets up or stops reeling, so it throws nothing from standing).
+    void ProjectileMotion(Machine &machine, uint32_t p2, bool charged) {
+        constexpr uint16_t kStick = kLeft | kRight | kUp | kDown, kButtons = kPunch1 | kPunch2 | kPunch3 | kKick1 | kKick2 | kKick3;
+        constexpr int kCharge = 70, kMotion = 9, kPress = 3; // (frames: the longest charge and some over; three of each direction)
+        constexpr int16_t kLetGo = 24; // (the stick let go after one: forward held into the next motion's down is a dragon punch's)
+        const bool right = Ram8(p2 + kFacesRight) != 0;
+        const uint16_t forward = right ? kRight : kLeft, back = right ? kLeft : kRight;
+        const int before = charged ? kCharge : kMotion, step = g_ext.projStep++;
+        uint16_t pad = forward;
+        if (step < before) {
+            pad = charged ? static_cast<uint16_t>(kDown | back) : step < 3 ? kDown : step < 6 ? static_cast<uint16_t>(kDown | forward) : forward;
+        } else {
+            pad = static_cast<uint16_t>(forward | (g_ext.projStrength == 0 ? kPunch1 : g_ext.projStrength == 1 ? kPunch2 : kPunch3));
+        }
+        machine.players[1] = static_cast<uint16_t>((machine.players[1] & ~(kStick | kButtons)) | pad);
+        if (g_ext.projStep >= before + kPress) {
+            g_ext.projStep = 0;
+            g_ext.projWait = std::max<int16_t>(g_ext.projWait, kLetGo);
+        }
+    }
+
     void ApplyProjectileSpam(Machine &machine, uint32_t p2) {
         const int mode = FeatureValue("dummy_projectile"); // 0 off, 1 when able, 2 randomly
         if (mode == 0 || !CanAct(p2) || Ram8(p2 + kInAir) != 0) {
+            g_ext.projStep = 0;
             return;
         }
-        // Check if P2 already has a projectile on screen
+        // Projectile characters: Ryu(0), Guile(3), Ken(4), Chun-Li(5), Dhalsim(7), Sagat(9), Dee Jay(15)
+        const uint8_t ch = Ram8(p2 + kCharacter);
+        if (ch != 0 && ch != 3 && ch != 4 && ch != 5 && ch != 7 && ch != 9 && !(ch == 15 && kCharacters > 12)) {
+            return;
+        }
+        if (!kClassic && g_ext.projStep > 0) {
+            ProjectileMotion(machine, p2, ch == 3 || ch == 5 || ch == 15);
+            return;
+        }
+        // Not while one of player 2's is out
         for (int n = 0; n < kThrownRecords; n++) {
             const uint32_t thrown = kThrown + static_cast<uint32_t>(n) * kThrownSize;
             if (Ram8(thrown) == 1 && (0xFF0000u | Ram16(thrown + kThrownOwner)) == p2) {
                 return;
             }
         }
+        if (g_ext.projWait > 0) {
+            g_ext.projWait--;
+            return;
+        }
         if (mode == 2) {
-            if (g_ext.projWait > 0) {
-                g_ext.projWait--;
-                return;
-            }
             g_ext.projWait = static_cast<int16_t>(15 + (NextRng() % 45));
         }
-        const uint8_t ch = Ram8(p2 + kCharacter);
-        const uint8_t str = static_cast<uint8_t>(mode == 2 ? (NextRng() % 3) : 2);
-        // Projectile characters: Ryu(0), Guile(3), Ken(4), Chun-Li(5), Dhalsim(7), Sagat(9), Dee Jay(15)
-        if constexpr (family::kTurbo) {
-            int spIdx = -1;
-            switch (ch) {
-            case 0: case 4: case 3: case 5: case 7: case 9: spIdx = 0; break; // first special in StSpecials is projectile!
-            case 15: spIdx = 2; break; // Air Slasher
-            default: return;
-            }
-            int count = 0;
-            const StSpecial *list = StSpecials(ch, count);
-            if (list && spIdx < count) {
-                SetRam8(p2 + 0x169, 1);
-                SetRam8(p2 + 0x16A, list[spIdx].id);
-                SetRam8(p2 + 0x16B, StStrengthByte(list[spIdx].strengthSet, str));
-            }
+        const uint8_t strength = static_cast<uint8_t>(mode == 2 ? (NextRng() % 3) : 2);
+        if constexpr (kClassic) {
+            ApplyClassicReversal(machine, p2, 0, strength); // (the first of its list is its projectile)
         } else {
-            int spIdx = -1;
-            switch (ch) {
-            case 0: case 4: case 3: case 5: case 7: case 9: spIdx = 0; break; // first special in ClassicSpecials is projectile!
-            default: return;
-            }
-            ApplyClassicReversal(machine, p2, static_cast<int8_t>(spIdx), str);
+            g_ext.projStrength = strength;
+            ProjectileMotion(machine, p2, ch == 3 || ch == 5 || ch == 15);
         }
     }
 
@@ -812,10 +855,12 @@ void TrainingExtAfterDummy(Machine &machine, const fight::DummyView &view) {
     const uint32_t p2 = Player(1);
     const int trig = FeatureValue("dummy_rev_trigger");
     if (trig == 0) {
+        if (g_ext.revPhase != RevPhase::Idle) { // (just switched off: with it off nothing of the game's is written)
+            ClearStReversal(p2);
+        }
         g_ext.revPhase = RevPhase::Idle;
         g_ext.revMoveIdx = -1;
         g_ext.revOnceDone = false;
-        ClearStReversal(p2);
         ApplyProjectileSpam(machine, p2);
         return;
     }
@@ -869,7 +914,7 @@ void TrainingExtAfterDummy(Machine &machine, const fight::DummyView &view) {
                 ClearStReversal(p2);
                 // Pause AutoBlock while waiting to throw on recovery
                 machine.players[1] &= static_cast<uint16_t>(~(kLeft | kRight | kUp | kDown | kPunch1 | kPunch2 | kPunch3 | kKick1 | kKick2 | kKick3));
-            } else if (!family::kTurbo) {
+            } else if (!kReversalFlag) {
                 ApplyClassicReversal(machine, p2, g_ext.revMoveIdx, g_ext.revStrength);
             }
         }
@@ -907,7 +952,7 @@ void TrainingExtAfterDummy(Machine &machine, const fight::DummyView &view) {
             if (trig == 4) g_ext.revOnceDone = true;
             return;
         }
-        if (!family::kTurbo || g_ext.revMoveIdx == -2) {
+        if (!kReversalFlag || g_ext.revMoveIdx == -2) {
             ApplyClassicReversal(machine, p2, g_ext.revMoveIdx, g_ext.revStrength);
         }
         g_ext.revExecFrames++;
@@ -976,7 +1021,12 @@ void TrainingExtThrowBoxes(std::vector<fight::StageBox> &boxes) {
         const bool right = Ram8(player + kFacesRight) != 0;
 
         auto pushRomEntry = [&](uint32_t tbl, int idx, bool isCmd) {
-            const uint32_t base = tbl + Rom16(tbl + static_cast<uint32_t>(ch) * 2) + static_cast<uint32_t>(idx) * 8;
+            const uint32_t entry = tbl + static_cast<uint32_t>(ch) * 2;
+            if (!InProgram(entry + 1)) {
+                return;
+            }
+            const uint8_t *const offset = family::kTurbo ? ProgramOpcodes(entry) : Program(entry);
+            const uint32_t base = tbl + static_cast<uint32_t>((offset[0] << 8) | offset[1]) + static_cast<uint32_t>(idx) * 8;
             if (!InProgram(base + 7)) {
                 return;
             }
@@ -1010,16 +1060,23 @@ void TrainingExtThrowBoxes(std::vector<fight::StageBox> &boxes) {
                 }
             }
         } else {
-            // SSF2T / SSF2 / SF2CE / SF2: use live throw box (+0x64..+0x6A) if populated, else SSF2T ROM table
+            // Super Turbo: the throw on the floor from its table; and in all of these the throw last tried (+64..+6A, which the
+            // game puts there as one is tried), a command throw's or one in the air among them
             const int ox = static_cast<int16_t>(Ram16(player + kThrowX));
             const int oy = static_cast<int16_t>(Ram16(player + kThrowY));
             const int rx = static_cast<int16_t>(Ram16(player + kThrowHalfWidth));
             const int ry = static_cast<int16_t>(Ram16(player + kThrowHalfHeight));
+            const size_t before = boxes.size();
+            if (family::kTurbo && ch < 16 && CanAct(player) && !airborne) {
+                pushRomEntry(IsOld(player) ? kStOldThrowTable : kStThrowTable, 0, false);
+            }
             if (rx > 0 && ry > 0 && (CanAct(player) || inJump)) {
                 const int bx = px + (right ? -ox : ox);
-                boxes.push_back({fight::BoxKind::ThrowRange, bx, py + oy, rx, ry, inJump, static_cast<int8_t>(n)});
-            } else if (family::kTurbo && ch < 16 && CanAct(player) && !airborne && InProgram(kStThrowTable + 32)) {
-                pushRomEntry(kStThrowTable, 0, false);
+                const bool same = boxes.size() > before && boxes.back().x == bx && boxes.back().y == py + oy &&
+                                  boxes.back().halfWidth == rx && boxes.back().halfHeight == ry;
+                if (!same) {
+                    boxes.push_back({fight::BoxKind::ThrowRange, bx, py + oy, rx, ry, boxes.size() > before || inJump, static_cast<int8_t>(n)});
+                }
             }
         }
     }
@@ -1061,19 +1118,21 @@ void TrainingExtHud(Machine &, std::vector<HudLine> &lines, std::vector<HudBox> 
         const uint8_t s1 = Ram8(p1 + kState), s2 = Ram8(p2 + kState);
         const bool p1Air = (s1 == kJump || Ram8(p1 + kInAir) != 0);
         if (p1Air) {
-            if (!g_ext.p1JumpAttacked) {
+            if (!g_ext.p1Jumping) {
                 g_ext.p2FaceAtJump = Ram8(p2 + kFacesRight);
-                g_ext.p1JumpAttacked = true;
+                g_ext.p1Jumping = true;
+                g_ext.p1JumpAttacked = false;
             }
+            g_ext.p1JumpAttacked = g_ext.p1JumpAttacked || Ram8(p1 + kAttacking) != 0;
             if ((s2 == kReeling || (s2 == kGuard && Ram8(p2 + kGuarded))) && Ram8(p2 + kHitStop) > 0) {
                 if (Ram8(p2 + kFacesRight) != g_ext.p2FaceAtJump) {
                     g_ext.crossupTtl = 90;
                 }
             }
         } else {
-            if (g_ext.p1JumpAttacked) {
-                g_ext.p1LandAt = static_cast<int16_t>(g_ext.frameCount & 0x7FFF);
-                g_ext.p1JumpAttacked = false;
+            if (g_ext.p1Jumping) { // (an empty jump is no safe jump)
+                g_ext.p1LandAt = g_ext.p1JumpAttacked ? static_cast<int16_t>(g_ext.frameCount & 0x7FFF) : static_cast<int16_t>(-1);
+                g_ext.p1Jumping = g_ext.p1JumpAttacked = false;
             }
         }
         const bool p2Kd = (s2 == kDown || Ram8(p2 + kHeldBy) == 0xFF);

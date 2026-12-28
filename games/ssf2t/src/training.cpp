@@ -300,9 +300,9 @@ void RegisterTraining() {
                                   "a moment of the throw's start), and takes half its damage.";
     }
     d.boxFeatures = {{"throw_range", modes::kTraining, "Throw boxes",
-                      "Fixed (always on): shows each character's ground, air, and command-grab throw boxes and throwable bars on "
-                      "screen at all times (even with Hit boxes off). Flash on attempt: flashes the exact ground or air throw box "
-                      "when a throw is performed.",
+                      "Where each player's throw reaches, and the other's place to be thrown by (a bar): the throw is in range when "
+                      "the bar is in the box. Shown with hit boxes off too. Fixed: all the time (Super Turbo and Hyper Fighting; in "
+                      "the other games, and for Super Turbo's other throws, once one has been tried). Flash: as a throw is tried.",
                       0, {"Off", "Fixed (always on)", "Flash on attempt"}, {"off", "fixed", "flash"}}};
     d.wideStage = WideStage;
     d.wideSide = WideSide;
