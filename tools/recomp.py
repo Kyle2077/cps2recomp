@@ -471,7 +471,9 @@ def main():
     if args.guess:
         # (guessing takes a minute or two, so the guesses are kept, and made again when the entries change)
         import hashlib
-        key = hashlib.sha1(("%d " % limit + " ".join("%X" % e for e in sorted(entries))).encode()).hexdigest()
+        # (guesses made without the program as data are other ones, and are not kept for when it is there)
+        there = args.data and os.path.exists(args.data)
+        key = hashlib.sha1(("%d " % limit + " ".join("%X" % e for e in sorted(entries)) + ("" if there else " no data")).encode()).hexdigest()
         lines = open(args.guess).read().split() if os.path.exists(args.guess) else []
         if lines and lines[0] == key:
             guessed = [int(v, 16) for v in lines[1:]]
