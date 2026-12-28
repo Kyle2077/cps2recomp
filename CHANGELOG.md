@@ -28,6 +28,15 @@
   ships that go by, in Japanese. Medals from the Start button, two cheats, stage and model viewers, the board's settings (the payout rate too), the
   custom soundtrack. New for its board: the CPS-B-21's raster interrupt on a CPS-1 (`rasters`), a memory with a battery and a clock, kept in
   `battery.bin` (`timekeeper`), and a medal hopper (`hopper`).
+- **Street Fighter Zero for the CPS Changer** (early; `games/sfzch`, set `sfzch`, Japan 951020): the home cartridge's Street Fighter Alpha, a
+  CPS-1 game, with everything Alpha's port has (training, the battle modes, widescreen, custom colours, the viewers, online play) from the
+  same sources, and the cartridge's own extras as switches: a dramatic battle with any two characters or with the computer as the partner,
+  Tokoton, the hidden mode, the choice of the route. The toolkit knows the Changer's two pads (`board = cps1-classic changer`) and its
+  two-byte sound requests. Its USA (`sfach`) and Brazil (`sfzbch`) releases play too: a game's `region_at` can now name several places.
+- **Street Fighter Alpha: what its CPS Changer version added**: the dramatic battle with any two characters, or in a one-player game with the
+  computer as Ryu's or Ken's partner; Tokoton (no clock, no damage, full gauges); and which opponents a one-player game meets, one of the
+  eight lists the board draws from or the same one up to the last fight.
+
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
