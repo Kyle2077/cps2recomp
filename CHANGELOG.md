@@ -14,6 +14,9 @@
   for one or two players, at one machine or online. Questions about one of eighteen things alone, a start with 10, 20, 30 or all but one of
   the provinces, the right answer marked and four other cheats, score attack, attract mode by its parts, the board's settings, the two
   rankings kept, the custom soundtrack.
+- **Pokonyan! Balloon** (early; `games/pokonyan`, set `pokonyan`, CPS-1, Japan 940322): Capcom's 1994 ride for small children, in Japanese: a
+  flight in a balloon over three of six places. Flights of 6 or 12 places or with no end, a choice of each place and of who is at home at
+  the end, stage and model viewers, free play, the board's settings, the custom soundtrack.
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
