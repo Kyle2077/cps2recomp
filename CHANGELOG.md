@@ -6,6 +6,13 @@
   player: pairs joined by a line of two corners at most, before the two halves of the tiles meet. The tiles that can go outlined, a pointer
   that finds them, any pair taken and four other cheats, a first chapter to choose, score attack, attract mode by its parts, the board's
   settings (Gal mode among them: the game has nudity unless it is off), the ranking kept, the custom soundtrack.
+- **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
+  unless the host had it on. The player who joins needs this version; the host doesn't.
+- **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
+  left. Off at first: the count shows for five seconds as it changes.
+- **Street Fighter II games: a strip of the stage no longer goes missing** (Zangief's fence without its post, reported from Hyper
+  Fighting): a rare fault of the games' own. **Fix the missing strip in the stage** (launcher, Advanced) is on in the Enhanced preset
+  and off in Pure.
 - **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the
   launcher. **Show IP addresses** (Online page, and the in-game menu's Online tab) brings them back; it is off at first.
 - **Hosting while you play takes one small line**: the match's code was always in the largest letters, whatever Overlay text said, with
@@ -58,6 +65,9 @@
 - **Overlay font** (Display, and the Online menu): Retro, in square dots, or Smooth, the launcher's font.
 - **Window size 1x** (Display): the board's own 224 lines, for a program that enlarges the window itself.
 - **Android TV** (issue #629): the app is listed among a TV's apps, with a picture of its own.
+- **Stage lists: only the other games whose ROM sets are there.** The in-game menu's Stage page, its favourites and the
+  stage viewer pass over another game's stages when its set is missing. (Since 1.6.0 such a stage played as the game's own
+  choice, but the lists still offered it.)
 
 ## 2.8.0
 
