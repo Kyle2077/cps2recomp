@@ -1215,6 +1215,8 @@ void RegisterPortFeatures() {
                                   "In matches you host, spectators don't get the chat: only the players see it.", 0});
     TheGame().features.push_back({"online_mute_spectators", "Online", "Mute spectators",
                                   "Spectators' chat isn't shown on your screen. In matches you host, nobody gets it.", 0});
+    TheGame().features.push_back({"online_hide_spectators", "Online", "Hide spectator count",
+                                  "In an online match others watch, nothing on your screen says that a spectator came or left, or how many there are. They can still watch.", 0});
     TheGame().features.push_back({"online_hide_names", "Online", "Hide names",
                                   "Hides the player names and win streaks along the top of the picture online.",
                                   0});
@@ -3153,7 +3155,7 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
             said += status(text, said, waiting ? HudOpacity{220, 255} : lineOpacity);
         }
         // (the spectators, for a few seconds as one comes or goes)
-        if (!waiting && tick < spectatorsUntil) {
+        if (!waiting && tick < spectatorsUntil && !FeatureOn("online_hide_spectators")) {
             const std::string watchers = spectatorsLast ? std::to_string(spectatorsLast) + (spectatorsLast == 1 ? " SPECTATOR" : " SPECTATORS") : "NO SPECTATORS";
             said += status(watchers, said, lineOpacity, overlay::Size::Small, watchers);
         }
@@ -6148,6 +6150,10 @@ void Port::OpenOnlineMenu() {
             row(*feature, Menu::kOnlinePage, OnlineRow::Own, 0);
         }
     }
+    // (how many watch, said for a few seconds as one comes or goes: to the players alone)
+    if (const Feature *feature = FindFeature("online_hide_spectators"); feature && !watching) {
+        row(*feature, Menu::kOnlinePage, OnlineRow::Own, 0);
+    }
     // (online_hide_names, online_hide_streak, online_chat_letters: for a player, the launcher's Online page alone)
     // The rules the host selected before the match, shown only where they are in play: a rule that is off, or one that only
     // matters inside another that is off, is nothing to see (and nothing either player can change here)
@@ -7206,7 +7212,7 @@ std::string LauncherFeatureList() {
         "window_size", "display_drawn", "display_vsync", "display_borderless", "overlay_opacity", "overlay_text", "overlay_font", // the window and how it is drawn
         "crt_output", "crt_display",                                                 // the arcade monitor's mode
         "online_first_to", "online_unlisted", "online_host_delay", "online_people", "online_side", // set before hosting or joining
-        "online_chat_private", "online_mute_spectators",              // the spectators' chat (and the match's menu)
+        "online_chat_private", "online_mute_spectators", "online_hide_spectators", // the spectators' chat and count (and the match's menu)
         "online_show_address", // (the launcher's own addresses too)
         "online_hide_names", "online_hide_streak", "online_chat_letters", // how a match shows (port/menu.cpp: launcher only)
         "online_stats", "online_link_rtt", "online_wait_input",  // the match's readouts (and its own menu)

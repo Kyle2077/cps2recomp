@@ -8,6 +8,8 @@
   like the game itself, where the interpreter ran it before. Marvel Super Heroes vs. Street Fighter EX and X-Men vs. Street Fighter PLUS are the first.
 - **Online, patched versions**: two players on different releases of the same patched version (EX rc7 and rc8) are told so, where they were matched and
   came apart.
+- **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
+  left. Off at first: the count shows for five seconds as it changes.
 - **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the
   launcher. **Show IP addresses** (Online page, and the in-game menu's Online tab) brings them back; it is off at first.
 - **Hosting while you play takes one small line**: the match's code was always in the largest letters, whatever Overlay text said, with
