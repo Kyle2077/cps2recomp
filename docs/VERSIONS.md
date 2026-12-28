@@ -142,6 +142,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Janpai Puzzle Choukou](../games/choko/README.md) | `choko` (Japan 010820) | – |
 | [Knights of the Round](../games/knights/README.md) | `knights` (World 911127) | – |
 | [Magic Sword](../games/msword/README.md) | `msword` (World 900725) | – |
+| [Magical Pumpkin](../games/mpumpkin/README.md) | `mpumpkin` (Japan 960712) | – |
 | [Mars Matrix](../games/mmatrix/README.md) | `mmatrix` (USA 000412) | `mmatrixa` (Asia 000412), `mmatrixj` (Japan 000412) |
 | [Mega Man 2: The Power Fighters](../games/megaman2/README.md) | `megaman2` (USA 960708) | `megaman2a` (Asia 960708), `rockman2j` (Japan 960708) |
 | [Mega Man: The Power Battle](../games/megaman/README.md) | `megaman` (CPS1, USA 951006) | `megamana` (CPS1, Asia 951006) |
