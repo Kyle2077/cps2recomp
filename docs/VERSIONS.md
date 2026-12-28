@@ -139,6 +139,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Giga Wing](../games/gigawing/README.md) | `gigawing` (USA 990222) | `gigawinga` (Asia 990222), `gigawingh` (Hispanic 990222), `gigawingb` (Brazil 990222), `gigawingj` (Japan 990223) |
 | [Gulun.Pa!](../games/gulunpa/README.md) | `gulunpa` (Japan 931220 L, prototype) | – |
 | [Jyangokushi](../games/jyangoku/README.md) | `jyangoku` (Japan 990527) | – |
+| [Janpai Puzzle Choukou](../games/choko/README.md) | `choko` (Japan 010820) | – |
 | [Knights of the Round](../games/knights/README.md) | `knights` (World 911127) | – |
 | [Magic Sword](../games/msword/README.md) | `msword` (World 900725) | – |
 | [Mars Matrix](../games/mmatrix/README.md) | `mmatrix` (USA 000412) | `mmatrixa` (Asia 000412), `mmatrixj` (Japan 000412) |

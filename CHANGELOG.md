@@ -6,6 +6,10 @@
   Japanese, for one player: a ruler of four, a map to take a province at a time, and a general to beat for each. The opponent's tiles shown, a
   ready hand dealt and seven other cheats, score attack, attract mode by its parts, the board's settings, the ranking kept, the custom
   soundtrack. The toolkit knows a CPS-2 board whose samples are on chips a byte wide (`samples = a+b`).
+- **Janpai Puzzle Choukou** (early; `games/choko`, set `choko`, CPS-2, Japan 010820): Mitchell's 2001 puzzle of mahjong tiles, in Japanese, for one
+  player: pairs joined by a line of two corners at most, before the two halves of the tiles meet. The tiles that can go outlined, a pointer
+  that finds them, any pair taken and four other cheats, a first chapter to choose, score attack, attract mode by its parts, the board's
+  settings (Gal mode among them: the game has nudity unless it is off), the ranking kept, the custom soundtrack.
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
