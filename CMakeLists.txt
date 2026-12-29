@@ -83,7 +83,7 @@ if (UNIX AND NOT APPLE)
 endif ()
 
 # Switchres (GPL-2.0-or-later, Antonio Giner and others), the modes made for an arcade monitor at the board's exact rate
-# (recomp-common/arcade_screen.h): downloaded and linked in statically on Windows by recomp-common's switchres.cmake
+# (recomp-common/arcade_screen.h): downloaded and linked in statically on Windows and Linux by recomp-common's switchres.cmake
 include(recomp-common/switchres.cmake)
 # (Side art's pictures of the player's own, recomp-common/own_pictures.h: stb_image, downloaded)
 include(recomp-common/own_pictures.cmake)

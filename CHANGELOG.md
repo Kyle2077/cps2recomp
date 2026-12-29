@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **CRT output on Linux** (X11: a CRT on Batocera, say): the game makes its own mode at the board's exact rate as it starts, as on
+  Windows, and puts the desktop back at the end. CRT picture works there too. Before, it only took a mode the system listed.
+- **How the computer player works** ([docs/COMPUTER_PLAYER.md](docs/COMPUTER_PLAYER.md)): the design the Vampire Savior and Alpha games share,
+  where each game's notes are, and how to teach it a new mode.
+
 ## 2.9.0
 
 **Thirteen more arcade games, Hyper Street Fighter II EX, the newest arcadepatches releases, and smoother online play.**
