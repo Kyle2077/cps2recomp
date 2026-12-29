@@ -70,9 +70,13 @@ namespace {
             // (its health has no part that comes back: a hit takes three quarters of the numbers, a quarter up to rc6, all of
             // them in a Dark Force, and the other bar follows by itself)
             const bool cheat = player == 1 && FeatureOn("one_hit");
+            const bool timesThree = Mem16(c, kArrangeDamage) == kTimesThree;
+            const uint32_t parts = static_cast<uint32_t>(all) * (timesThree ? 3 : 1);
+            if (timesThree && !allForGood) {
+                c.d[4] = parts; // (the multiplication's, all 32 bits of it)
+            }
             if (!allForGood && all && !cheat) {
-                const unsigned parts = static_cast<unsigned>(all) * (Mem16(c, kArrangeDamage) == kTimesThree ? 3 : 1);
-                all = static_cast<uint16_t>(std::max(1u, (parts & 0xFFFF) >> 2));
+                all = static_cast<uint16_t>(std::max<uint32_t>(1, (parts & 0xFFFF) >> 2));
             }
         } else {
             SetRam16(victim + kHealthCeiling, static_cast<uint16_t>(Ram16(victim + kHealthCeiling) - (allForGood ? all : forGood)));
