@@ -64,7 +64,7 @@ in Pure, the board's. The in-game menu's Sound tab has one list, **Soundtrack**:
 
 What you choose is kept, Original too. A pack chosen and then taken away leaves the game as if nothing were chosen, and plays
 again when it is back. A pack that can't be played is named in the help for **Soundtrack**. Packs are off during online play, and
-back after it. A save state doesn't change which soundtrack is chosen.
+back after it: with a pack chosen, an online match has the board's music. Each game keeps its own choice. A save state doesn't change which soundtrack is chosen.
 
 Settings from before the two lists were one are carried over: a pack you chose stays chosen, your own music stays on or off, and
 the volume is that of the one that played.

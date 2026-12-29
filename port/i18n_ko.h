@@ -96,7 +96,7 @@ inline constexpr recomp::i18n::Entry kKorean[] = {
     {"Original", "원본"},
     {"My music", "내 음악"},
     {"My music, shuffled", "내 음악, 무작위"},
-    {"The board's music, your own, or an installed CPS+ pack. The sound effects and voices are always the board's. My music plays the files in your folder, chosen on the launcher's game page: in place of the songs they're named for (songs.txt there lists them), or as a playlist. Until you choose, your own music plays, or else the first pack.", "기판의 음악, 내 음악 또는 설치된 CPS+ 팩. 효과음과 음성은 항상 기판의 것입니다. 내 음악은 런처의 게임 페이지에서 고른 폴더의 파일을 재생합니다. 파일 이름과 같은 곡을 대체하거나(폴더의 songs.txt에 목록이 있음) 재생 목록으로 재생됩니다. 고르기 전에는 내 음악이 재생되고, 없으면 첫 번째 팩이 재생됩니다."},
+    {"The board's music, your own files, or a CPS+ pack. Effects and voices stay the board's. Until you choose, your own music plays, or else the first pack.", "기판의 음악, 내 음악 파일 또는 CPS+ 팩. 효과음과 음성은 기판의 것 그대로입니다. 고르기 전에는 내 음악이 재생되고, 없으면 첫 번째 팩이 재생됩니다."},
     {"How loud your own music or a CPS+ pack plays beside the game's sound effects and voices. The board's own music stays as it is.", "게임의 효과음과 음성에 비해 내 음악이나 CPS+ 팩이 재생되는 음량. 기판의 음악은 그대로입니다."},
     {"Can't be played (damaged, a duplicate, or made by another version of the kit): {}.", "재생할 수 없음(손상, 중복 또는 다른 버전의 키트로 만든 파일): {}."},
     {"Custom soundtrack", "사용자 지정 사운드트랙"},

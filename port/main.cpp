@@ -1328,9 +1328,7 @@ void RegisterPortFeatures() {
     // (the soundtrack, and how loud: runtime/soundtrack_choice.h. Every game has both, so that the launcher writes them down
     // with the rest when it leaves a preset; CpsPlusFeatures adds the packs, and hides them where there is nothing to choose)
     TheGame().features.push_back({soundtrack_choice::kName, "Sound", "Soundtrack",
-                                  "The board's music, your own, or an installed CPS+ pack. The sound effects and voices are "
-                                  "always the board's. My music plays the files in your folder, chosen on the launcher's game page: in "
-                                  "place of the songs they're named for (songs.txt there lists them), or as a playlist. Until you "
+                                  "The board's music, your own files, or a CPS+ pack. Effects and voices stay the board's. Until you "
                                   "choose, your own music plays, or else the first pack.",
                                   kFeatureEnhanced, {std::begin(soundtrack_choice::kTitles), std::end(soundtrack_choice::kTitles)},
                                   {std::begin(soundtrack_choice::kIds), std::end(soundtrack_choice::kIds)},
@@ -7378,6 +7376,7 @@ std::string LauncherFeatureList() {
             f.flags |= recomp::kFeatureLauncher;
         }
     }
+    soundtrack_choice::KeepPerGame(list);
     // (a game's Advanced options last, under their own heading at the end of its features)
     std::stable_partition(list.begin(), list.end(), [](const recomp::FeatureInfo &f) { return f.category != kAdvanced; });
     return recomp::FeatureListText(list);

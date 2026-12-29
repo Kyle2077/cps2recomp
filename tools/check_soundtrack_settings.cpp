@@ -189,6 +189,15 @@ int main() {
         Expect(Percent(ini) == kVolumes[value].percent, std::string(kVolumes[value].title) + " written and read back");
     }
 
+    // The launcher's list: both rows each game's own, so that one game's choice is not given to the others
+    {
+        std::vector<recomp::FeatureInfo> list = Rows({});
+        KeepPerGame(list);
+        list = recomp::ParseFeatureList(recomp::FeatureListText(list));
+        Expect(list.size() == 3 && !(list[0].flags & recomp::kFeatureOwn) && (list[1].flags & recomp::kFeatureOwn) && (list[2].flags & recomp::kFeatureOwn),
+               "the launcher's list: the soundtrack and its volume are each game's own");
+    }
+
     // --features' older names: NAME=text with the soundtrack at `now`
     struct Option {
         const char *name, *text;

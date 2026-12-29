@@ -63,6 +63,17 @@ inline int VolumeOfPercent(int percent) {
     return at == std::end(kVolumes) ? 0 : static_cast<int>(at - std::begin(kVolumes));
 }
 
+// In the list the launcher reads, both rows are each game's own. The launcher gives a row's value to every game that has the
+// same row, and it does not know the packs: one chosen in a game would be Original in all the others. (Not where the rows
+// are made: the online match's menu leaves out a game's own.)
+inline void KeepPerGame(std::vector<recomp::FeatureInfo> &features) {
+    for (recomp::FeatureInfo &feature : features) {
+        if (feature.name == kName || feature.name == kVolume) {
+            feature.flags |= recomp::kFeatureOwn;
+        }
+    }
+}
+
 // What Automatic comes to
 inline int Automatic(bool ownMusic, bool anyPack) {
     return ownMusic ? kMine : anyPack ? kPacks : kOriginal;
