@@ -7,7 +7,7 @@
 **Thirteen more arcade games, Hyper Street Fighter II EX, the newest arcadepatches releases, and smoother online play.**
 Capcom World 2, Quiz Nanairo Dreams, Pnickies, Gulun.Pa!, Street Fighter Zero for the CPS Changer, Mega Man: The Power Battle's
 CPS-2 version and seven more Japanese quizzes, puzzles, medal games and rides join the collection, all early: tell us what you find.
-strygo's releases of 27 December play, and what a patched version changes is now translated ahead of time. A hitch on one computer
+strygo's releases of 27 December play, and most of what a patched version changes is now translated ahead of time. A hitch on one computer
 no longer slows both players' games, the fighting games have more training aids, and all the text over the game has new letters.
 The new games and patched versions were checked by the program playing itself, not yet by hand.
 **Online, both players need this version.**
