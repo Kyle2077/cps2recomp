@@ -43,15 +43,15 @@ TIMES="${CHECK_TIMES:-$HOME/.cache/cps2recomp/check-times.txt}"
 [ "${ALL:-}" != 1 ] || FULL=1
 MAIN="vampire_savior nwarr ssf2t hsf2 sfa2 sfa3 mvsc xmvsf puzzle_fighter progear ddsom ffight sf2hf"
 
-# Whether a game has the long checks too: a main one, or its own files changed since the last release (its pages and
-# catalog entry aside; the sources it shares with another game, game.cfg's sources, are its own too)
+# Whether a game has the long checks too: a main one, or its own files changed since the last release (its pages,
+# catalog entry and .cfg files aside; the sources it shares with another game, game.cfg's sources, are its own too)
 long_checks() { # game
     [ "${FULL:-}" != 1 ] || return 0
     case " $MAIN " in *" $1 "*) return 0 ;; esac
     ! grep -q '^version_of *=' "games/$1/game.cfg" || return 1
     last=$(git describe --tags --abbrev=0 --match 'v*' --exclude '*-*' HEAD^ 2>/dev/null) || return 0 # (not known: all)
     shared=$(sed -n 's/^sources *= *\([a-z0-9_]*\).*/\1/p' "games/$1/game.cfg")
-    ! git diff --quiet "$last" -- "games/$1" ${shared:+"games/$shared/src"} ':(exclude)*.md' ':(exclude)*.toml' ':(exclude)*.json'
+    ! git diff --quiet "$last" -- "games/$1" ${shared:+"games/$shared/src"} ':(exclude)*.md' ':(exclude)*.toml' ':(exclude)*.json' ':(exclude)*.cfg'
 }
 key=""
 step() { # game, step's name, make's arguments

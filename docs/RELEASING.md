@@ -56,7 +56,7 @@ code is not part of that source: it is made from the player's own ROM sets by th
    a game; `tools/seed_entries.sh <another tree>` takes what that tree found and has not committed),
    `tools/release/checks.sh` passes (three games at once: `JOBS`). For every game: its build, `check`, `check-blocks`
    and `check-online` (what online play needs of every game: [TOOLKIT.md](TOOLKIT.md), Online play). For the thirteen
-   main games (`MAIN` in the script) and every game whose own files changed since the last release (`--list` names
+   main games (`MAIN` in the script) and every game whose own code changed since the last release (`--list` names
    them): also `check-release` over its ladder movie (40,000 frames; Puzzle Fighter's 66,000), `check-rewrites` and
    `check-widescreen` where it has them, and `check-rollback`. Then `make check`. `FULL=1` runs all of it for every
    game: after a change to the translator or the board (`machine/`, `runtime/`, `tools/recomp*`), and a few times a
