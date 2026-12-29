@@ -13,7 +13,7 @@
 - **X-Men vs. Street Fighter PLUS** (set `xmvsfplus`, version 1.5, by rob2d): six colours a character, Akuma and a random choice on the character screen, and more
   choices in the test menu, in X-Men vs. Street Fighter's Version list, with training, the modes, widescreen and all six colours in the colour editor.
 - **Patched sets run as translated code**: what a patch changes in a game, on both processors, is translated ahead of time
-  like the game itself, where the interpreter ran it before. Marvel Super Heroes vs. Street Fighter EX and X-Men vs. Street Fighter PLUS are the first.
+  like the game itself, where the interpreter ran it before.
 - **Online, patched versions**: two players on different releases of the same patched version (EX rc7 and rc8) are told so, where they were matched and
   came apart.
 - **Jyangokushi** (early; `games/jyangoku`, set `jyangoku`, CPS-2, Japan 990527): Capcom's 1999 mahjong for the China of the Three Kingdoms, in
