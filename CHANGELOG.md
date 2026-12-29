@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **How the computer player works** ([docs/COMPUTER_PLAYER.md](docs/COMPUTER_PLAYER.md)): the design the Vampire Savior and Alpha games share,
+  where each game's notes are, and how to teach it a new mode.
 - **Jyangokushi** (early; `games/jyangoku`, set `jyangoku`, CPS-2, Japan 990527): Capcom's 1999 mahjong for the China of the Three Kingdoms, in
   Japanese, for one player: a ruler of four, a map to take a province at a time, and a general to beat for each. The opponent's tiles shown, a
   ready hand dealt and seven other cheats, score attack, attract mode by its parts, the board's settings, the ranking kept, the custom
