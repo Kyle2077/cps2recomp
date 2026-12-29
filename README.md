@@ -260,8 +260,8 @@ Linux, the Steam Deck and Windows can play each other.
   xBRZ and more, or your own preset). A camera zoom follows either fighter, keeps both in view, or closes in
   and out with the fighters' distance while the health bars stay put ([more](docs/PICTURE.md)).
 - **Arcade monitors and CRT TVs**: one setting (CRT output) and the game goes full screen on the CRT at the board's
-  own 224 lines and exact 59.637 Hz, synced to it with a frame delay. On Windows the mode is made as the game starts
-  with Switchres, as GroovyMAME does: CRT Emudriver is all it needs, no modes to install.
+  own 224 lines and exact 59.637 Hz, synced to it with a frame delay. On Windows and Linux (X11) the mode is made as the game starts
+  with Switchres, as GroovyMAME does: on Windows, CRT Emudriver is all it needs, no modes to install.
 - **Controls**: keyboard, gamepad or arcade stick, every button changeable per player and per game, also from the in-game menu: press each direction and button as the panel shown asks (handy for a stick with no labels).
 - **An in-game menu**: save states (on a gamepad button too, each slot saying what it holds), reset and quit always in its top row, every option under the same tabs in every
   game (Game, Display, Sound, Online, Training, Modes, Stage, Cheats, Capture), rewind and a practice point, speed and
@@ -387,7 +387,7 @@ from any game, ever, and never a key). Security reports go by [SECURITY.md](SECU
   arelkair (GPL-3.0-or-later), in `recomp-common/launcher/`.
 - The programs use SDL 3 (zlib), Dear ImGui (MIT) and the Inter font (SIL OFL 1.1); the release archives carry their
   licenses.
-- The Windows programs make arcade-monitor modes with [Switchres](https://github.com/antonioginer/switchres) (Chris
+- The Windows and Linux programs make arcade-monitor modes with [Switchres](https://github.com/antonioginer/switchres) (Chris
   Kennedy, Antonio Giner, Alexandre Wodarczyk, Gil Delescluse; GPL-2.0-or-later), downloaded at build time.
 
 The repository holds no game data and nothing derived from it.
