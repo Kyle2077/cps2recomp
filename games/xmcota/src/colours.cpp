@@ -59,7 +59,8 @@ void RegisterColours() {
     d.setAddress = SetAddress;
     d.ranges = Ranges;
     // The third of the set's program files has every character's colours; PalMod never changes its first 4 KB
-    d.romFile = family::kColourFile;
+    // (not with EX, whose colors are partly its own: a PalMod file of the game's would undo them)
+    d.romFile = IsEx() ? nullptr : family::kColourFile;
     d.romFileAt = 0x100000;
     d.romFileSize = 0x80000;
     d.same = {0x100000, 0x101000};
