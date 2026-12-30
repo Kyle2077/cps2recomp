@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **X-Men: Children of the Atom EX** (sets `xmcotaex` and `xmcotaexj`, rc1, by strygo): every fighter to choose from the start, new endings,
+  and a console mode (Versus, Survival, Group Battle, Training and a gallery), in the Japanese X-Men's Version list, with everything this
+  port adds. Its spoken win quotes and endings play too: put the kit's `xmcota_ex_voices.cpk` in the `soundtracks` folder. (Issue #938.)
+- **Marvel vs. Capcom's English Restoration** (set `mvscre`, rc1, by strygo): the Japanese game in English, in Marvel vs. Capcom's Version
+  list. (Issue #938.)
+- **Widescreen in Darkstalkers Chronicle EX**: fighters could walk past the stage's ends and out of the picture. They now stay in it in all five
+  modes, and the stages' backgrounds reach the picture's sides. (Issue #767.)
 - **CRT output on Linux** (X11: a CRT on Batocera, say): the game makes its own mode at the board's exact rate as it starts, as on
   Windows, and puts the desktop back at the end. CRT picture works there too. Before, it only took a mode the system listed.
 - **How the computer player works** ([docs/COMPUTER_PLAYER.md](docs/COMPUTER_PLAYER.md)): the design the Vampire Savior and Alpha games share,

@@ -259,6 +259,14 @@ menu shows the board's own values.
 | Demo sound | Off, On | On |
 | Flickering | Off, On (some see-through effects shown by flickering) | On |
 
+## Marvel vs. Capcom in English
+
+[The English Restoration](https://arcadepatches.com/mvsc-restoration/) by Steve Gordon (strygo) is the Japanese game with its win quotes, story
+and endings in a new English translation. Its kit makes `mvscre.zip` from your own `mvscj.zip`, as its readme says. Show it to the launcher, and it
+is in the Version list with everything this port adds. Version rc1 is the one supported.
+
+![A win quote in the English Restoration](../../docs/screenshots/mvsc/restoration.png)
+
 ## What you need
 
 - The ROM set `mvsc` (*Marvel Vs. Capcom: Clash of Super Heroes*, Europe 980123): `mvsc.zip` or a folder with the set's

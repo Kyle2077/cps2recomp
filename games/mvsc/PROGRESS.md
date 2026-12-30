@@ -404,6 +404,13 @@ before, as `check-online` now does: started half a second and 0.7 apart, a host 
   all four machines the same over 5,688 frames, each record moved by the person who chose its character (player 3's on
   point first); player 1's Duo Team Attack command, from the partner now, does nothing, and side 1's goes as before.
 
+## The English Restoration (`patched/mvscre.cfg`, 2026-12-29)
+
+- rc1, made from the Japanese set `mvscj`, with that set's key: text and pictures, and the code that lays the text out.
+- **Checked**: `--cpu native` and `--cpu blocks` the same over the test menu, the attract show, versus, two and one players' made-up play and the ladder (61,000
+  frames); rollback the same over 6,000; `--video check` with no difference; training in widescreen at both ends of a stage. In the runs of
+  `tools/explore_patched.sh` nothing was interpreted on the 68000, and one instruction a run on the Z80. **Nobody has played it by hand.**
+
 ## Remaining hands-on checks
 
 Players reached a four-person internet fight on 1.6.0-beta.2. The November 18 regression runs used scripted inputs
