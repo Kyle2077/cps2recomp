@@ -408,8 +408,8 @@ before, as `check-online` now does: started half a second and 0.7 apart, a host 
 
 - rc1, made from the Japanese set `mvscj`, with that set's key: text and pictures, and the code that lays the text out.
 - **Checked**: `--cpu native` and `--cpu blocks` the same over the test menu, the attract show, versus, two and one players' made-up play and the ladder (61,000
-  frames); rollback the same over 6,000; `--video check` with no difference; training in widescreen at both ends of a stage. In the runs of
-  `tools/explore_patched.sh` nothing was interpreted on the 68000, and one instruction a run on the Z80. **Nobody has played it by hand.**
+  frames); rollback the same over 6,000; `--video check` with no difference; training in widescreen at both ends of a stage. Of the 68000's
+  instructions, 5 were interpreted in 40 seeded runs of 14,000 frames (survival, endless, tag team, two players; now recorded too), and at most 4 a run of the Z80's. **Nobody has played it by hand.**
 
 ## Remaining hands-on checks
 

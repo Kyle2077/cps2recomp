@@ -36,7 +36,8 @@ are made for it: the [European port](../xmcota/PROGRESS.md)'s sources (`sources 
 - **Checked**: `--cpu native` and `--cpu blocks` the same in both over the test menu, the attract show, versus, two and one players' made-up play and
   the ladder (61,000 frames a set); rollback the same over 6,000; `--video check` with no difference; each mode of the USA set's console menu opened,
   and the boss row; training in widescreen at both ends of a stage. In the runs of `tools/explore_patched.sh` 42 instructions of the test menu
-  were interpreted on the 68000, now in `xmcotaex.entries.txt`, and none on the Z80. **Nobody has played it by hand.**
+  were interpreted on the 68000, now in `xmcotaex.entries.txt`, and none on the Z80; in 42 seeded
+  runs of 14,000 frames (survival, endless, two players, the console modes) none at all. **Nobody has played it by hand.**
 
 ## The checks (2026-12-22)
 
