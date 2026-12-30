@@ -9,6 +9,9 @@
   list. (Issue #938.)
 - **Widescreen in Darkstalkers Chronicle EX**: fighters could walk past the stage's ends and out of the picture. They now stay in it in all five
   modes, and the stages' backgrounds reach the picture's sides. (Issue #767.)
+- **One Soundtrack list** on the Sound page: the board's music, your own, and each CPS+ pack, with one volume (150% to Off), in place of Custom
+  soundtrack and CPS+ soundtrack and a volume each. With nothing chosen, Enhanced now starts on your own music or else the first pack; Pure
+  stays on the board's. What you had chosen is carried over.
 - **CRT output on Linux** (X11: a CRT on Batocera, say): the game makes its own mode at the board's exact rate as it starts, as on
   Windows, and puts the desktop back at the end. CRT picture works there too. Before, it only took a mode the system listed.
 - **How the computer player works** ([docs/COMPUTER_PLAYER.md](docs/COMPUTER_PLAYER.md)): the design the Vampire Savior and Alpha games share,
