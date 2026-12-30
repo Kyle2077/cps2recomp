@@ -14,6 +14,8 @@
   stays on the board's. What you had chosen is carried over.
 - **CRT output on Linux** (X11: a CRT on Batocera, say): the game makes its own mode at the board's exact rate as it starts, as on
   Windows, and puts the desktop back at the end. CRT picture works there too. Before, it only took a mode the system listed.
+- **Several covers of your own for a game**: beside `sf2.png` in the covers folder (Tools > Covers), add `sf2-2.png` to `sf2-9.png` and
+  choose one with Cover in the game's pane, the downloaded ones among them. Yours still come first.
 - **How the computer player works** ([docs/COMPUTER_PLAYER.md](docs/COMPUTER_PLAYER.md)): the design the Vampire Savior and Alpha games share,
   where each game's notes are, and how to teach it a new mode.
 
