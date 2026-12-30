@@ -5,6 +5,36 @@
 - **One Soundtrack list** on the Sound page: the board's music, your own, and each CPS+ pack, with one volume (150% to Off), in place of Custom
   soundtrack and CPS+ soundtrack and a volume each. With nothing chosen, Enhanced now starts on your own music or else the first pack; Pure
   stays on the board's. What you had chosen is carried over.
+- **CRT output on Linux** (X11: a CRT on Batocera, say): the game makes its own mode at the board's exact rate as it starts, as on
+  Windows, and puts the desktop back at the end. CRT picture works there too. Before, it only took a mode the system listed.
+- **How the computer player works** ([docs/COMPUTER_PLAYER.md](docs/COMPUTER_PLAYER.md)): the design the Vampire Savior and Alpha games share,
+  where each game's notes are, and how to teach it a new mode.
+
+## 2.9.0
+
+**Thirteen more arcade games, Hyper Street Fighter II EX, the newest arcadepatches releases, and smoother online play.**
+Capcom World 2, Quiz Nanairo Dreams, Pnickies, Gulun.Pa!, Street Fighter Zero for the CPS Changer, Mega Man: The Power Battle's
+CPS-2 version and seven more Japanese quizzes, puzzles, medal games and rides join the collection, all early: tell us what you find.
+strygo's releases of 27 December play, and most of what a patched version changes is now translated ahead of time. A hitch on one computer
+no longer slows both players' games, the fighting games have more training aids, and all the text over the game has new letters.
+The new games and patched versions were checked by the program playing itself, not yet by hand.
+**Online, both players need this version.**
+
+- **Hyper Street Fighter II EX** (sets `hsf2ex` and `hsf2exj`, rc2, by strygo): an Arcade mode for each game from The World Warrior to Ultra,
+  every fighter's Ultra version, Evil Ryu and Violent Ken, Ultra's stages, and a console mode, in Hyper Street Fighter II's Version list,
+  with training, the modes and everything else this port adds.
+- **strygo's releases of 27 December 2026**: Alpha EX rc6, Alpha 2 EX rc7, Alpha 3 MAX and Double Upper rc5, Alpha 3 Upper rc8, Alpha 3's English
+  Restoration rc9, Super Street Fighter II EX rc17, Ultra Street Fighter II rc10, Cyberbots EX and its Restoration rc2, Darkstalkers EX rc2, Night
+  Warriors EX rc2 and its Restoration rc3, Darkstalkers Chronicle EX rc2, Vampire Savior Arrange rc8, Vampire Savior 2 Arrange and Night Warriors 2
+  Arrange rc7. The kits' new names for the zips are known too, and zips of the earlier releases still play.
+- **EX's Console mode with Free play off**: Start did nothing on its title. The port put out the free play that Console mode turns on for itself.
+- **X-Men vs. Street Fighter PLUS** (set `xmvsfplus`, version 1.5, by rob2d): six colours a character, Akuma and a random choice on the character screen, and more
+  choices in the test menu, in X-Men vs. Street Fighter's Version list, with training, the modes, widescreen and all six colours in the colour editor.
+- **Patched sets run as translated code**: most of what a patch changes in a game, on both processors, is translated ahead of
+  time like the game itself, where the interpreter ran it before. Code that no test run has reached yet, in a few battles of some
+  sets, still runs on the interpreter, and so does more of the older versions of a patch. The next release goes on with it.
+- **Online, patched versions**: two players on different releases of the same patched version (EX rc7 and rc8) are told so, where they were matched and
+  came apart.
 - **Jyangokushi** (early; `games/jyangoku`, set `jyangoku`, CPS-2, Japan 990527): Capcom's 1999 mahjong for the China of the Three Kingdoms, in
   Japanese, for one player: a ruler of four, a map to take a province at a time, and a general to beat for each. The opponent's tiles shown, a
   ready hand dealt and seven other cheats, score attack, attract mode by its parts, the board's settings, the ranking kept, the custom
@@ -117,7 +147,7 @@
   game finds its own. The world versions of Street Fighter II, Champion Edition, Hyper Fighting, Final Fight, Ghouls'n Ghosts,
   Strider, Magic Sword, Captain Commando and Slam Masters now play their packs, which name only other regions, and so do Alpha 2
   Gold, Alpha EX and Super Street Fighter II EX (Japan). A second copy of a pack no longer stops both from playing, and a pack
-  that can't be played is named in the Sound page's help.
+  that can't be played is named in the Sound page's help. Tried with made-up packs so far: tell us how a real one does.
 
 ## 2.8.0
 
