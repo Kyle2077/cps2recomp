@@ -5,6 +5,7 @@
 // settings, free play, the cheats, and what it has of the toolkit's (title.cpp, modes.cpp, music.cpp).
 #include "ddsom.h"
 #include "state.h"
+#include "../../dnd_wide.h"
 
 #include <iterator>
 
@@ -169,6 +170,20 @@ namespace {
         ar.Pod(g_chosen);
     }
 
+    // Near and far column writers at 02F6DC and 032714 (USA 960619).
+    // The stride is set by the game in each painter at +0x40.
+    constexpr dnd::Stage kStageView{kVars + 0x34, {
+        {0xFF84FE, 0x2FDA6, 0x1ED650, 0x31F08, 0, 0x1800, 18, 4},
+        {0xFF854E, 0x32B8E, 0x239470, 0x338AE, 0, 0x1F00, 16, 2}
+    }, -1, 0, 0x2EF00};
+
+    void BeforeFrame(Machine &machine) {
+        ModesBeforeFrame(machine);
+        const bool user = Ram8(kGameOn) != 0;
+        const bool demo = Ram8(kShowPartStep) == 2 && (Ram8(kShowPart) == 4 || Ram8(kShowPart) == 10 || Ram8(kShowPart) == 14);
+        dnd::Draw(machine, Ram8(kPhase) == kPhasePlaying && (user || demo), user, kStageView);
+    }
+
     void Frame(Machine &machine) {
         // The test menu shows and saves the variables: the board's own go back while its switch is held, and the choices
         // come back when the board starts again
@@ -201,7 +216,19 @@ void RegisterGame() {
     game.features.push_back({"infinite_time", "Cheats", "Infinite time", "The stage's clock stands still: no HURRY UP."});
     game.features.push_back({"infinite_silver", "Cheats", "Infinite silver", "Every player always has silver to spend in the shops."});
     AddHook(kStageTimeCount, "StageTimeCounts", StageTimeCounts);
-    game.beforeFrame = ModesBeforeFrame;
+    dnd::Register(game);
+    AddWatch(0x003620, "StagePlayerEdge<true>", dnd::PlayerEdge<true>);
+    AddWatch(0x00363E, "StagePlayerEdge<false>", dnd::PlayerEdge<false>);
+    AddWatch(0x002516, "StageFloor", dnd::Floor);
+    AddWatch(0x001F04, "StageAdmit<0>", dnd::Admit<0>);
+    AddWatch(0x001FE4, "StageAdmit<0>", dnd::Admit<0>);
+    AddWatch(0x001E32, "StageAdmit<0>", dnd::Admit<0>);
+    AddWatch(0x00E78A, "StageAdmit<0>", dnd::Admit<0>);
+    AddWatch(0x00E818, "StageAdmit<0>", dnd::Admit<0>);
+    AddWatch(0x00E8A4, "StageAdmit<0>", dnd::Admit<0>);
+    AddWatch(0x001F40, "StageAdmit<1>", dnd::Admit<1>);
+    AddWatch(0x001EAA, "StageAdmit<1>", dnd::Admit<1>);
+    game.beforeFrame = BeforeFrame;
     game.frame = Frame;
     game.state = State;
 }

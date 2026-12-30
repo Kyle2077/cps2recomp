@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Dungeons & Dragons** (Tower of Doom and Shadow over Mystara) gets an experimental Stage view on the Display
+  page. The 16:9 and 21:9 choices widen both the scenery and the area players can walk in. The default is 4:3.
 - **One Soundtrack list** on the Sound page: the board's music, your own, and each CPS+ pack, with one volume (150% to Off), in place of Custom
   soundtrack and CPS+ soundtrack and a volume each. With nothing chosen, Enhanced now starts on your own music or else the first pack; Pure
   stays on the board's. What you had chosen is carried over.
