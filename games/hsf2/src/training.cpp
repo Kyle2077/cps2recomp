@@ -106,9 +106,9 @@ namespace {
 
     fight::MoveLog::Start MoveStart(int n) {
         const uint32_t player = Player(n);
-        const uint8_t who = Ram8(player + kCharacter);
         fight::MoveLog::Start start;
-        start.character = who == kAkuma ? "Akuma" : who < kCharacters ? kCharacterNames[who] : "?";
+        const char *name = FighterName(n);
+        start.character = name ? name : "?";
         start.input = fight::Notation(PanelHeld(n), Ram8(player + kFacesRight) == 0);
         start.air = Ram8(player + kState) == kJump || Ram8(player + kInAir) != 0;
         start.id = Ram32(player + kFrame); // (the move's first animation frame)
@@ -293,7 +293,7 @@ void RegisterTraining() {
     d.cornerApart = 100;
     d.fighting = Fighting;
     d.mayRefill = [](int n) { return CanAct(Player(n)); };
-    d.chosen = [](int n) { return Ram8(Player(n) + kChosen) != 0; };
+    d.chosen = [](int n) { return HasChosen(Player(n)); };
     d.panelHeld = PanelHeld;
     d.facingLeft = [](int n) { return Ram8(Player(n) + kFacesRight) == 0; };
     d.moveStart = MoveStart;
