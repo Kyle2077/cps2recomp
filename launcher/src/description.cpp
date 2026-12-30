@@ -599,7 +599,7 @@ launcher::Description describe_game(const GameInfo& game) {
     d.saves_folder = true;
     // (the custom soundtrack's files: port/soundtrack.h)
     d.folders = {{"soundtrack", "Custom soundtrack",
-                  "Your own music, played in place of the board's music while the Custom soundtrack feature is on: a folder of music "
+                  "Your own music, played in place of the board's music when Soundtrack on its Sound page is My music: a folder of music "
                   "plays as a playlist, or files named as the songs.txt the game writes there replace those songs. None chosen: the "
                   "soundtrack folder in the game's own folder. CPS+ soundtrack packs (.cpk files) go here too, or in the soundtracks "
                   "folder beside launcher.ini, for every game: choose one on the game's Sound page.",
@@ -609,7 +609,7 @@ launcher::Description describe_game(const GameInfo& game) {
     d.folders[0].add_folder = "soundtrack"; // (Port::SoundtrackFolder)
     d.folders[0].add_detail =
         "Your own music (.ogg, .flac, .mp3, .wav), copied into this game's soundtrack folder and played in place of the board's "
-        "music while the Custom soundtrack feature is on: as a playlist, or files named as in docs/SONGS.md replace those songs. "
+        "music when Soundtrack on its Sound page is My music: as a playlist, or files named as in docs/SONGS.md replace those songs. "
         "CPS+ soundtrack packs (.cpk files) go here too: choose one on the game's Sound page.";
     // (online play: port/netplay.h)
     d.online = {"--host", "--join", 7845, true,

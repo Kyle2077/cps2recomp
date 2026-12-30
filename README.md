@@ -278,8 +278,8 @@ Linux, the Steam Deck and Windows can play each other.
 - **Your high scores kept**: the ranking stays from one play to the next (the board forgets it at power off).
 - **A custom soundtrack**: your own music files in place of the board's music ([how](docs/SOUNDTRACK.md)).
 - **CPS+ 2.0 soundtracks**. Put all your `.cpk` files in `soundtracks/` beside `launcher.ini`; each game finds its own
-  ([more](docs/SOUNDTRACK.md#cps-soundtrack-packs)). For a supported game, choose **CPS+ soundtrack** and **Pack volume** on the Sound page. **Original** lets
-  you use the board's music or your custom soundtrack. Packs are off during online play.
+  ([more](docs/SOUNDTRACK.md#cps-soundtrack-packs)). In Enhanced a game with a pack starts on it. The Sound page's **Soundtrack**
+  lists the board's music, your own and each pack, with one volume. Packs are off during online play.
 - **Multi game**: play several games one after another, such as an endless battle through every stage of each
   ([more](docs/MODES.md#multi-game)).
 - **A launcher in the in-game menu's look**: your games as a grid of their last screens, title screens or covers
