@@ -3051,6 +3051,9 @@ void Port::DrawModelPanel(uint32_t *px, int W, int H, bool crt) const {
     for (model::Panel::Row &row : panel.rows) {
         row.name = recomp::Tr(row.name);
     }
+    for (std::string &tab : panel.tabs) {
+        tab = recomp::Tr(tab);
+    }
     for (model::Panel::Hint &hint : panel.hints) {
         hint.what = recomp::Tr(hint.what);
     }
