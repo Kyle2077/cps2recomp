@@ -32,7 +32,7 @@ save. The gems can be recoloured too. Then play in them. [More →](#custom-colo
 
 | | |
 | --- | --- |
-| ![The colour editor: Ryu with a blue gi and a gold headband, the panel beside them](../../docs/screenshots/puzzle_fighter/colour-editor.png) | ![A match in custom colours: Ryu in blue against Felicia](../../docs/screenshots/puzzle_fighter/custom-colours-match.png) |
+| ![The colour editor: Chun-Li in another dress, the panel at the right](../../docs/screenshots/puzzle_fighter/colour-editor.png) | ![A match in custom colours: Ryu in blue against Felicia](../../docs/screenshots/puzzle_fighter/custom-colours-match.png) |
 
 ## What it is
 

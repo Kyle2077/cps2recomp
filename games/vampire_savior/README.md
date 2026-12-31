@@ -173,7 +173,7 @@ https://github.com/user-attachments/assets/bb498cab-aac9-4e74-94a5-6c4f0d958ff6
 
 | | |
 | --- | --- |
-| ![The colour editor: Lilith with cyan hair and a blue outfit, the panel beside them](../../docs/screenshots/vampire_savior/colour-editor.png) | ![Lilith in a fight in colours from the editor's Random colours](../../docs/screenshots/vampire_savior/custom-colours-fight.png) |
+| ![The colour editor: Jedah in green, the panel beside him](../../docs/screenshots/vampire_savior/colour-editor.png) | ![Lilith in a fight in colours from the editor's Random colours](../../docs/screenshots/vampire_savior/custom-colours-fight.png) |
 
 Morrigan in eighteen sets of colours made with the editor:
 

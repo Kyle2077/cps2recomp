@@ -132,7 +132,7 @@ has all it does, with pictures.
 
 ![The model viewer: Psylocke at 1.5x, going through her animations](docs/screenshots/msh/model-viewer-psylocke.gif)
 
-![The colour editor: Rogue's green suit turned purple and her yellows pink, colour by colour](docs/screenshots/xmvsf/colour-editor-rogue.gif)
+![The colour editor: Rogue's yellows picked and turned green, then her hair red, their shades going along](docs/screenshots/xmvsf/colour-editor-rogue.gif)
 
 ![Training mode in Street Fighter Alpha 2, in widescreen: hit boxes, input displays, the damage readout and the frame meter](docs/screenshots/sfa2/training.gif)
 

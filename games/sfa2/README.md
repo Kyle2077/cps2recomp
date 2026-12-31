@@ -180,7 +180,7 @@ made.
 
 | | |
 | --- | --- |
-| ![The colour editor: Sakura with red hair, a purple top and a green skirt, the panel beside them](../../docs/screenshots/sfa2/colour-editor.png) | ![Sakura and Chun-Li in a fight in colours made with the editor](../../docs/screenshots/sfa2/custom-colours-fight.png) |
+| ![The colour editor: Sakura with another skirt, the panel beside her](../../docs/screenshots/sfa2/colour-editor.png) | ![Sakura and Chun-Li in a fight in colours made with the editor](../../docs/screenshots/sfa2/custom-colours-fight.png) |
 
 Sakura in eighteen sets of colours made with the editor:
 
