@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Cathode shader** (Shader): Jeffrey Wilbur's slot-mask TV from [nativeshvc](https://github.com/jeff-strutb/nativeshvc). Scanlines
+  widen as they brighten, colors keep their brightness, and dithered shadows turn see-through.
 - **X-Men: Children of the Atom EX** (sets `xmcotaex` and `xmcotaexj`, rc1, by strygo): every fighter to choose from the start, new endings,
   and a console mode (Versus, Survival, Group Battle, Training and a gallery), in the Japanese X-Men's Version list, with everything this
   port adds. Its spoken win quotes and endings play too: put the kit's `xmcota_ex_voices.cpk` in the `soundtracks` folder. (Issue #938.)

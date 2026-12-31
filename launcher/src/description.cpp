@@ -873,7 +873,8 @@ const launcher::Collection& launcher::describe_collection() {
             // number here, so one that came later goes at the end)
             {"shader", "Shader", "Every game through the same shader, or each as its own Display page has it. For this run only.",
              {"Off", "CRT Geom", "CRT Lottes", "CRT Royale", "CRT Guest", "CRT Light", "Scanlines: light", "Scanlines: strong", "Scanlines: OSSC",
-              "Scanlines: dark", "xBRZ", "ScaleFX", "Your own", "As each game is set", "CRT DOS: clean", "CRT DOS: dirty", "CRT DOS: scanlines"},
+              "Scanlines: dark", "xBRZ", "ScaleFX", "Your own", "As each game is set", "CRT DOS: clean", "CRT DOS: dirty", "CRT DOS: scanlines",
+              "Cathode"},
              13},
             // (port/zoom.h: --zoom 1:3, the camera on both fighters from the start; 1:4, by their distance)
             {"zoom", "Zoom", "Both fighters: in every game the camera follows the two fighters, as close as they allow (the zoom's L3 and R3 "
@@ -919,8 +920,8 @@ const launcher::Collection& launcher::describe_collection() {
             if (values[9] != 13) {
                 static const char* const kShaders[] = {"off", "crt", "crt-lottes", "crt-royale", "crt-guest", "crt-light", "scanlines-light",
                     "scanlines-strong", "scanlines-ossc", "scanlines-dark", "xbrz", "scalefx", "your-own", "", "crt-dos-clean",
-                    "crt-dos-dirty", "crt-dos-scanlines"};
-                give(std::string("display_shader=") + kShaders[std::clamp(values[9], 0, 16)]);
+                    "crt-dos-dirty", "crt-dos-scanlines", "cathode"};
+                give(std::string("display_shader=") + kShaders[std::clamp(values[9], 0, 17)]);
             }
             if (!display.empty()) {
                 args.push_back("--features");
