@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **A new color editor** in every fighting game (Alternative modes), neogecomp's: point at a color on the character and slide its hue,
+  saturation or brightness, and its shades go with it. Undo and redo, colors locked, random colors that keep the shading, any set or preset
+  loaded into another, the game's own at a button, and Start to try it in play. Your colors and saved sets carry over.
 - **Cathode shader** (Shader): Jeffrey Wilbur's slot-mask TV from [nativeshvc](https://github.com/jeff-strutb/nativeshvc). Scanlines
   widen as they brighten, colors keep their brightness, and dithered shadows turn see-through.
 - **X-Men: Children of the Atom EX** (sets `xmcotaex` and `xmcotaexj`, rc1, by strygo): every fighter to choose from the start, new endings,
