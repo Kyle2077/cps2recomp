@@ -945,10 +945,13 @@ void RegisterPortFeatures() {
                                   "Sharp: as large as fits, each pixel a crisp block. Whole pixels: every pixel the same whole "
                                   "number of the screen's pixels tall (a border round it). Smooth: softened all over.",
                                   0, {"Sharp", "Whole pixels", "Smooth"}});
-    TheGame().features.push_back({"display_shape", "Display", "Picture shape",
-                                  "4:3: as the arcade's monitor showed it. Square pixels: each pixel as wide as it is tall, "
-                                  "a little wider than 4:3. Fill: the whole window or screen, stretched to it.",
-                                  0, {"4:3", "Square pixels", "Fill"}});
+    // Stage view changes the playable width. The arcade pixel aspect follows that width.
+    if (!FindFeature("stage_view")) {
+        TheGame().features.push_back({"display_shape", "Display", "Picture shape",
+                                      "4:3: as the arcade's monitor showed it. Square pixels: each pixel as wide as it is tall, "
+                                      "a little wider than 4:3. Fill: the whole window or screen, stretched to it.",
+                                      0, {"4:3", "Square pixels", "Fill"}});
+    }
     // (display_turn: a vertical game only, Turned)
     if (TheGame().vertical) {
         TheGame().features.push_back({"display_turn", "Display", "Picture turned",
@@ -1355,6 +1358,7 @@ SideArtMode SideArtNow() {
     return static_cast<SideArtMode>(std::clamp(choice, 0, 3));
 }
 Shape DisplayShape() {
+    if (FindFeature("stage_view")) return Shape::Arcade;
     return static_cast<Shape>(std::clamp(FeatureValue("display_shape"), 0, 2));
 }
 bool Turned() {

@@ -38,6 +38,9 @@ program; what the program expects of the board is code written for this project,
   speed (1/8 to 8x), pause and frame advance, the cheats, every feature, and a Reset all options row.
 - **Pure** plays exactly as the board does. **Enhanced** (the default) adds free play. Every other feature is a switch
   of its own.
+- **Stage view** under Display starts at 4:3. Choose 16:9 or 21:9 to see more of the stage and move farther
+  where the terrain permits. HUD elements stay centred. Small rooms, scripted sequences and menus can keep their
+  original width. The host sets the width for online play. Some scenes may still show seams or late arrivals.
 - **Free play**: the board's own, which its test menu does not offer (the title says FREE PLAY, Start needs no
   credit).
 - **Alternative modes**, at the head of the in-game menu:
