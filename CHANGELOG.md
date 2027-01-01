@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Menu button can be Off** (Controllers page): no gamepad button opens the in-game menu, Start and Select together included. Esc, F1 and
+  a key or button given to Open the menu still do.
+- **CRT launcher**: with CRT output on, the launcher opens on the CRT as a 240p list of the games, for a stick and buttons alone. Start up's
+  CRT launcher switch turns it off.
 - **A new color editor** in every fighting game (Alternative modes), neogecomp's: point at a color on the character and slide its hue,
   saturation or brightness, and its shades go with it. Undo and redo, colors locked, random colors that keep the shading, any set or preset
   loaded into another, the game's own at a button, and Start to try it in play. Your colors and saved sets carry over.
