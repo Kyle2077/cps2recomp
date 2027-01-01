@@ -42,6 +42,8 @@ program; what the program expects of the board is code written for this project,
 - **Stage view** under Display starts at 4:3. Choose 16:9 or 21:9 to see more of the stage and move farther
   where the terrain permits. HUD elements stay centred. Small rooms, scripted sequences and menus can keep their
   original width. The host sets the width for online play. Some scenes may still show seams or late arrivals.
+- **Menu language** under Game switches the PC menus immediately on Windows with Chinese and Japanese fonts
+  installed. Each game remembers the choice. Story text and the board's own language settings stay unchanged.
 - **Free play**: the board's own (its coin mode's last choice), kept in its settings memory, so that the menu's Free
   play and the test menu's are one.
 - **Alternative modes**, at the head of the in-game menu:

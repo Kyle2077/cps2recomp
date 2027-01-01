@@ -1639,6 +1639,7 @@ bool Port::Init(std::string &error) {
     RegisterPortFeatures();
     CpsPlusFeatures();
     LoadFeatures(opt.settingsPath, opt.features);
+    menu.UseMenuLanguage(opt.settingsPath);
     menu.soundtrackAutomatic = [this] { return SoundtrackAutomatic(); };
     // (the menu's colours, its cog: one choice for the collection's games, kept beside the launcher's settings)
 #ifdef __ANDROID__

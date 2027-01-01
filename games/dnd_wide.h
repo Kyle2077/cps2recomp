@@ -6,6 +6,7 @@
 #include <cmath>
 #include "game.h"
 #include "lift.h"
+#include "dnd_menu.h"
 #include "machine.h"
 namespace cps2recomp::dnd {
 struct Plane {
@@ -436,6 +437,7 @@ inline void Register(Game &game) {
                              "Wider views reveal more of the stage without stretching characters. "
                              "Menus and narrow rooms keep their original proportions. Terrain and encounter triggers still apply.",
                              kFeatureOwn | kFeatureMatch, {"4:3", "16:9", "21:9"}});
+    game.registerMenuTranslations = AddDndTranslations;
     game.widestPicture = [] { return Video::kWidth + 2 * Side(); };
 }
 } // namespace cps2recomp::dnd
